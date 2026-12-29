@@ -2093,9 +2093,10 @@ main, header, footer {
     flex-direction: column;
     align-items: center;
     gap: 0;
-    top: 44%;
-    font-size: clamp(82px, 26vw, 128px);
-    line-height: 0.78;
+    top: 11%;
+    transform: none;
+    font-size: clamp(70px, 22vw, 108px);
+    line-height: 0.82;
   }
   .hero-bottom {
     flex-direction: column;
