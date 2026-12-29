@@ -54,17 +54,16 @@ export class SaintStage {
     try {
       const renderer = new THREE.WebGLRenderer({
         canvas: this.canvas,
-        alpha: false,
+        alpha: true,
         antialias: true,
         powerPreference: 'high-performance',
       });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setClearColor(0x000000, 1);
+      renderer.setClearColor(0x000000, 0);
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.15;
 
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x000000);
       scene.fog = new THREE.FogExp2(0x080002, 0.08);
 
       const camera = new THREE.PerspectiveCamera(32, window.innerWidth / Math.max(1, window.innerHeight), 0.1, 60);
@@ -446,8 +445,7 @@ export class SaintStage {
       this.renderer.render(this.scene, this.camera);
     } else if (this.fallbackCtx && this.fallbackImg && this.fallbackImg.complete) {
       const ctx = this.fallbackCtx;
-      ctx.fillStyle = '#000';
-      ctx.fillRect(0, 0, w, h);
+      ctx.clearRect(0, 0, w, h);
       if (alpha <= 0.01) return;
       const asp = this.fallbackImg.naturalWidth / Math.max(1, this.fallbackImg.naturalHeight);
       const dh = h * 0.94;

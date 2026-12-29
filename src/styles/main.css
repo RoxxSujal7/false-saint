@@ -293,6 +293,20 @@ body.cidle #cur:not(.big) {
   transition: opacity 0.2s ease;
 }
 
+/* Hero wordmark layer positioned strictly behind #gl so Saint occludes it on all viewports */
+.hero-wordmark-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 620px;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
 /* Fixed Background Saint Canvas */
 #gl {
   position: fixed;
@@ -302,8 +316,8 @@ body.cidle #cur:not(.big) {
   height: 100vh;
   height: 100lvh;
   display: block;
-  z-index: 0;
-  background: #000;
+  z-index: 1;
+  background: transparent;
   pointer-events: none;
 }
 
@@ -727,42 +741,7 @@ main, header, footer {
   color: #f4f4f4;
   letter-spacing: -0.015em;
   pointer-events: none;
-  z-index: -2;
   user-select: none;
-}
-
-.hero-light-ctrl {
-  position: absolute;
-  left: 50%;
-  bottom: 26px;
-  transform: translateX(-50%);
-  z-index: 4;
-}
-.hold-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 16px;
-  white-space: nowrap;
-  background: rgba(0, 0, 0, 0.56);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 13px;
-  letter-spacing: 0.04em;
-  touch-action: none;
-  user-select: none;
-  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
-}
-.hold-btn:hover,
-.hold-btn.holding {
-  border-color: var(--red);
-  color: #fff;
-  background: rgba(222, 18, 44, 0.16);
-}
-.hold-count {
-  color: var(--red);
-  font-size: 13px;
-  min-width: 30px;
 }
 
 .hero-bottom {
@@ -2085,9 +2064,6 @@ main, header, footer {
     top: 44%;
     font-size: clamp(82px, 26vw, 128px);
     line-height: 0.78;
-  }
-  .hero-light-ctrl {
-    bottom: 156px;
   }
   .hero-bottom {
     flex-direction: column;

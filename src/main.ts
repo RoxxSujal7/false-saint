@@ -638,33 +638,6 @@ function boot(): void {
     });
   });
 
-  // Hero Hold-to-Raise-the-Light Interaction
-  const holdBtn = document.getElementById('holdLight');
-  const counterEl = document.getElementById('lightCounter');
-  let holding = false;
-  let holdLevel = 0;
-
-  const startHold = () => {
-    holding = true;
-    holdBtn?.classList.add('holding');
-  };
-  const endHold = () => {
-    holding = false;
-    holdBtn?.classList.remove('holding');
-  };
-  holdBtn?.addEventListener('pointerdown', startHold);
-  window.addEventListener('pointerup', endHold);
-  window.addEventListener('pointercancel', endHold);
-  holdBtn?.addEventListener('keydown', (e) => {
-    if (e.key === ' ' || e.key === 'Enter') {
-      e.preventDefault();
-      startHold();
-    }
-  });
-  holdBtn?.addEventListener('keyup', (e) => {
-    if (e.key === ' ' || e.key === 'Enter') endHold();
-  });
-
   // Tickets Notification Form (Concept project — explicitly honest, no data sent/stored)
   const form = document.getElementById('notifyForm') as HTMLFormElement | null;
   const emailInput = document.getElementById('notifyEmail') as HTMLInputElement | null;
@@ -709,27 +682,11 @@ function boot(): void {
     return Math.max(0, Math.min(1, -r.top / total));
   };
 
-  let lastTs = performance.now();
   const loop = (now: number) => {
-    const dt = Math.min(0.05, (now - lastTs) / 1000);
-    lastTs = now;
     const tSec = now / 1000;
     const sy = window.scrollY || 0;
-
-    // Smooth hold-to-raise-the-light ramp & decay
-    if (holding) {
-      holdLevel = Math.min(1, holdLevel + dt * 0.65);
-    } else {
-      holdLevel = Math.max(0, holdLevel - dt * 0.42);
-    }
-
     const bass = audio.getBassLevel();
-    const displayNum = Math.round(Math.min(1, Math.max(holdLevel, bass * 0.38)) * 100);
-    if (counterEl) {
-      counterEl.textContent = String(displayNum).padStart(3, '0');
-    }
 
-    saintStage?.setLightLevel(holdLevel);
     saintStage?.setBassLevel(bass);
     saintStage?.render(sy, tSec);
 

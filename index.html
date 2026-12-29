@@ -18,6 +18,14 @@
   <!-- Custom Cursor (desktop fine pointers only, matches live site) -->
   <div id="cur" aria-hidden="true"></div>
 
+  <!-- Hero wordmark layer sitting cleanly behind the Saint canvas (scrolls naturally with #hero) -->
+  <div class="hero-wordmark-layer" aria-hidden="true">
+    <div class="hero-wordmark">
+      <span>False</span>
+      <span>Saint</span>
+    </div>
+  </div>
+
   <!-- Full-viewport atmospheric Saint canvas -->
   <canvas id="gl" aria-hidden="true"></canvas>
 
@@ -92,19 +100,7 @@
     <!-- 1. HERO -->
     <section id="hero" aria-label="False Saint">
       <h1 class="sr-only">False Saint</h1>
-      <div class="hero-wordmark" aria-hidden="true">
-        <span>False</span>
-        <span>Saint</span>
-      </div>
       <img class="sr-stage-asset" src="./assets/img/st_front-405d16.webp" alt="" width="960" height="1200" aria-hidden="true" />
-
-      <!-- Subtle interactive hold-to-raise-the-light control -->
-      <div class="hero-light-ctrl">
-        <button type="button" id="holdLight" class="hold-btn" data-cur="Hold" aria-label="Hold to raise the light">
-          <span class="hold-count mono" id="lightCounter">000</span>
-          <span class="hold-text">Hold to raise the light</span>
-        </button>
-      </div>
 
       <div class="hero-bottom">
         <div class="hb-left">
