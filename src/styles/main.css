@@ -1478,7 +1478,7 @@ main, header, footer {
   color: var(--red);
 }
 @media (hover: hover) and (pointer: fine) {
-  .hm-item:hover .hm-year {
+  .hm-item:not(.active):hover .hm-year {
     color: #fff;
   }
 }

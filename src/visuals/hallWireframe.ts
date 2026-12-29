@@ -21,6 +21,8 @@ export class HallWireframe {
   private camera: THREE.OrthographicCamera | null = null;
   private rootGroup: THREE.Group | null = null;
   private areaMeshes = new Map<HallArea, { fill: THREE.MeshBasicMaterial; edge: THREE.LineBasicMaterial | THREE.LineDashedMaterial }>();
+  private areaLabels = new Map<HallArea, THREE.SpriteMaterial>();
+  private ownedTextures: THREE.Texture[] = [];
   private activeAreas = new Set<HallArea>(['nave']);
   private pulse = 0;
   private orbitTarget = 0.64;
@@ -31,6 +33,7 @@ export class HallWireframe {
   private isDragging = false;
   private dragStartX = 0;
   private dragBaseAngle = 0;
+  private disposed = false;
   private reducedMotionQuery: MediaQueryList;
   private reducedMotion: boolean;
   private onReducedMotionBound: (e: MediaQueryListEvent) => void;
@@ -64,7 +67,7 @@ export class HallWireframe {
     this.onPointerMoveBound = (e: PointerEvent) => {
       if (!this.isDragging) return;
       const dx = e.clientX - this.dragStartX;
-      this.orbitTarget = this.dragBaseAngle + dx * 0.0065;
+      this.orbitTarget = Math.max(0.18, Math.min(1.28, this.dragBaseAngle + dx * 0.0065));
     };
     this.onPointerUpBound = () => {
       if (!this.isDragging) return;
@@ -367,6 +370,66 @@ export class HallWireframe {
         root.add(cw);
       });
 
+      // 10. Crisp in-canvas orthographic area labels (zero drift on orbit/resize)
+      const labelSpecs: Array<{ area: HallArea; text: string; pos: [number, number, number] }> = [
+        { area: 'nave', text: 'NAVE', pos: [-1.15, 2.32, 0.55] },
+        { area: 'crypt', text: 'CRYPT', pos: [-3.35, -1.05, 1.05] },
+        { area: 'courtyard', text: 'COURTYARD', pos: [0.95, -0.52, 4.05] },
+        { area: 'entrance', text: 'ENTRANCE', pos: [4.25, -0.35, -0.35] },
+      ];
+
+      const paintLabelCanvas = (canvas: HTMLCanvasElement, text: string) => {
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.font = '700 50px "D", "I", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#000000';
+        ctx.fillText(text, canvas.width * 0.5 + 2, canvas.height * 0.5 + 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(text, canvas.width * 0.5, canvas.height * 0.5);
+      };
+
+      const labelCanvases: Array<{ canvas: HTMLCanvasElement; text: string; tex: THREE.CanvasTexture }> = [];
+      for (const spec of labelSpecs) {
+        const lc = document.createElement('canvas');
+        lc.width = 512;
+        lc.height = 128;
+        paintLabelCanvas(lc, spec.text);
+        const tex = new THREE.CanvasTexture(lc);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.minFilter = THREE.LinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+        this.ownedTextures.push(tex);
+        labelCanvases.push({ canvas: lc, text: spec.text, tex });
+
+        const mat = new THREE.SpriteMaterial({
+          map: tex,
+          transparent: true,
+          opacity: spec.area === 'nave' ? 1.0 : 0.62,
+          depthTest: false,
+          depthWrite: false,
+        });
+        const sprite = new THREE.Sprite(mat);
+        sprite.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
+        sprite.scale.set(1.92, 0.48, 1);
+        sprite.renderOrder = 10;
+        root.add(sprite);
+        this.areaLabels.set(spec.area, mat);
+      }
+
+      if (typeof document !== 'undefined' && document.fonts?.ready) {
+        void document.fonts.ready.then(() => {
+          if (this.disposed) return;
+          for (const item of labelCanvases) {
+            paintLabelCanvas(item.canvas, item.text);
+            item.tex.needsUpdate = true;
+          }
+          this.draw();
+        });
+      }
+
       this.renderer = renderer;
       this.scene = scene;
       this.camera = camera;
@@ -445,21 +508,30 @@ export class HallWireframe {
       }
     });
 
+    this.areaLabels.forEach((mat, area) => {
+      const active = this.activeAreas.has(area);
+      mat.opacity = active ? 1.0 : 0.56;
+    });
+
     this.renderer.render(this.scene, this.camera);
   }
 
   private disposeSceneResources(): void {
     this.scene?.traverse((obj) => {
-      if (obj instanceof THREE.Mesh || obj instanceof THREE.LineSegments || obj instanceof THREE.Line) {
+      if (obj instanceof THREE.Mesh || obj instanceof THREE.LineSegments || obj instanceof THREE.Line || obj instanceof THREE.Sprite) {
         obj.geometry.dispose();
         const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
         mats.forEach((m) => m.dispose());
       }
     });
+    this.ownedTextures.forEach((t) => t.dispose());
+    this.ownedTextures = [];
     this.areaMeshes.clear();
+    this.areaLabels.clear();
   }
 
   public dispose(): void {
+    this.disposed = true;
     this.reducedMotionQuery.removeEventListener('change', this.onReducedMotionBound);
     this.canvas.removeEventListener('webglcontextlost', this.onContextLostBound);
     this.canvas.removeEventListener('pointerdown', this.onPointerDownBound);

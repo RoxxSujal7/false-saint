@@ -637,6 +637,8 @@ function boot(): void {
   const areaBtns = [...document.querySelectorAll<HTMLButtonElement>('.htag')];
   let activeMilestone = 0;
   let manualAreaOverride = false;
+  let manualOverrideScrollY = 0;
+  let manualSelectedArea: HallArea | null = null;
 
   const setMilestone = (index: number) => {
     activeMilestone = Math.max(0, Math.min(HALL_MILESTONES.length - 1, index));
@@ -648,6 +650,18 @@ function boot(): void {
     areaBtns.forEach((b) => {
       b.classList.toggle('active', areas.includes((b.dataset.area || '') as HallArea));
     });
+  };
+
+  const releaseManualOverride = () => {
+    manualAreaOverride = false;
+    manualSelectedArea = null;
+  };
+
+  const AREA_TO_MILESTONE: Record<HallArea, number> = {
+    nave: 0,
+    crypt: 1,
+    courtyard: 2,
+    entrance: 3,
   };
 
   if (timelineEl) {
@@ -664,7 +678,13 @@ function boot(): void {
         </div>
       `;
       li.addEventListener('click', () => {
+        if (manualAreaOverride && activeMilestone === idx) {
+          releaseManualOverride();
+          return;
+        }
         manualAreaOverride = true;
+        manualSelectedArea = null;
+        manualOverrideScrollY = window.scrollY || 0;
         setMilestone(idx);
       });
       timelineEl.appendChild(li);
@@ -673,8 +693,20 @@ function boot(): void {
 
   areaBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      manualAreaOverride = true;
       const area = btn.dataset.area as HallArea;
+      // Clicking the already manually selected area toggles back to scroll-linked mode
+      if (manualAreaOverride && manualSelectedArea === area) {
+        releaseManualOverride();
+        return;
+      }
+      manualAreaOverride = true;
+      manualSelectedArea = area;
+      manualOverrideScrollY = window.scrollY || 0;
+      const milestoneIdx = AREA_TO_MILESTONE[area];
+      activeMilestone = milestoneIdx;
+      if (timelineEl) {
+        [...timelineEl.children].forEach((li, i) => li.classList.toggle('active', i === milestoneIdx));
+      }
       hallWireframe?.setActiveAreas([area]);
       areaBtns.forEach((b) => b.classList.toggle('active', b === btn));
     });
@@ -751,6 +783,10 @@ function boot(): void {
           } else if (id === 'stage') {
             stageActive = entry.isIntersecting;
           } else if (id === 'hallScroll') {
+            if (hallActive && !entry.isIntersecting) {
+              // Leaving the Hall resets any manual override so re-entry follows scroll cleanly
+              releaseManualOverride();
+            }
             hallActive = entry.isIntersecting;
           }
         }
@@ -791,11 +827,16 @@ function boot(): void {
     }
 
     if (hallWireframe && hallActive) {
-      if (hallScroll && !manualAreaOverride) {
-        const hp = sectionProgress(hallScroll);
-        const nextIdx = Math.min(HALL_MILESTONES.length - 1, Math.floor(hp * HALL_MILESTONES.length));
-        if (nextIdx !== activeMilestone) {
-          setMilestone(nextIdx);
+      if (hallScroll) {
+        if (manualAreaOverride && Math.abs(sy - manualOverrideScrollY) > 140) {
+          releaseManualOverride();
+        }
+        if (!manualAreaOverride) {
+          const hp = sectionProgress(hallScroll);
+          const nextIdx = Math.min(HALL_MILESTONES.length - 1, Math.floor(hp * HALL_MILESTONES.length));
+          if (nextIdx !== activeMilestone) {
+            setMilestone(nextIdx);
+          }
         }
       }
       hallWireframe.setPulse(bass);
