@@ -1,20 +1,33 @@
 import * as THREE from 'three';
+import { CROSS_PATH } from '../data/festival';
 
 export type HallArea = 'nave' | 'crypt' | 'courtyard' | 'entrance';
+
+function buildCrossContourPoints(scale: number): [number, number][] {
+  const pts: [number, number][] = [];
+  const re = /([ML])\s*(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(CROSS_PATH)) !== null) {
+    // Flip Y from SVG (down+) to Three.js (up+)
+    pts.push([parseFloat(m[2]) * scale, -parseFloat(m[3]) * scale]);
+  }
+  return pts;
+}
 
 export class HallWireframe {
   private canvas: HTMLCanvasElement;
   private renderer: THREE.WebGLRenderer | null = null;
   private scene: THREE.Scene | null = null;
-  private camera: THREE.PerspectiveCamera | null = null;
+  private camera: THREE.OrthographicCamera | null = null;
   private rootGroup: THREE.Group | null = null;
-  private areaMeshes = new Map<HallArea, { fill: THREE.MeshBasicMaterial; edge: THREE.LineBasicMaterial }>();
+  private areaMeshes = new Map<HallArea, { fill: THREE.MeshBasicMaterial; edge: THREE.LineBasicMaterial | THREE.LineDashedMaterial }>();
   private activeAreas = new Set<HallArea>(['nave']);
   private pulse = 0;
-  private orbitTarget = 0.62;
-  private orbitAngle = 0.62;
-  private heightTarget = 6.2;
-  private currentHeight = 6.2;
+  private orbitTarget = 0.64;
+  private orbitAngle = 0.64;
+  private heightTarget = 5.4;
+  private currentHeight = 5.4;
+  private frustumHalfHeight = 3.85;
   private isDragging = false;
   private dragStartX = 0;
   private dragBaseAngle = 0;
@@ -80,13 +93,14 @@ export class HallWireframe {
       renderer.setClearColor(0x000000, 0);
 
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(32, 1.2, 0.1, 100);
+      const camera = new THREE.OrthographicCamera(-5, 5, 3.85, -3.85, 0.1, 80);
 
       const root = new THREE.Group();
       scene.add(root);
 
-      const lineMat = (color: number, opacity = 0.72) =>
+      const lineMat = (color: number, opacity = 0.82) =>
         new THREE.LineBasicMaterial({ color, transparent: true, opacity });
+
       const addSegments = (pts: [number, number, number][], mat: THREE.LineBasicMaterial) => {
         const g = new THREE.BufferGeometry();
         const arr = new Float32Array(pts.length * 3);
@@ -99,42 +113,34 @@ export class HallWireframe {
         root.add(new THREE.LineSegments(g, mat));
       };
 
-      const makeAreaVolume = (area: HallArea, w: number, h: number, d: number, x: number, y: number, z: number) => {
-        const box = new THREE.BoxGeometry(w, h, d);
-        const fill = new THREE.MeshBasicMaterial({
-          color: 0xde122c,
-          transparent: true,
-          opacity: 0.08,
-          depthWrite: false,
-          side: THREE.DoubleSide,
+      const addDashedSegments = (
+        pts: [number, number, number][],
+        mat: THREE.LineDashedMaterial,
+      ) => {
+        const g = new THREE.BufferGeometry();
+        const arr = new Float32Array(pts.length * 3);
+        pts.forEach(([x, y, z], i) => {
+          arr[i * 3] = x;
+          arr[i * 3 + 1] = y;
+          arr[i * 3 + 2] = z;
         });
-        const mesh = new THREE.Mesh(box, fill);
-        mesh.position.set(x, y, z);
-        root.add(mesh);
-
-        const edge = new THREE.LineBasicMaterial({ color: 0xde122c, transparent: true, opacity: 0.45 });
-        const wire = new THREE.LineSegments(new THREE.EdgesGeometry(box), edge);
-        wire.position.set(x, y, z);
-        root.add(wire);
-
-        this.areaMeshes.set(area, { fill, edge });
+        g.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+        const seg = new THREE.LineSegments(g, mat);
+        seg.computeLineDistances();
+        root.add(seg);
       };
 
-      // Refined architectural brickworks proportions
+      // Clean architectural brickworks proportions matching reference isometric diagram
       const L = 6.2;
       const W = 2.8;
       const H = 1.9;
       const peak = 3.1;
-      const x0 = -L / 2, x1 = L / 2;
-      const z0 = -W / 2, z1 = W / 2;
+      const x0 = -L / 2;
+      const x1 = L / 2;
+      const z0 = -W / 2;
+      const z1 = W / 2;
 
-      // Coherent spatial volumes for Nave, Crypt, Courtyard, Entrance
-      makeAreaVolume('nave', L - 0.14, 0.06, W - 0.14, 0, 0.03, 0);
-      makeAreaVolume('crypt', L - 1.0, 0.62, W - 0.5, -0.25, -0.42, 0);
-      makeAreaVolume('courtyard', 2.8, 0.42, 1.9, 0.45, 0.21, z1 + 0.95);
-      makeAreaVolume('entrance', 0.46, 1.28, 1.0, x1 + 0.23, 0.64, 0);
-
-      // Exterior structural shell
+      // 1. Exterior structural shell (crisp parallel white hairlines)
       addSegments(
         [
           [x0, 0, z0], [x1, 0, z0], [x1, 0, z0], [x1, 0, z1],
@@ -146,23 +152,10 @@ export class HallWireframe {
           [x1, H, z0], [x1, peak, 0], [x1, peak, 0], [x1, H, z1],
           [x0, peak, 0], [x1, peak, 0],
         ],
-        lineMat(0xffffff, 0.84),
+        lineMat(0xffffff, 0.90),
       );
 
-      // Exterior brickworks buttress piers + internal mezzanine rail
-      const detailPts: [number, number, number][] = [];
-      for (let i = 0; i <= 6; i++) {
-        const bx = x0 + (L / 6) * i;
-        detailPts.push([bx, 0, z1 + 0.08], [bx, H, z1 + 0.08]);
-        detailPts.push([bx, 0, z0 - 0.08], [bx, H, z0 - 0.08]);
-      }
-      // Subtle mezzanine balcony along rear wall of Nave
-      detailPts.push([x0 + 0.2, 1.05, z0 + 0.55], [x1 - 1.4, 1.05, z0 + 0.55]);
-      detailPts.push([x0 + 0.2, 1.05, z0 + 0.55], [x0 + 0.2, 1.05, z0]);
-      detailPts.push([x1 - 1.4, 1.05, z0 + 0.55], [x1 - 1.4, 1.05, z0]);
-      addSegments(detailPts, lineMat(0xffffff, 0.26));
-
-      // Internal roof trusses
+      // 2. Subtle internal roof trusses
       const trusses: [number, number, number][] = [];
       for (let i = 1; i < 7; i++) {
         const tx = x0 + (L / 7) * i;
@@ -170,108 +163,209 @@ export class HallWireframe {
       }
       addSegments(trusses, lineMat(0xffffff, 0.16));
 
-      // Basement Crypt barrel-vault ribs
-      const cryptVault: [number, number, number][] = [];
-      for (let i = 0; i < 5; i++) {
-        const cx = x0 + 0.65 + i * 1.1;
+      // 3. Nave highlight plane (subtle crimson floor outline + wash when active)
+      const naveFloorGeo = new THREE.PlaneGeometry(L - 0.12, W - 0.12);
+      const naveFill = new THREE.MeshBasicMaterial({
+        color: 0xde122c,
+        transparent: true,
+        opacity: 0.14,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      });
+      const naveFloor = new THREE.Mesh(naveFloorGeo, naveFill);
+      naveFloor.rotation.x = -Math.PI * 0.5;
+      naveFloor.position.set(0, 0.02, 0);
+      root.add(naveFloor);
+      const naveEdge = new THREE.LineBasicMaterial({ color: 0xde122c, transparent: true, opacity: 0.72 });
+      const naveWire = new THREE.LineSegments(new THREE.EdgesGeometry(naveFloorGeo), naveEdge);
+      naveWire.rotation.x = -Math.PI * 0.5;
+      naveWire.position.set(0, 0.025, 0);
+      root.add(naveWire);
+      this.areaMeshes.set('nave', { fill: naveFill, edge: naveEdge });
+
+      // 4. Crypt basement volume: dashed crimson drop lines + flat translucent floor slab
+      const cX0 = x0;
+      const cX1 = 1.4;
+      const cY = -0.76;
+      const cZ0 = z0 + 0.15;
+      const cZ1 = z1 - 0.15;
+      const cryptEdge = new THREE.LineDashedMaterial({
+        color: 0xde122c,
+        dashSize: 0.14,
+        gapSize: 0.10,
+        transparent: true,
+        opacity: 0.85,
+      });
+      addDashedSegments(
+        [
+          [cX0, 0, cZ0], [cX0, cY, cZ0],
+          [cX0, 0, cZ1], [cX0, cY, cZ1],
+          [cX1, 0, cZ0], [cX1, cY, cZ0],
+          [cX1, 0, cZ1], [cX1, cY, cZ1],
+          [cX0, cY, cZ0], [cX1, cY, cZ0],
+          [cX1, cY, cZ0], [cX1, cY, cZ1],
+          [cX1, cY, cZ1], [cX0, cY, cZ1],
+          [cX0, cY, cZ1], [cX0, cY, cZ0],
+        ],
+        cryptEdge,
+      );
+      const cryptSlabGeo = new THREE.PlaneGeometry(cX1 - cX0, cZ1 - cZ0);
+      const cryptFill = new THREE.MeshBasicMaterial({
+        color: 0xde122c,
+        transparent: true,
+        opacity: 0.18,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      });
+      const cryptSlab = new THREE.Mesh(cryptSlabGeo, cryptFill);
+      cryptSlab.rotation.x = -Math.PI * 0.5;
+      cryptSlab.position.set((cX0 + cX1) * 0.5, cY, (cZ0 + cZ1) * 0.5);
+      root.add(cryptSlab);
+      this.areaMeshes.set('crypt', { fill: cryptFill, edge: cryptEdge });
+
+      // 5. Exactly FIVE (5) arched industrial windows along the front wall (matching live reference)
+      const archPts: [number, number, number][] = [];
+      const winCount = 5;
+      const winSpan = L - 1.1;
+      for (let i = 0; i < winCount; i++) {
+        const cx = x0 + 0.55 + (winSpan / (winCount - 1)) * i;
+        const hw = 0.24;
+        const wy0 = 0.34;
+        const wy1 = 1.24;
+        archPts.push([cx - hw, wy0, z1], [cx + hw, wy0, z1]);
+        archPts.push([cx - hw, wy0, z1], [cx - hw, wy1, z1]);
+        archPts.push([cx + hw, wy0, z1], [cx + hw, wy1, z1]);
         for (let a = 0; a < 8; a++) {
           const t1 = (a / 8) * Math.PI;
           const t2 = ((a + 1) / 8) * Math.PI;
-          cryptVault.push(
-            [cx, -0.72 + Math.sin(t1) * 0.52, -Math.cos(t1) * 1.12],
-            [cx, -0.72 + Math.sin(t2) * 0.52, -Math.cos(t2) * 1.12],
+          archPts.push(
+            [cx - Math.cos(t1) * hw, wy1 + Math.sin(t1) * hw * 1.18, z1],
+            [cx - Math.cos(t2) * hw, wy1 + Math.sin(t2) * hw * 1.18, z1],
           );
         }
       }
-      addSegments(cryptVault, lineMat(0xde122c, 0.34));
+      addSegments(archPts, lineMat(0xffffff, 0.88));
 
-      // Courtyard recessed bench blocks
+      // 6. Enclosed white courtyard perimeter wall + 3 rectangular bench blocks + walkway line
+      const cyX0 = -0.35;
+      const cyX1 = 2.25;
+      const cyZ1 = z1 + 1.85;
+      const cyH = 0.46;
+      addSegments(
+        [
+          // Bottom perimeter
+          [cyX0, 0, z1], [cyX0, 0, cyZ1],
+          [cyX0, 0, cyZ1], [cyX1, 0, cyZ1],
+          [cyX1, 0, cyZ1], [cyX1, 0, z1],
+          // Top perimeter rail
+          [cyX0, cyH, z1], [cyX0, cyH, cyZ1],
+          [cyX0, cyH, cyZ1], [cyX1, cyH, cyZ1],
+          [cyX1, cyH, cyZ1], [cyX1, cyH, z1],
+          // Vertical corner posts
+          [cyX0, 0, z1], [cyX0, cyH, z1],
+          [cyX0, 0, cyZ1], [cyX0, cyH, cyZ1],
+          [cyX1, 0, cyZ1], [cyX1, cyH, cyZ1],
+          [cyX1, 0, z1], [cyX1, cyH, z1],
+        ],
+        lineMat(0xffffff, 0.86),
+      );
+      // Courtyard highlight floor slab
+      const cyFloorGeo = new THREE.PlaneGeometry(cyX1 - cyX0 - 0.08, cyZ1 - z1 - 0.08);
+      const cyFill = new THREE.MeshBasicMaterial({
+        color: 0xde122c,
+        transparent: true,
+        opacity: 0.0,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      });
+      const cyFloor = new THREE.Mesh(cyFloorGeo, cyFill);
+      cyFloor.rotation.x = -Math.PI * 0.5;
+      cyFloor.position.set((cyX0 + cyX1) * 0.5, 0.015, (z1 + cyZ1) * 0.5);
+      root.add(cyFloor);
+      const cyEdge = new THREE.LineBasicMaterial({ color: 0xde122c, transparent: true, opacity: 0.28 });
+      const cyWire = new THREE.LineSegments(new THREE.EdgesGeometry(cyFloorGeo), cyEdge);
+      cyWire.rotation.x = -Math.PI * 0.5;
+      cyWire.position.set((cyX0 + cyX1) * 0.5, 0.02, (z1 + cyZ1) * 0.5);
+      root.add(cyWire);
+      this.areaMeshes.set('courtyard', { fill: cyFill, edge: cyEdge });
+
+      // Three clean courtyard benches
       for (let b = 0; b < 3; b++) {
-        const bBox = new THREE.BoxGeometry(0.45, 0.12, 0.72);
-        const bw = new THREE.LineSegments(new THREE.EdgesGeometry(bBox), lineMat(0xffffff, 0.42));
-        bw.position.set(-0.35 + b * 0.78, 0.06, z1 + 0.95);
+        const bBox = new THREE.BoxGeometry(0.46, 0.11, 0.72);
+        const bw = new THREE.LineSegments(new THREE.EdgesGeometry(bBox), lineMat(0xffffff, 0.78));
+        bw.position.set(cyX0 + 0.62 + b * 0.68, 0.055, z1 + 0.92);
         root.add(bw);
       }
 
-      // Arched industrial windows along front & back walls
-      const archPts: [number, number, number][] = [];
-      [z1, z0].forEach((zw) => {
-        for (let i = 0; i < 6; i++) {
-          const cx = x0 + 0.6 + i * 0.96;
-          const hw = 0.22;
-          const wy0 = 0.35;
-          const wy1 = 1.25;
-          archPts.push([cx - hw, wy0, zw], [cx + hw, wy0, zw]);
-          archPts.push([cx - hw, wy0, zw], [cx - hw, wy1, zw]);
-          archPts.push([cx + hw, wy0, zw], [cx + hw, wy1, zw]);
-          for (let a = 0; a < 6; a++) {
-            const t1 = (a / 6) * Math.PI;
-            const t2 = ((a + 1) / 6) * Math.PI;
-            archPts.push(
-              [cx - Math.cos(t1) * hw, wy1 + Math.sin(t1) * hw * 1.15, zw],
-              [cx - Math.cos(t2) * hw, wy1 + Math.sin(t2) * hw * 1.15, zw],
-            );
-          }
-        }
-      });
-      addSegments(archPts, lineMat(0xffffff, 0.58));
+      // Clean white diagonal walkway line entering courtyard from front wall
+      addSegments(
+        [
+          [0.95, 0.03, z1 + 1.85], [0.95, 0.03, z1],
+          [0.95, 0.03, z1], [x1, 0.03, 0],
+        ],
+        lineMat(0xffffff, 0.72),
+      );
 
-      // Arched entrance double doors
+      // 7. Arched entrance double doors + crisp threshold step pad
       const entPts: [number, number, number][] = [
-        [x1, 0, -0.35], [x1, 0.92, -0.35],
-        [x1, 0, 0.35], [x1, 0.92, 0.35],
-        [x1, 0, 0], [x1, 1.22, 0],
+        [x1, 0, -0.35], [x1, 0.90, -0.35],
+        [x1, 0, 0.35], [x1, 0.90, 0.35],
+        [x1, 0, 0], [x1, 1.24, 0],
       ];
-      for (let a = 0; a < 8; a++) {
-        const t1 = (a / 8) * Math.PI;
-        const t2 = ((a + 1) / 8) * Math.PI;
+      for (let a = 0; a < 10; a++) {
+        const t1 = (a / 10) * Math.PI;
+        const t2 = ((a + 1) / 10) * Math.PI;
         entPts.push(
-          [x1, 0.92 + Math.sin(t1) * 0.32, -Math.cos(t1) * 0.35],
-          [x1, 0.92 + Math.sin(t2) * 0.32, -Math.cos(t2) * 0.35],
+          [x1, 0.90 + Math.sin(t1) * 0.34, -Math.cos(t1) * 0.35],
+          [x1, 0.90 + Math.sin(t2) * 0.34, -Math.cos(t2) * 0.35],
         );
       }
       addSegments(entPts, lineMat(0xffffff, 0.92));
 
-      // Glowing 3D False Saint cross mounted above the entrance
-      const crossShape = new THREE.Shape();
-      crossShape.moveTo(0, 0.42);
-      crossShape.lineTo(0.08, 0.22);
-      crossShape.lineTo(0.24, 0.14);
-      crossShape.lineTo(0.08, 0.06);
-      crossShape.lineTo(0, -0.4);
-      crossShape.lineTo(-0.08, 0.06);
-      crossShape.lineTo(-0.24, 0.14);
-      crossShape.lineTo(-0.08, 0.22);
-      crossShape.closePath();
-      const crossGeo = new THREE.ExtrudeGeometry(crossShape, { depth: 0.06, bevelEnabled: false });
-      const crossMesh = new THREE.Mesh(crossGeo, new THREE.MeshBasicMaterial({ color: 0xde122c }));
-      crossMesh.rotation.y = Math.PI * 0.5;
-      crossMesh.position.set(x1 + 0.04, 2.15, 0);
-      root.add(crossMesh);
+      // Threshold step pad at main entrance
+      const stepBox = new THREE.BoxGeometry(0.36, 0.10, 0.96);
+      const stepFill = new THREE.MeshBasicMaterial({
+        color: 0xde122c,
+        transparent: true,
+        opacity: 0.0,
+        depthWrite: false,
+      });
+      const stepMesh = new THREE.Mesh(stepBox, stepFill);
+      stepMesh.position.set(x1 + 0.18, 0.05, 0);
+      root.add(stepMesh);
+      const stepEdge = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 });
+      const stepWire = new THREE.LineSegments(new THREE.EdgesGeometry(stepBox), stepEdge);
+      stepWire.position.set(x1 + 0.18, 0.05, 0);
+      root.add(stepWire);
+      this.areaMeshes.set('entrance', { fill: stepFill, edge: stepEdge });
 
-      // Stepped brickworks chimney (fits fully inside viewport frame)
-      const chBox = new THREE.BoxGeometry(0.58, 4.5, 0.58);
+      // 8. Flush gothic hairline False Saint cross centered in right gable (reuses CROSS_PATH)
+      const crossPts = buildCrossContourPoints(0.0085);
+      const crossSegs: [number, number, number][] = [];
+      for (let i = 0; i < crossPts.length; i++) {
+        const [cz0, cy0] = crossPts[i];
+        const [cz1, cy1] = crossPts[(i + 1) % crossPts.length];
+        crossSegs.push([x1 + 0.02, 2.02 + cy0, cz0], [x1 + 0.02, 2.02 + cy1, cz1]);
+      }
+      addSegments(crossSegs, lineMat(0xde122c, 0.95));
+
+      // 9. Clean tall rear brickworks chimney (rear roof slope, clear silhouette)
+      const chH = 4.65;
+      const chW = 0.56;
+      const chX = -0.55;
+      const chZ = -z1 - 0.36;
+      const chBox = new THREE.BoxGeometry(chW, chH, chW);
       const chWire = new THREE.LineSegments(new THREE.EdgesGeometry(chBox), lineMat(0xffffff, 0.88));
-      chWire.position.set(-0.6, 2.25, -z1 - 0.52);
+      chWire.position.set(chX, chH * 0.5, chZ);
       root.add(chWire);
 
-      [1.5, 3.0, 4.46].forEach((cy) => {
-        const collar = new THREE.EdgesGeometry(new THREE.BoxGeometry(0.66, 0.06, 0.66));
-        const cw = new THREE.LineSegments(collar, lineMat(0xffffff, 0.65));
-        cw.position.set(-0.6, cy, -z1 - 0.52);
+      // Two clean masonry horizontal joints
+      [1.8, 3.25].forEach((cy) => {
+        const collar = new THREE.EdgesGeometry(new THREE.BoxGeometry(chW + 0.02, 0.02, chW + 0.02));
+        const cw = new THREE.LineSegments(collar, lineMat(0xffffff, 0.45));
+        cw.position.set(chX, cy, chZ);
         root.add(cw);
       });
-
-      // Red dashed visitor route through courtyard to main door
-      const routePts: [number, number, number][] = [
-        [0.45, 0.06, z1 + 1.55], [0.45, 0.06, z1],
-        [0.45, 0.06, z1], [x1 - 0.2, 0.06, 0],
-      ];
-      const routeGeo = new THREE.BufferGeometry().setFromPoints(routePts.map(([x, y, z]) => new THREE.Vector3(x, y, z)));
-      const routeMat = new THREE.LineDashedMaterial({ color: 0xde122c, dashSize: 0.2, gapSize: 0.14, transparent: true, opacity: 0.88 });
-      const routeLine = new THREE.Line(routeGeo, routeMat);
-      routeLine.computeLineDistances();
-      root.add(routeLine);
 
       this.renderer = renderer;
       this.scene = scene;
@@ -315,7 +409,13 @@ export class HallWireframe {
       this.renderer.setSize(w, h, false);
       this.canvas.style.width = '100%';
       this.canvas.style.height = '100%';
-      this.camera.aspect = w / Math.max(1, h);
+      const aspect = w / Math.max(1, h);
+      const minHalfWidth = 5.15;
+      const halfH = Math.max(this.frustumHalfHeight, minHalfWidth / Math.max(0.5, aspect));
+      this.camera.left = -halfH * aspect;
+      this.camera.right = halfH * aspect;
+      this.camera.top = halfH;
+      this.camera.bottom = -halfH;
       this.camera.updateProjectionMatrix();
     }
     this.draw();
@@ -328,16 +428,21 @@ export class HallWireframe {
     this.orbitAngle += (this.orbitTarget - this.orbitAngle) * ease;
     this.currentHeight += (this.heightTarget - this.currentHeight) * ease;
 
-    const radius = this.camera.aspect < 1 ? 15.8 : 13.4;
+    const radius = 14.0;
     this.camera.position.x = Math.sin(this.orbitAngle) * radius;
     this.camera.position.z = Math.cos(this.orbitAngle) * radius;
     this.camera.position.y = this.currentHeight;
-    this.camera.lookAt(0, 1.85, 0.1);
+    this.camera.lookAt(0.15, 1.72, 0.25);
 
     this.areaMeshes.forEach((mats, area) => {
       const active = this.activeAreas.has(area);
-      mats.fill.opacity = active ? 0.22 + this.pulse * 0.22 : 0.0;
-      mats.edge.opacity = active ? 0.96 : 0.26;
+      mats.fill.opacity = active ? 0.14 + this.pulse * 0.14 : 0.0;
+      if (area === 'entrance') {
+        mats.edge.color.setHex(active ? 0xde122c : 0xffffff);
+        mats.edge.opacity = active ? 0.96 : 0.85;
+      } else {
+        mats.edge.opacity = active ? 0.92 : 0.28;
+      }
     });
 
     this.renderer.render(this.scene, this.camera);
