@@ -241,19 +241,20 @@ html.gl-ready .sr-stage-asset {
   color: #000;
 }
 
-/* Custom desktop cursor (exact live False Saint behaviour) */
+/* Custom desktop cursor (composited transform positioning, exact live False Saint look) */
 #cur {
   position: fixed;
-  left: -99px;
-  top: -99px;
+  left: 0;
+  top: 0;
   z-index: 90;
   pointer-events: none;
   display: none;
   background: var(--red);
   color: #000;
-  width: 10px;
+  min-width: 10px;
   height: 10px;
-  transform: translate(-50%, -50%);
+  transform: translate3d(-99px, -99px, 0) translate(-50%, -50%);
+  will-change: transform, opacity;
   align-items: center;
   justify-content: center;
   white-space: nowrap;
@@ -263,21 +264,19 @@ html.gl-ready .sr-stage-asset {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  transition: width 0.16s var(--e), height 0.16s var(--e), padding 0.16s var(--e), background 0.15s ease, opacity 0.15s ease;
+  transition: background 0.15s ease, opacity 0.15s ease;
 }
 #cur.big {
-  width: auto;
   height: 32px;
   padding: 0 10px;
-  transform: translate(14px, -40px);
 }
 body[data-gh="s"] #cur {
   background: #000;
   color: #fff;
 }
 @keyframes curb {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); }
-  50% { transform: translate(-50%, -50%) scale(1.7); }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
 }
 body.cidle #cur:not(.big) {
   animation: curb 2.4s ease-in-out infinite;
@@ -593,14 +592,15 @@ main, header, footer {
   position: absolute;
   left: 0;
   right: 0;
+  top: 0;
   height: 2px;
   background: #fff;
-  transition: transform 0.25s var(--e), top 0.25s var(--e);
+  transition: transform 0.25s var(--e);
 }
-.mnb-icon b:first-child { top: 0; }
-.mnb-icon b:last-child { top: 7px; }
-.bar-menu.x .mnb-icon b:first-child { top: 3.5px; transform: rotate(45deg); }
-.bar-menu.x .mnb-icon b:last-child { top: 3.5px; transform: rotate(-45deg); }
+.mnb-icon b:first-child { transform: translateY(0); }
+.mnb-icon b:last-child { transform: translateY(7px); }
+.bar-menu.x .mnb-icon b:first-child { transform: translateY(3.5px) rotate(45deg); }
+.bar-menu.x .mnb-icon b:last-child { transform: translateY(3.5px) rotate(-45deg); }
 
 /* ============================================================================
    3. MENU OVERLAY
@@ -1482,13 +1482,16 @@ main, header, footer {
   color: #fff;
 }
 .hm-detail {
-  max-height: 0;
-  overflow: hidden;
+  display: grid;
+  grid-template-rows: 0fr;
   opacity: 0;
-  transition: max-height 0.35s var(--e), opacity 0.28s ease;
+  transition: grid-template-rows 0.35s var(--e), opacity 0.28s ease;
+}
+.hm-detail > div {
+  overflow: hidden;
 }
 .hm-item.active .hm-detail {
-  max-height: 180px;
+  grid-template-rows: 1fr;
   opacity: 1;
 }
 .hm-detail h3 {

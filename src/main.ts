@@ -43,7 +43,16 @@ function mountCyclingBadge(container: HTMLElement | null): void {
 interface WordGroup {
   el: HTMLElement;
   words: HTMLSpanElement[];
+  stickySection: HTMLElement | null;
+  stickyStart: number;
+  stickyEnd: number;
 }
+
+const STICKY_REVEAL_RANGES: Record<string, { sectionId: string; start: number; end: number }> = {
+  creedh: { sectionId: 'creed', start: 0.0, end: 0.78 },
+  turnCrossText: { sectionId: 'turn', start: 0.12, end: 0.88 },
+  stageTitle: { sectionId: 'stage', start: 0.0, end: 0.62 },
+};
 
 function splitRevealWords(): WordGroup[] {
   const groups: WordGroup[] = [];
@@ -61,25 +70,50 @@ function splitRevealWords(): WordGroup[] {
       if (i < parts.length - 1) el.appendChild(document.createTextNode(' '));
       words.push(span);
     });
-    groups.push({ el, words });
+    const stickyCfg = STICKY_REVEAL_RANGES[el.id];
+    const stickySection = stickyCfg ? document.getElementById(stickyCfg.sectionId) : null;
+    groups.push({
+      el,
+      words,
+      stickySection,
+      stickyStart: stickyCfg?.start ?? 0,
+      stickyEnd: stickyCfg?.end ?? 1,
+    });
   });
   return groups;
+}
+
+function getSectionProgress(el: HTMLElement): number {
+  const r = el.getBoundingClientRect();
+  const total = Math.max(1, el.offsetHeight - window.innerHeight);
+  return Math.max(0, Math.min(1, -r.top / total));
 }
 
 function updateRevealWords(groups: WordGroup[]): void {
   const vh = window.innerHeight || 900;
   for (const g of groups) {
-    const r = g.el.getBoundingClientRect();
-    // Already scrolled past or well inside the viewport -> light fully so nothing stays dim on fast scroll/captures
-    if (r.top < vh * 0.42) {
-      for (let i = 0; i < g.words.length; i++) {
-        g.words[i].classList.add('lit');
+    let progress = 0;
+    if (g.stickySection) {
+      const sr = g.stickySection.getBoundingClientRect();
+      if (sr.bottom <= 0) {
+        progress = 1;
+      } else if (sr.top >= vh) {
+        progress = 0;
+      } else {
+        const sp = getSectionProgress(g.stickySection);
+        const span = Math.max(0.01, g.stickyEnd - g.stickyStart);
+        progress = Math.max(0, Math.min(1, (sp - g.stickyStart) / span));
       }
-      continue;
+    } else {
+      const r = g.el.getBoundingClientRect();
+      if (r.top < vh * 0.42) {
+        progress = 1;
+      } else {
+        const start = vh * 1.0;
+        const end = vh * 0.42;
+        progress = Math.max(0, Math.min(1, (start - r.top) / Math.max(1, start - end)));
+      }
     }
-    const start = vh * 1.0;
-    const end = vh * 0.42;
-    const progress = Math.max(0, Math.min(1, (start - r.top) / Math.max(1, start - end)));
     const litCount = Math.round(progress * g.words.length);
     for (let i = 0; i < g.words.length; i++) {
       g.words[i].classList.toggle('lit', i < litCount);
@@ -371,20 +405,50 @@ function boot(): void {
     if (idx % 2 === 1) el.classList.add('dot-light');
   });
 
+  // Custom cursor reset helper (clears stuck labels such as "ENTER" when DOM hides under pointer)
+  const curEl = document.getElementById('cur');
+  const clearCursorState = () => {
+    if (!curEl) return;
+    curEl.classList.remove('big');
+    curEl.textContent = '';
+    delete document.body.dataset.gh;
+  };
+
   // Opening Gate
   const gate = document.getElementById('gate');
+  const gateSound = document.getElementById('gs');
+  let gateFinalized = false;
+  const finishGateClose = () => {
+    if (!gate || gateFinalized) return;
+    gateFinalized = true;
+    gate.classList.add('gone');
+    gate.hidden = true;
+    gate.setAttribute('aria-hidden', 'true');
+  };
   const enterSite = (withSound: boolean) => {
-    if (!gate || gate.classList.contains('closing')) return;
+    if (!gate || gate.classList.contains('closing') || gateFinalized) return;
+    clearCursorState();
     audio.setSoundEnabled(withSound);
     gate.classList.add('closing');
     document.body.classList.remove('gate-lock');
-    window.setTimeout(() => {
-      gate.classList.add('gone');
-      gate.hidden = true;
-      gate.setAttribute('aria-hidden', 'true');
-    }, 680);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      finishGateClose();
+      return;
+    }
+    let fallbackTimer = 0;
+    const onEnd = (e: TransitionEvent) => {
+      if (e.target !== gateSound || e.propertyName !== 'transform') return;
+      gateSound?.removeEventListener('transitionend', onEnd);
+      window.clearTimeout(fallbackTimer);
+      finishGateClose();
+    };
+    gateSound?.addEventListener('transitionend', onEnd);
+    fallbackTimer = window.setTimeout(() => {
+      gateSound?.removeEventListener('transitionend', onEnd);
+      finishGateClose();
+    }, 820);
   };
-  document.getElementById('gs')?.addEventListener('click', () => enterSite(true));
+  gateSound?.addEventListener('click', () => enterSite(true));
   document.getElementById('gq')?.addEventListener('click', () => enterSite(false));
 
   // Header Sound Toggle
@@ -402,6 +466,7 @@ function boot(): void {
   let menuOpen = false;
 
   const setMenuOpen = (open: boolean) => {
+    clearCursorState();
     menuOpen = open;
     menu?.classList.toggle('open', open);
     menu?.setAttribute('aria-hidden', String(!open));
@@ -550,8 +615,10 @@ function boot(): void {
       li.innerHTML = `
         <span class="hm-year">${m.year}</span>
         <div class="hm-detail">
-          <h3>${m.title}</h3>
-          <p>${m.body}</p>
+          <div>
+            <h3>${m.title}</h3>
+            <p>${m.body}</p>
+          </div>
         </div>
       `;
       li.addEventListener('click', () => {
@@ -690,37 +757,51 @@ function boot(): void {
   };
   requestAnimationFrame(loop);
 
-  // Custom desktop cursor (exact live False Saint #cur square + idle breathe + label expand)
-  const curEl = document.getElementById('cur');
+  // Custom desktop cursor (composited translate3d + label pill + idle breathe)
   if (curEl && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     document.body.classList.add('cc');
     let idleTimer: number | null = null;
+    let curX = -99;
+    let curY = -99;
+    const applyCursorPos = () => {
+      const isBig = curEl.classList.contains('big');
+      const ox = isBig ? 14 : 0;
+      const oy = isBig ? -40 : 0;
+      curEl.style.transform = isBig
+        ? `translate3d(${curX + ox}px, ${curY + oy}px, 0)`
+        : `translate3d(${curX}px, ${curY}px, 0) translate(-50%, -50%)`;
+    };
     window.addEventListener('pointermove', (e) => {
-      curEl.style.left = `${e.clientX}px`;
-      curEl.style.top = `${e.clientY}px`;
+      curX = e.clientX;
+      curY = e.clientY;
       document.body.classList.remove('cidle');
       if (idleTimer !== null) window.clearTimeout(idleTimer);
       idleTimer = window.setTimeout(() => document.body.classList.add('cidle'), 1200);
 
       const target = e.target as HTMLElement | null;
-      const onGateSound = Boolean(target?.closest('#gs') && gate && !gate.classList.contains('gone'));
+      const onGateSound = Boolean(target?.closest('#gs') && gate && !gate.classList.contains('gone') && !gate.classList.contains('closing'));
       if (onGateSound) document.body.dataset.gh = 's';
       else delete document.body.dataset.gh;
 
       const curHost = target?.closest<HTMLElement>('[data-cur]');
       const label = curHost?.dataset.cur;
-      if (label) {
+      if (label && !(gate && gate.classList.contains('closing') && curHost?.closest('#gate'))) {
         curEl.classList.add('big');
-        curEl.textContent = label;
+        if (curEl.textContent !== label) curEl.textContent = label;
       } else {
         curEl.classList.remove('big');
-        curEl.textContent = '';
+        if (curEl.textContent) curEl.textContent = '';
       }
+      applyCursorPos();
     });
-    document.documentElement.addEventListener('mouseleave', () => {
-      curEl.style.left = '-99px';
-      curEl.style.top = '-99px';
-    });
+    const hideCursor = () => {
+      clearCursorState();
+      curX = -99;
+      curY = -99;
+      applyCursorPos();
+    };
+    document.documentElement.addEventListener('mouseleave', hideCursor);
+    window.addEventListener('blur', hideCursor);
   }
 
   window.addEventListener('pagehide', () => {
