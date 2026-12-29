@@ -527,7 +527,26 @@ function boot(): void {
     audio.seek(ratio);
   });
 
+  let lastArtistId: string | null = null;
+  let lastPlaying = false;
+  let lastSoundEnabled = false;
+  let stateInitialized = false;
+
   audio.subscribe((snap) => {
+    const artistId = snap.artist?.id ?? null;
+    if (
+      stateInitialized &&
+      artistId === lastArtistId &&
+      snap.playing === lastPlaying &&
+      snap.soundEnabled === lastSoundEnabled
+    ) {
+      return;
+    }
+    stateInitialized = true;
+    lastArtistId = artistId;
+    lastPlaying = snap.playing;
+    lastSoundEnabled = snap.soundEnabled;
+
     // Sync header sound toggle
     if (sndBtn) {
       sndBtn.classList.toggle('on', snap.soundEnabled);
@@ -537,9 +556,9 @@ function boot(): void {
       sndLabel.textContent = snap.soundEnabled ? 'Sound on' : 'Sound off';
     }
 
-    // Sync lineup active rows
+    // Sync lineup active rows without innerHTML churn
     artistButtons.forEach((btn, id) => {
-      const isCurrent = snap.artist?.id === id;
+      const isCurrent = artistId === id;
       const isPlaying = isCurrent && snap.playing;
       btn.classList.toggle('active', isCurrent);
       btn.closest('.artist-row')?.classList.toggle('on', isCurrent);
@@ -547,7 +566,12 @@ function boot(): void {
       btn.setAttribute('aria-pressed', String(isPlaying));
       const playLabel = btn.querySelector('.artist-play');
       if (playLabel) {
-        playLabel.innerHTML = isPlaying ? '<b aria-hidden="true">II</b><span>Pause</span>' : '<b aria-hidden="true">▶</b><span>Play</span>';
+        const icon = playLabel.querySelector('b');
+        const txt = playLabel.querySelector('span');
+        const nextIcon = isPlaying ? 'II' : '▶';
+        const nextTxt = isPlaying ? 'Pause' : 'Play';
+        if (icon && icon.textContent !== nextIcon) icon.textContent = nextIcon;
+        if (txt && txt.textContent !== nextTxt) txt.textContent = nextTxt;
       }
     });
 
@@ -568,6 +592,12 @@ function boot(): void {
       if (pwc) {
         drawWaveform(pwc, audio.getWaveform(snap.artist, 92), snap.progress);
       }
+    }
+  });
+
+  audio.subscribeProgress((prog) => {
+    if (prog.artist && pwc) {
+      drawWaveform(pwc, audio.getWaveform(prog.artist, 92), prog.progress);
     }
   });
 
