@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>False Saint | Underground Techno Festival</title>
+  <meta name="description" content="Two nights of underground techno at Cinder Hall. An international lineup, immersive sound and a dancefloor that stays alive until morning. 20/21 August 2027." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="manifest" href="./site.webmanifest" />
+  <link rel="preload" href="./assets/fonts/FS-A-t.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./assets/fonts/PirataOne-t.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./assets/fonts/Inter-Regular-t.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./assets/fonts/Inter-Medium-t.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./assets/fonts/InterDisplay-SemiBold-t.woff2" as="font" type="font/woff2" crossorigin />
+</head>
+<body class="gate-lock">
+  <!-- Custom Cursor (desktop fine pointers only, matches live site) -->
+  <div id="cur" aria-hidden="true"></div>
+
+  <!-- Full-viewport atmospheric Saint canvas -->
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <!-- Opening Entry Gate -->
+  <div id="gate" role="dialog" aria-modal="true" aria-label="Choose how to enter the site">
+    <div class="gate-split">
+      <button type="button" id="gs" class="gate-half gate-sound" data-enter="1" data-cur="Enter">
+        <span class="gate-eq" aria-hidden="true"><b></b><b></b><b></b></span>
+        <span class="gate-title">Enter<br />with sound</span>
+        <span class="gate-note">Recommended for the best experience</span>
+      </button>
+      <button type="button" id="gq" class="gate-half gate-silent" data-enter="0" data-cur="Enter">
+        <span class="gate-eq gate-eq-off" aria-hidden="true"><b></b><b></b><b></b><i class="slash"></i></span>
+        <span class="gate-title">Enter<br />in silence</span>
+      </button>
+      <div class="gate-badge" aria-hidden="true">
+        <div class="cycle-badge" id="gateBadge"></div>
+      </div>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Persistent Header Bar -->
+  <header id="bar">
+    <a class="brand-mark" href="#hero" data-go="hero" aria-label="False Saint, back to top">
+      <span class="cycle-badge" id="headerBadge" aria-hidden="true"></span>
+    </a>
+
+    <div class="bar-right">
+      <button type="button" id="snd" class="bar-snd" aria-pressed="false" aria-label="Toggle sound">
+        <span class="snd-eq" aria-hidden="true"><b></b><b></b><b></b></span>
+        <span id="sndLabel">Sound off</span>
+      </button>
+      <a class="btn-red bar-tix" href="#tickets" data-go="tickets">Tickets</a>
+      <button type="button" id="mnb" class="bar-menu" aria-expanded="false" aria-controls="menu">
+        <span class="mnb-icon" aria-hidden="true"><b></b><b></b></span>
+        <span id="mnbLabel">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-Screen Navigation Overlay -->
+  <div id="menu" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true" inert>
+    <div class="menu-inner">
+      <nav class="menu-nav" aria-label="Main sections">
+        <a href="#lineup" data-go="lineup" data-preview="./assets/img/ph_wall3-f8581a.webp">Lineup</a>
+        <a href="#nights2" data-go="nights2" data-preview="./assets/img/hall_base4-08b3e4.webp">Timetable</a>
+        <a href="#hall" data-go="hall" data-preview="./assets/img/ph_booth2-46e7a9.webp">The hall</a>
+        <a href="#tickets" data-go="tickets" data-preview="./assets/img/ph_crowd2-c27bfd.webp">Tickets</a>
+        <a href="#faq" data-go="faq" data-preview="./assets/img/st_front-7fa3ad.webp">Questions</a>
+      </nav>
+      <div class="menu-preview" aria-hidden="true">
+        <img id="menuPreviewImg" src="./assets/img/hall_base4-08b3e4.webp" alt="" />
+        <div class="menu-halftone"></div>
+      </div>
+    </div>
+    <div class="menu-foot">
+      <div class="mf-left">
+        <span class="red">20/21 Aug 2027</span>
+        <span>Cinder Hall</span>
+      </div>
+      <div class="mf-right">
+        <span>Doors 22:00</span>
+        <span>Last entry 02:00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main id="main">
+    <!-- 1. HERO -->
+    <section id="hero" aria-label="False Saint">
+      <h1 class="sr-only">False Saint</h1>
+      <div class="hero-wordmark" aria-hidden="true">
+        <span>False</span>
+        <span>Saint</span>
+      </div>
+      <img class="sr-stage-asset" src="./assets/img/st_front-405d16.webp" alt="" width="960" height="1200" aria-hidden="true" />
+
+      <!-- Subtle interactive hold-to-raise-the-light control -->
+      <div class="hero-light-ctrl">
+        <button type="button" id="holdLight" class="hold-btn" data-cur="Hold" aria-label="Hold to raise the light">
+          <span class="hold-count mono" id="lightCounter">000</span>
+          <span class="hold-text">Hold to raise the light</span>
+        </button>
+      </div>
+
+      <div class="hero-bottom">
+        <div class="hb-left">
+          <div class="hb-date">20/21 Aug 2027</div>
+          <div class="hb-venue">Cinder Hall</div>
+        </div>
+        <div class="hb-right">
+          <span class="hb-price">Tickets from <strong>€48</strong></span>
+          <a class="btn-red hb-cta" href="#tickets" data-go="tickets">
+            <span>Get notified</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CREED -->
+    <section id="creed" aria-label="About the festival">
+      <div class="creed-stick">
+        <h2 id="creedh" class="reveal-words">Nobody here is holy. We built a saint out of plaster and red light, and for two nights the bass decides how bright it burns.</h2>
+        <div class="creed-lower">
+          <p id="creedp">After our March warm-up, False Saint returns to the old brickworks for a full weekend. Ten guest artists and the house residents play across two rooms: the Nave upstairs and the Crypt below. Techno, electro, breaks and live sets. Doors at 22:00, last entry at 02:00. No phones on the dance floor.</p>
+          <div class="creed-seal" id="creedSeal"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LINEUP -->
+    <section id="lineup" aria-labelledby="sh1">
+      <div class="col-wrap">
+        <div class="sec-hd">
+          <div class="sec-label" id="sh1">Lineup</div>
+          <h2 class="sec-title">Ten artists,<br />two nights</h2>
+          <p class="sec-note">Select an artist to hear a preview.</p>
+        </div>
+        <div id="nights"></div>
+      </div>
+    </section>
+
+    <!-- 4. TIMETABLE -->
+    <section id="nights2" aria-labelledby="sh2">
+      <div class="col-wrap">
+        <div class="sec-hd-wide">
+          <div class="sec-label" id="sh2">Timetable</div>
+          <p class="lead-copy"><strong>Both nights, 22:00–06:00.</strong> Guest artists play in the Nave and the Crypt. Residents fill the gaps and close each night.</p>
+          <div class="tt-meta mono">Doors 22:00 · Last entry 02:00</div>
+        </div>
+
+        <div class="day-tabs" role="tablist" aria-label="Festival nights">
+          <button type="button" class="day-tab active" role="tab" aria-selected="true" aria-controls="ttPanel" data-day="friday">Friday 20 Aug</button>
+          <button type="button" class="day-tab" role="tab" aria-selected="false" aria-controls="ttPanel" data-day="saturday">Saturday 21 Aug</button>
+        </div>
+
+        <div id="ttPanel" class="tt-grid" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- 5. THE TURN (3D Cross Centerpiece) -->
+    <section id="turn" aria-label="The saint and the cross">
+      <div class="turn-stick">
+        <div class="turn-bg" id="turnStage" data-cur="Turn"></div>
+        <div class="turn-content">
+          <div class="turn-left">
+            <h2 class="turn-head">A four-metre plaster saint stands in the middle of the Nave.</h2>
+            <p class="turn-cap">Its light moves with the bass. It comes down after the last set on Sunday morning.</p>
+          </div>
+          <div class="turn-right">
+            <h2 class="turn-cross reveal-words" id="turnCrossText">The cross hangs above the entrance. You'll see it on the posters, the walls and your wristband. Keep it on for re-entry.</h2>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. INSIDE / PHOTOGRAPHY SPREAD -->
+    <section id="spread" aria-labelledby="sh3">
+      <div class="sec-hd-wide spread-hd">
+        <div class="sec-label" id="sh3">Inside</div>
+        <p class="lead-copy reveal-words" id="spreadLead">Cinder Hall, the warm-up night. March 2026. One room, 300 people, music until morning.</p>
+      </div>
+
+      <div class="spread-grid">
+        <figure class="sp-fig sp-wall">
+          <div class="sp-frame">
+            <img src="./assets/img/ph_wall3-935094.webp" width="896" height="1200" loading="lazy" alt="The main room: a marble face fills the wall of screens above the crowd, white beams cross the roof" />
+          </div>
+          <figcaption class="mono">THE WALL</figcaption>
+        </figure>
+
+        <figure class="sp-fig sp-mark">
+          <div class="sp-frame sp-frame-mark">
+            <img src="./assets/img/mc-e5e40a.webp" width="600" height="750" loading="lazy" alt="The metallic steel False Saint cross illuminated in crimson edge light" />
+          </div>
+          <figcaption class="mono">THE MARK</figcaption>
+          <p class="sp-copy reveal-words" id="markCopy">Six metres of steel above the main entrance. The same mark is on the posters, the signs and the wristbands.</p>
+        </figure>
+
+        <figure class="sp-fig sp-booth">
+          <div class="sp-frame">
+            <img src="./assets/img/ph_booth2-7e37dc.webp" width="896" height="1200" loading="lazy" alt="The DJ booth from behind: decks in red light, the cross on the wall of screens above" />
+          </div>
+          <figcaption class="mono">THE BOOTH</figcaption>
+        </figure>
+
+        <figure class="sp-fig sp-floor">
+          <div class="sp-frame">
+            <img src="./assets/img/ph_crowd2-580203.webp" width="896" height="1200" loading="lazy" alt="Four people on the dance floor, one arm raised with the festival wristband" />
+          </div>
+          <figcaption class="mono">THE FLOOR</figcaption>
+        </figure>
+
+        <figure class="sp-fig sp-rule">
+          <div class="sp-frame sp-frame-phone">
+            <img src="./assets/img/phone3-313b81.webp" width="680" height="680" loading="lazy" alt="A hand holds up a black phone in the red light of the club; a round red sticker with a smiley covers its cameras" />
+          </div>
+          <figcaption class="mono">THE RULE</figcaption>
+          <p class="sp-copy reveal-words" id="ruleCopy">No phones on the dance floor. We cover cameras at the entrance, and our photographer is there both nights.</p>
+        </figure>
+
+        <figure class="sp-fig sp-hands">
+          <div class="sp-frame sp-frame-wide">
+            <img src="./assets/img/fs_hands2c-7dc9d8.webp" width="928" height="1152" loading="lazy" alt="Raised hands against red beams and smoke" />
+          </div>
+          <figcaption class="mono">THE FRONT ROWS</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 7. MAIN STAGE -->
+    <section id="stage" aria-label="Main stage">
+      <div class="stage-stick">
+        <img class="stage-base-img" src="./assets/img/hall_base4-fc3708.webp" width="2400" height="1339" alt="The Nave from the back: brick walls, a full floor, the DJ booth and the wall of screens in a black truss behind it" />
+        <canvas id="stageCanvas" aria-hidden="true"></canvas>
+        <div class="stage-copy">
+          <div class="sec-label">Main stage</div>
+          <h2 class="stage-title reveal-words" id="stageTitle">One film, both nights. The screens behind the booth play it slowly, moving with the music. No strobes.</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. THE HALL -->
+    <section id="hall" aria-labelledby="sh5">
+      <div class="sec-hd-wide hall-hd">
+        <div class="sec-label" id="sh5">The hall</div>
+        <p class="lead-copy reveal-words" id="hallLead">Cinder Hall made bricks for ninety years. Now it makes noise.</p>
+      </div>
+
+      <div class="hall-scroll" id="hallScroll">
+        <div class="hall-stick">
+          <div class="hall-visual">
+            <canvas id="hdc" aria-label="Isometric wireframe diagram of Cinder Hall showing Nave, Crypt, Courtyard and Entrance"></canvas>
+          </div>
+          <div class="hall-tags mono" role="group" aria-label="Venue areas">
+            <button type="button" class="htag active" data-area="nave">Nave</button>
+            <button type="button" class="htag" data-area="crypt">Crypt</button>
+            <button type="button" class="htag" data-area="courtyard">Courtyard</button>
+            <button type="button" class="htag" data-area="entrance">Entrance</button>
+          </div>
+
+          <ol class="hall-timeline" id="hallTimeline"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. TICKETS -->
+    <section id="tickets" aria-labelledby="sh6">
+      <div class="sec-hd-wide tix-hd">
+        <div class="sec-label" id="sh6">Tickets</div>
+        <p class="lead-copy reveal-words" id="tixLead">Tickets are released in three rounds. Leave your email and we'll tell you when one opens.</p>
+      </div>
+
+      <div class="passes">
+        <!-- Release 01 -->
+        <article class="pass pass-sold">
+          <div class="pass-body">
+            <div class="pass-top mono">
+              <span>Release 01</span>
+              <span>Sold out</span>
+            </div>
+            <div class="pass-name">
+              <span class="strike-text">Early<br />release</span>
+              <i class="halftone-num" aria-hidden="true">01</i>
+            </div>
+            <p class="pass-desc">The first batch of one-night tickets and weekend passes.</p>
+            <div class="pass-prices">
+              <div>
+                <span class="mono lbl">One night</span>
+                <strong class="price"><s>€39</s></strong>
+              </div>
+              <div>
+                <span class="mono lbl">Both nights</span>
+                <strong class="price"><s>€64</s></strong>
+              </div>
+            </div>
+            <div class="pass-action">
+              <div class="pass-plq">No tickets left</div>
+            </div>
+          </div>
+          <div class="pass-perf" aria-hidden="true"></div>
+          <div class="pass-stub" aria-hidden="true">
+            <div class="barcode" data-seed="1"></div>
+            <span class="mono">FS27-1</span>
+          </div>
+        </article>
+
+        <!-- Release 02 -->
+        <article class="pass pass-active">
+          <div class="pass-body">
+            <div class="pass-top mono">
+              <span>Release 02</span>
+              <span>Opens 1 Mar, 12:00</span>
+            </div>
+            <div class="pass-name pass-name-ring">
+              <span>Second<br />release</span>
+              <i class="halftone-num" aria-hidden="true">02</i>
+              <canvas class="spray-ring" id="tixSpray" aria-hidden="true"></canvas>
+            </div>
+            <p class="pass-desc">The next batch goes on sale on 1 March.</p>
+            <div class="pass-prices">
+              <div>
+                <span class="mono lbl">One night</span>
+                <strong class="price">€48</strong>
+              </div>
+              <div>
+                <span class="mono lbl">Both nights</span>
+                <strong class="price">€79</strong>
+              </div>
+            </div>
+            <div class="notify-wrap">
+              <div class="notify-meta mono">
+                <label for="notifyEmail">Get notified</label>
+                <span id="countdown">00D 00H 00M 00S</span>
+              </div>
+              <form id="notifyForm" novalidate>
+                <input type="email" id="notifyEmail" name="email" placeholder="you@email.com" autocomplete="email" inputmode="email" required />
+                <button type="submit" id="notifySubmit">Notify me</button>
+              </form>
+              <p class="notify-status mono" id="notifyStatus" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="pass-perf" aria-hidden="true"></div>
+          <div class="pass-stub" aria-hidden="true">
+            <div class="barcode" data-seed="2"></div>
+            <span class="mono">FS27-2</span>
+          </div>
+        </article>
+
+        <!-- Release 03 -->
+        <article class="pass pass-future">
+          <div class="pass-body">
+            <div class="pass-top mono">
+              <span>Release 03</span>
+              <span>Opens 1 Jul, 12:00</span>
+            </div>
+            <div class="pass-name">
+              <span>Final<br />release</span>
+              <i class="halftone-num" aria-hidden="true">03</i>
+            </div>
+            <p class="pass-desc">The last release before the festival.</p>
+            <div class="pass-prices">
+              <div>
+                <span class="mono lbl">One night</span>
+                <strong class="price">€58</strong>
+              </div>
+              <div>
+                <span class="mono lbl">Both nights</span>
+                <strong class="price">€95</strong>
+              </div>
+            </div>
+            <div class="pass-action">
+              <div class="pass-plq pass-plq-outline">Not on sale yet</div>
+            </div>
+          </div>
+          <div class="pass-perf" aria-hidden="true"></div>
+          <div class="pass-stub" aria-hidden="true">
+            <div class="barcode" data-seed="3"></div>
+            <span class="mono">FS27-3</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 10. QUESTIONS / FAQ -->
+    <section id="faq" aria-labelledby="sh7">
+      <div class="faq-cols">
+        <div class="faq-head">
+          <div class="sec-label" id="sh7">Questions</div>
+          <p class="lead-copy"><strong>Before you come.</strong> The short answers.</p>
+        </div>
+        <div class="faq-list" id="fq"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="foot">
+    <div class="ftop">
+      <div class="fc">
+        <h3 class="mono">Where</h3>
+        <p>Cinder Hall<br />Nave and Crypt</p>
+      </div>
+      <div class="fc">
+        <h3 class="mono">When</h3>
+        <p>20/21 Aug 2027<br />22:00–06:00<br />Last entry 02:00</p>
+      </div>
+      <div class="fc">
+        <h3 class="mono">House rules</h3>
+        <p>18+<br />No phones<br />Look after each other</p>
+      </div>
+      <div class="fc fc-links">
+        <h3 class="mono">Go to</h3>
+        <a href="#lineup" data-go="lineup">Lineup</a>
+        <a href="#nights2" data-go="nights2">Timetable</a>
+        <a href="#hall" data-go="hall">The hall</a>
+        <a href="#tickets" data-go="tickets">Tickets</a>
+        <a href="#faq" data-go="faq">Questions</a>
+      </div>
+    </div>
+
+    <div class="fbot">
+      <div class="fdt">
+        <span>20/21 Aug 2027</span>
+        <span class="red">Cinder Hall</span>
+      </div>
+      <div class="fm" aria-label="False Saint">
+        <span>False</span>
+        <span>Saint</span>
+      </div>
+      <div class="end">
+        <span>False Saint — Concept festival recreation</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DOCKED AUDIO PLAYER BAR -->
+  <div id="plr" role="region" aria-label="Artist preview player" aria-hidden="true" inert>
+    <div class="pc">
+      <button type="button" id="pprev" aria-label="Previous set"><span aria-hidden="true">|◀</span></button>
+      <button type="button" id="ppl" class="ppl-btn" aria-label="Pause"><span id="pplIcon" aria-hidden="true">II</span></button>
+      <button type="button" id="pnext" aria-label="Next set"><span aria-hidden="true">▶|</span></button>
+    </div>
+    <div class="pi">
+      <b id="pnm">—</b>
+      <span id="pmeta">—</span>
+    </div>
+    <button type="button" id="pwv" aria-label="Seek in preview clip">
+      <canvas id="pwc" height="40" aria-hidden="true"></canvas>
+    </button>
+    <div class="pbpm mono" id="pbpm">— BPM</div>
+    <button type="button" id="pcl" class="pcl-btn" aria-label="Close player">Close</button>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
