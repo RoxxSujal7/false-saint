@@ -17,8 +17,8 @@ import { createSealMarkup, drawSprayOval } from './visuals/sprayMarks';
 /* ----------------------------------------------------------------------------
    1. Cycling Brand Badge (gate + header)
    -------------------------------------------------------------------------- */
-function mountCyclingBadge(container: HTMLElement | null): void {
-  if (!container) return;
+function mountCyclingBadge(container: HTMLElement | null): number | null {
+  if (!container) return null;
   const items = [
     `<span class="cycle-item ci-word on"><svg class="cx" viewBox="-34 -52 68 104"><path d="${CROSS_PATH}"/></svg><span>False Saint</span></span>`,
     `<span class="cycle-item ci-hall">Cinder Hall</span>`,
@@ -29,7 +29,7 @@ function mountCyclingBadge(container: HTMLElement | null): void {
   const nodes = [...container.querySelectorAll<HTMLElement>('.cycle-item')];
   let idx = 0;
 
-  window.setInterval(() => {
+  return window.setInterval(() => {
     nodes[idx]?.classList.remove('on');
     idx = (idx + 1) % nodes.length;
     nodes[idx]?.classList.add('on');
@@ -309,8 +309,8 @@ function drawWaveform(canvas: HTMLCanvasElement, peaks: number[], progress: numb
 /* ----------------------------------------------------------------------------
    5. Countdown Timer (opens 1 Mar 2027, 12:00 UTC)
    -------------------------------------------------------------------------- */
-function startCountdown(targetEl: HTMLElement | null): void {
-  if (!targetEl) return;
+function startCountdown(targetEl: HTMLElement | null): number | null {
+  if (!targetEl) return null;
   const target = new Date('2027-03-01T12:00:00Z').getTime();
   const update = () => {
     const diff = Math.max(0, target - Date.now());
@@ -321,13 +321,13 @@ function startCountdown(targetEl: HTMLElement | null): void {
     targetEl.textContent = `${String(d).padStart(2, '0')}D ${String(h).padStart(2, '0')}H ${String(m).padStart(2, '0')}M ${String(s).padStart(2, '0')}S`;
   };
   update();
-  window.setInterval(update, 1000);
+  return window.setInterval(update, 1000);
 }
 
 /* ----------------------------------------------------------------------------
    6. Smooth Anchor Navigation
    -------------------------------------------------------------------------- */
-function bindSmoothLinks(closeMenu: () => void): void {
+function bindSmoothLinks(closeMenu: () => void, reducedMotionQuery: MediaQueryList): void {
   document.querySelectorAll<HTMLAnchorElement>('[data-go]').forEach((link) => {
     link.addEventListener('click', (e) => {
       const id = link.dataset.go;
@@ -336,7 +336,10 @@ function bindSmoothLinks(closeMenu: () => void): void {
       if (!target) return;
       e.preventDefault();
       closeMenu();
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      target.scrollIntoView({
+        behavior: reducedMotionQuery.matches ? 'auto' : 'smooth',
+        block: 'start',
+      });
     });
   });
 }
@@ -346,10 +349,14 @@ function bindSmoothLinks(closeMenu: () => void): void {
    -------------------------------------------------------------------------- */
 function boot(): void {
   const audio = new FalseSaintAudioEngine();
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const intervalIds: number[] = [];
 
   // Cycling badges
-  mountCyclingBadge(document.getElementById('gateBadge'));
-  mountCyclingBadge(document.getElementById('headerBadge'));
+  const gateBadgeTimer = mountCyclingBadge(document.getElementById('gateBadge'));
+  if (gateBadgeTimer !== null) intervalIds.push(gateBadgeTimer);
+  const headerBadgeTimer = mountCyclingBadge(document.getElementById('headerBadge'));
+  if (headerBadgeTimer !== null) intervalIds.push(headerBadgeTimer);
 
   // Festival seal inside creed
   const sealHost = document.getElementById('creedSeal');
@@ -382,23 +389,26 @@ function boot(): void {
   requestAnimationFrame(paintSprays);
   window.addEventListener('resize', paintSprays);
 
-  // ResizeObserver so canvases stay crisp & never overflow on viewport switches (1440 -> 768 -> 390)
+  // ResizeObserver resizes only the observed stage containers (saintStage owns its own window resize)
+  let ro: ResizeObserver | null = null;
   if (typeof ResizeObserver !== 'undefined') {
-    const ro = new ResizeObserver(() => {
-      saintStage?.resize();
-      crossStage?.resize();
-      stageFilm?.resize();
-      hallWireframe?.resize();
+    ro = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.target.classList.contains('turn-bg')) crossStage?.resize();
+        else if (entry.target.classList.contains('stage-stick')) stageFilm?.resize();
+        else if (entry.target.classList.contains('hall-visual')) hallWireframe?.resize();
+      }
       paintSprays();
     });
-    document.querySelectorAll('.hall-visual, .turn-bg, .stage-stick').forEach((el) => ro.observe(el));
+    document.querySelectorAll('.hall-visual, .turn-bg, .stage-stick').forEach((el) => ro?.observe(el));
   }
 
   // Render barcodes & FAQ & Countdown
   renderBarcodes();
   const faqEl = document.getElementById('fq');
   if (faqEl) renderFaq(faqEl);
-  startCountdown(document.getElementById('countdown'));
+  const countdownTimer = startCountdown(document.getElementById('countdown'));
+  if (countdownTimer !== null) intervalIds.push(countdownTimer);
 
   // Add a subtle light dot to alternate labels for visual rhythm
   document.querySelectorAll('.sec-label').forEach((el, idx) => {
@@ -494,7 +504,7 @@ function boot(): void {
     link.addEventListener('focus', updatePreview);
   });
 
-  bindSmoothLinks(() => setMenuOpen(false));
+  bindSmoothLinks(() => setMenuOpen(false), reducedMotionQuery);
 
   // Lineup & Docked Player
   const nightsEl = document.getElementById('nights');
@@ -700,7 +710,7 @@ function boot(): void {
     }, 520);
   });
 
-  // Main Animation Loop
+  // Main Animation Loop with off-screen IntersectionObserver culling + tab visibility pause
   const turnSec = document.getElementById('turn');
   const stageSec = document.getElementById('stage');
   const hallScroll = document.getElementById('hallScroll');
@@ -712,23 +722,73 @@ function boot(): void {
     return Math.max(0, Math.min(1, -r.top / total));
   };
 
+  let saintActive = true;
+  let turnActive = true;
+  let stageActive = true;
+  let hallActive = true;
+  let io: IntersectionObserver | null = null;
+  const visibleSaintSections = new Set<Element>();
+
+  if (typeof IntersectionObserver !== 'undefined') {
+    saintActive = false;
+    turnActive = false;
+    stageActive = false;
+    hallActive = false;
+
+    const saintIds = new Set(['hero', 'creed', 'lineup', 'nights2']);
+    io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const id = entry.target.id;
+          if (saintIds.has(id)) {
+            if (entry.isIntersecting) visibleSaintSections.add(entry.target);
+            else visibleSaintSections.delete(entry.target);
+            saintActive = visibleSaintSections.size > 0;
+          } else if (id === 'turn') {
+            turnActive = entry.isIntersecting;
+          } else if (id === 'stage') {
+            stageActive = entry.isIntersecting;
+          } else if (id === 'hallScroll') {
+            hallActive = entry.isIntersecting;
+          }
+        }
+      },
+      { rootMargin: '200px 0px' },
+    );
+
+    ['hero', 'creed', 'lineup', 'nights2', 'turn', 'stage', 'hallScroll'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io?.observe(el);
+    });
+  }
+
+  let rafId: number | null = null;
+  let pageHidden = document.hidden;
+  let tornDown = false;
+
   const loop = (now: number) => {
+    if (tornDown || pageHidden) {
+      rafId = null;
+      return;
+    }
     const tSec = now / 1000;
     const sy = window.scrollY || 0;
     const bass = audio.getBassLevel();
 
-    saintStage?.setBassLevel(bass);
-    saintStage?.render(sy, tSec);
+    if (saintStage && saintActive) {
+      saintStage.setBassLevel(bass);
+      saintStage.render(sy, tSec);
+    }
 
-    if (crossStage) {
+    if (crossStage && turnActive) {
       crossStage.render(sectionProgress(turnSec), tSec, bass);
     }
 
-    if (stageFilm) {
+    if (stageFilm && stageActive) {
       stageFilm.render(sectionProgress(stageSec), tSec, bass);
     }
 
-    if (hallWireframe) {
+    if (hallWireframe && hallActive) {
       if (hallScroll && !manualAreaOverride) {
         const hp = sectionProgress(hallScroll);
         const nextIdx = Math.min(HALL_MILESTONES.length - 1, Math.floor(hp * HALL_MILESTONES.length));
@@ -740,14 +800,34 @@ function boot(): void {
     }
 
     updateRevealWords(wordGroups);
-    requestAnimationFrame(loop);
+    rafId = requestAnimationFrame(loop);
   };
-  requestAnimationFrame(loop);
+
+  const startLoop = () => {
+    if (tornDown || pageHidden || rafId !== null) return;
+    rafId = requestAnimationFrame(loop);
+  };
+  const stopLoop = () => {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  };
+
+  const onVisibilityChange = () => {
+    pageHidden = document.hidden;
+    if (pageHidden) stopLoop();
+    else startLoop();
+  };
+  document.addEventListener('visibilitychange', onVisibilityChange);
+  startLoop();
 
   // Custom desktop cursor (composited translate3d + label pill + idle breathe)
+  let idleTimer: number | null = null;
+  let onCursorMove: ((e: PointerEvent) => void) | null = null;
+  let hideCursor: (() => void) | null = null;
   if (curEl && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     document.body.classList.add('cc');
-    let idleTimer: number | null = null;
     let curX = -99;
     let curY = -99;
     const applyCursorPos = () => {
@@ -758,7 +838,7 @@ function boot(): void {
         ? `translate3d(${curX + ox}px, ${curY + oy}px, 0)`
         : `translate3d(${curX}px, ${curY}px, 0) translate(-50%, -50%)`;
     };
-    window.addEventListener('pointermove', (e) => {
+    onCursorMove = (e: PointerEvent) => {
       curX = e.clientX;
       curY = e.clientY;
       document.body.classList.remove('cidle');
@@ -780,18 +860,33 @@ function boot(): void {
         if (curEl.textContent) curEl.textContent = '';
       }
       applyCursorPos();
-    });
-    const hideCursor = () => {
+    };
+    hideCursor = () => {
       clearCursorState();
       curX = -99;
       curY = -99;
       applyCursorPos();
     };
+    window.addEventListener('pointermove', onCursorMove);
     document.documentElement.addEventListener('mouseleave', hideCursor);
     window.addEventListener('blur', hideCursor);
   }
 
   window.addEventListener('pagehide', () => {
+    tornDown = true;
+    stopLoop();
+    intervalIds.forEach((id) => window.clearInterval(id));
+    intervalIds.length = 0;
+    if (idleTimer !== null) window.clearTimeout(idleTimer);
+    ro?.disconnect();
+    io?.disconnect();
+    window.removeEventListener('resize', paintSprays);
+    document.removeEventListener('visibilitychange', onVisibilityChange);
+    if (onCursorMove) window.removeEventListener('pointermove', onCursorMove);
+    if (hideCursor) {
+      document.documentElement.removeEventListener('mouseleave', hideCursor);
+      window.removeEventListener('blur', hideCursor);
+    }
     saintStage?.dispose();
     crossStage?.dispose();
     stageFilm?.dispose();

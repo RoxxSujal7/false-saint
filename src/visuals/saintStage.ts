@@ -23,14 +23,22 @@ export class SaintStage {
   private pointerY = 0;
   private targetPointerX = 0;
   private targetPointerY = 0;
+  private reducedMotionQuery: MediaQueryList;
   private reducedMotion: boolean;
+  private ownedTextures: THREE.Texture[] = [];
+  private onReducedMotionBound: (e: MediaQueryListEvent) => void;
   private onResizeBound: () => void;
   private onPointerMoveBound: (e: PointerEvent) => void;
   private onContextLostBound: (e: Event) => void;
+  private onContextRestoredBound: () => void;
 
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
-    this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.reducedMotion = this.reducedMotionQuery.matches;
+    this.onReducedMotionBound = (e: MediaQueryListEvent) => {
+      this.reducedMotion = e.matches;
+    };
     this.onResizeBound = () => this.resize();
     this.onPointerMoveBound = (e: PointerEvent) => {
       if (this.reducedMotion) return;
@@ -39,13 +47,25 @@ export class SaintStage {
     };
     this.onContextLostBound = (e: Event) => {
       e.preventDefault();
+      this.disposeSceneResources();
+      this.renderer?.dispose();
       this.renderer = null;
+      this.scene = null;
+      this.camera = null;
+      this.saintGroup = null;
       this.initFallback2D();
     };
+    this.onContextRestoredBound = () => {
+      if (this.disposed || this.renderer) return;
+      this.fallbackCtx = null;
+      this.initWebGL();
+    };
 
+    this.reducedMotionQuery.addEventListener('change', this.onReducedMotionBound);
     window.addEventListener('resize', this.onResizeBound);
     window.addEventListener('pointermove', this.onPointerMoveBound);
     this.canvas.addEventListener('webglcontextlost', this.onContextLostBound, false);
+    this.canvas.addEventListener('webglcontextrestored', this.onContextRestoredBound, false);
 
     this.initWebGL();
   }
@@ -290,10 +310,12 @@ export class SaintStage {
     bumpTex.wrapS = THREE.RepeatWrapping;
     bumpTex.wrapT = THREE.RepeatWrapping;
     bumpTex.repeat.set(4, 5);
+    this.ownedTextures.push(bumpTex);
 
     const tex = new THREE.Texture(img);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.needsUpdate = true;
+    this.ownedTextures.push(tex);
 
     const frontMat = new THREE.MeshStandardMaterial({
       map: tex,
@@ -394,9 +416,15 @@ export class SaintStage {
     const breath = this.reducedMotion ? 0 : Math.sin(timeSec * 1.15) * 0.5 + 0.5;
 
     if (this.renderer && this.scene && this.camera && this.saintGroup) {
-      this.saintGroup.visible = alpha > 0.01;
+      if (alpha <= 0.01) {
+        this.saintGroup.visible = false;
+        if (this.embers) this.embers.visible = false;
+        this.renderer.clear();
+        return;
+      }
+      this.saintGroup.visible = true;
       if (this.embers) {
-        this.embers.visible = alpha > 0.01;
+        this.embers.visible = true;
         this.embers.rotation.y = this.reducedMotion ? 0 : timeSec * 0.028;
       }
 
@@ -456,11 +484,7 @@ export class SaintStage {
     }
   }
 
-  public dispose(): void {
-    this.disposed = true;
-    window.removeEventListener('resize', this.onResizeBound);
-    window.removeEventListener('pointermove', this.onPointerMoveBound);
-    this.canvas.removeEventListener('webglcontextlost', this.onContextLostBound);
+  private disposeSceneResources(): void {
     this.scene?.traverse((obj) => {
       if (obj instanceof THREE.Mesh || obj instanceof THREE.Points) {
         obj.geometry.dispose();
@@ -468,6 +492,22 @@ export class SaintStage {
         mats.forEach((m) => m.dispose());
       }
     });
+    this.ownedTextures.forEach((t) => t.dispose());
+    this.ownedTextures = [];
+  }
+
+  public dispose(): void {
+    this.disposed = true;
+    this.reducedMotionQuery.removeEventListener('change', this.onReducedMotionBound);
+    window.removeEventListener('resize', this.onResizeBound);
+    window.removeEventListener('pointermove', this.onPointerMoveBound);
+    this.canvas.removeEventListener('webglcontextlost', this.onContextLostBound);
+    this.canvas.removeEventListener('webglcontextrestored', this.onContextRestoredBound);
+    this.disposeSceneResources();
     this.renderer?.dispose();
+    this.renderer = null;
+    this.scene = null;
+    this.camera = null;
+    this.saintGroup = null;
   }
 }

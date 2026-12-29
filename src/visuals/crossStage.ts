@@ -12,13 +12,29 @@ export class CrossStage {
   private envRT: THREE.WebGLRenderTarget | null = null;
   private embers: THREE.Points | null = null;
   private fallbackImg: HTMLImageElement | null = null;
+  private ownedTextures: THREE.Texture[] = [];
+  private reducedMotionQuery: MediaQueryList;
   private reducedMotion: boolean;
-  private onResizeBound: () => void;
+  private onReducedMotionBound: (e: MediaQueryListEvent) => void;
+  private onContextLostBound: (e: Event) => void;
 
   constructor(container: HTMLElement) {
     this.container = container;
-    this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this.onResizeBound = () => this.resize();
+    this.reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.reducedMotion = this.reducedMotionQuery.matches;
+    this.onReducedMotionBound = (e: MediaQueryListEvent) => {
+      this.reducedMotion = e.matches;
+    };
+    this.onContextLostBound = (e: Event) => {
+      e.preventDefault();
+      this.disposeSceneResources();
+      this.renderer?.dispose();
+      this.renderer = null;
+      this.scene = null;
+      this.camera = null;
+      this.mountFallback();
+    };
+    this.reducedMotionQuery.addEventListener('change', this.onReducedMotionBound);
     this.init();
   }
 
@@ -30,11 +46,7 @@ export class CrossStage {
       renderer.toneMappingExposure = 1.24;
       renderer.domElement.className = 'turn-gl';
       renderer.domElement.setAttribute('aria-hidden', 'true');
-      renderer.domElement.addEventListener('webglcontextlost', (e) => {
-        e.preventDefault();
-        this.renderer = null;
-        this.mountFallback();
-      });
+      renderer.domElement.addEventListener('webglcontextlost', this.onContextLostBound, false);
       this.container.appendChild(renderer.domElement);
 
       const scene = new THREE.Scene();
@@ -62,6 +74,13 @@ export class CrossStage {
 
       this.envRT = pmrem.fromScene(envScene, 0.035);
       scene.environment = this.envRT.texture;
+      envScene.traverse((obj) => {
+        if (obj instanceof THREE.Mesh) {
+          obj.geometry.dispose();
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          mats.forEach((m) => m.dispose());
+        }
+      });
       pmrem.dispose();
 
       // Lighting rig emphasizing machined bevel facets
@@ -121,10 +140,12 @@ export class CrossStage {
       metalTex.colorSpace = THREE.SRGBColorSpace;
       metalTex.wrapS = THREE.RepeatWrapping;
       metalTex.wrapT = THREE.RepeatWrapping;
+      this.ownedTextures.push(metalTex);
 
       const roughTex = new THREE.CanvasTexture(roughCanvas);
       roughTex.wrapS = THREE.RepeatWrapping;
       roughTex.wrapT = THREE.RepeatWrapping;
+      this.ownedTextures.push(roughTex);
 
       // Exact False Saint sharp diamond-flare cross profile
       const shape = new THREE.Shape();
@@ -187,6 +208,7 @@ export class CrossStage {
       ringTex.colorSpace = THREE.SRGBColorSpace;
       ringTex.wrapS = THREE.RepeatWrapping;
       ringTex.anisotropy = 4;
+      this.ownedTextures.push(ringTex);
 
       const ringGeo = new THREE.CylinderGeometry(1.78, 1.78, 0.44, 72, 1, true);
       const ringMat = new THREE.MeshBasicMaterial({
@@ -234,7 +256,6 @@ export class CrossStage {
       this.embers = embers;
 
       this.resize();
-      window.addEventListener('resize', this.onResizeBound);
     } catch {
       this.mountFallback();
     }
@@ -287,8 +308,7 @@ export class CrossStage {
     this.renderer.render(this.scene, this.camera);
   }
 
-  public dispose(): void {
-    window.removeEventListener('resize', this.onResizeBound);
+  private disposeSceneResources(): void {
     this.scene?.traverse((obj) => {
       if (obj instanceof THREE.Mesh || obj instanceof THREE.Points) {
         obj.geometry.dispose();
@@ -296,7 +316,19 @@ export class CrossStage {
         mats.forEach((m) => m.dispose());
       }
     });
+    this.ownedTextures.forEach((t) => t.dispose());
+    this.ownedTextures = [];
     this.envRT?.dispose();
+    this.envRT = null;
+  }
+
+  public dispose(): void {
+    this.reducedMotionQuery.removeEventListener('change', this.onReducedMotionBound);
+    this.renderer?.domElement.removeEventListener('webglcontextlost', this.onContextLostBound);
+    this.disposeSceneResources();
     this.renderer?.dispose();
+    this.renderer = null;
+    this.scene = null;
+    this.camera = null;
   }
 }

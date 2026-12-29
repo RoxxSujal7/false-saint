@@ -6,19 +6,31 @@ export class StageFilm {
   private scene: THREE.Scene | null = null;
   private camera: THREE.OrthographicCamera | null = null;
   private material: THREE.ShaderMaterial | null = null;
+  private ownedTextures: THREE.Texture[] = [];
+  private reducedMotionQuery: MediaQueryList;
   private reducedMotion: boolean;
-  private onResizeBound: () => void;
+  private onReducedMotionBound: (e: MediaQueryListEvent) => void;
+  private onContextLostBound: (e: Event) => void;
 
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
-    this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this.onResizeBound = () => this.resize();
-    this.canvas.addEventListener('webglcontextlost', (e) => {
+    this.reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.reducedMotion = this.reducedMotionQuery.matches;
+    this.onReducedMotionBound = (e: MediaQueryListEvent) => {
+      this.reducedMotion = e.matches;
+    };
+    this.onContextLostBound = (e: Event) => {
       e.preventDefault();
+      this.disposeSceneResources();
+      this.renderer?.dispose();
       this.renderer = null;
-    });
+      this.scene = null;
+      this.camera = null;
+      this.material = null;
+    };
+    this.reducedMotionQuery.addEventListener('change', this.onReducedMotionBound);
+    this.canvas.addEventListener('webglcontextlost', this.onContextLostBound, false);
     this.init();
-    window.addEventListener('resize', this.onResizeBound);
   }
 
   private init(): void {
@@ -36,6 +48,7 @@ export class StageFilm {
       const saintTex = loader.load('./assets/img/st_front-405d16.webp');
       wallTex.colorSpace = THREE.SRGBColorSpace;
       saintTex.colorSpace = THREE.SRGBColorSpace;
+      this.ownedTextures.push(wallTex, saintTex);
 
       const material = new THREE.ShaderMaterial({
         transparent: true,
@@ -182,8 +195,7 @@ export class StageFilm {
     this.renderer.render(this.scene, this.camera);
   }
 
-  public dispose(): void {
-    window.removeEventListener('resize', this.onResizeBound);
+  private disposeSceneResources(): void {
     this.scene?.traverse((obj) => {
       if (obj instanceof THREE.Mesh) {
         obj.geometry.dispose();
@@ -191,6 +203,18 @@ export class StageFilm {
         mats.forEach((m) => m.dispose());
       }
     });
+    this.ownedTextures.forEach((t) => t.dispose());
+    this.ownedTextures = [];
+  }
+
+  public dispose(): void {
+    this.reducedMotionQuery.removeEventListener('change', this.onReducedMotionBound);
+    this.canvas.removeEventListener('webglcontextlost', this.onContextLostBound);
+    this.disposeSceneResources();
     this.renderer?.dispose();
+    this.renderer = null;
+    this.scene = null;
+    this.camera = null;
+    this.material = null;
   }
 }

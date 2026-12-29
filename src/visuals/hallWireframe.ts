@@ -18,41 +18,59 @@ export class HallWireframe {
   private isDragging = false;
   private dragStartX = 0;
   private dragBaseAngle = 0;
+  private reducedMotionQuery: MediaQueryList;
   private reducedMotion: boolean;
-  private onResizeBound: () => void;
+  private onReducedMotionBound: (e: MediaQueryListEvent) => void;
+  private onContextLostBound: (e: Event) => void;
+  private onPointerDownBound: (e: PointerEvent) => void;
+  private onPointerMoveBound: (e: PointerEvent) => void;
+  private onPointerUpBound: () => void;
 
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
-    this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this.onResizeBound = () => this.resize();
-    this.canvas.style.touchAction = 'pan-y';
-    this.canvas.addEventListener('webglcontextlost', (e) => {
+    this.reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.reducedMotion = this.reducedMotionQuery.matches;
+    this.onReducedMotionBound = (e: MediaQueryListEvent) => {
+      this.reducedMotion = e.matches;
+    };
+    this.onContextLostBound = (e: Event) => {
       e.preventDefault();
+      this.disposeSceneResources();
+      this.renderer?.dispose();
       this.renderer = null;
-    });
+      this.scene = null;
+      this.camera = null;
+      this.rootGroup = null;
+    };
+    this.onPointerDownBound = (e: PointerEvent) => {
+      this.isDragging = true;
+      this.dragStartX = e.clientX;
+      this.dragBaseAngle = this.orbitTarget;
+      this.canvas.style.cursor = 'grabbing';
+    };
+    this.onPointerMoveBound = (e: PointerEvent) => {
+      if (!this.isDragging) return;
+      const dx = e.clientX - this.dragStartX;
+      this.orbitTarget = this.dragBaseAngle + dx * 0.0065;
+    };
+    this.onPointerUpBound = () => {
+      if (!this.isDragging) return;
+      this.isDragging = false;
+      this.canvas.style.cursor = 'grab';
+    };
+    this.canvas.style.touchAction = 'pan-y';
+    this.reducedMotionQuery.addEventListener('change', this.onReducedMotionBound);
+    this.canvas.addEventListener('webglcontextlost', this.onContextLostBound, false);
     this.init();
-    window.addEventListener('resize', this.onResizeBound);
     this.bindPointerOrbit();
   }
 
   private bindPointerOrbit(): void {
     this.canvas.style.cursor = 'grab';
-    this.canvas.addEventListener('pointerdown', (e) => {
-      this.isDragging = true;
-      this.dragStartX = e.clientX;
-      this.dragBaseAngle = this.orbitTarget;
-      this.canvas.style.cursor = 'grabbing';
-    });
-    window.addEventListener('pointermove', (e) => {
-      if (!this.isDragging) return;
-      const dx = e.clientX - this.dragStartX;
-      this.orbitTarget = this.dragBaseAngle + dx * 0.0065;
-    });
-    window.addEventListener('pointerup', () => {
-      if (!this.isDragging) return;
-      this.isDragging = false;
-      this.canvas.style.cursor = 'grab';
-    });
+    this.canvas.addEventListener('pointerdown', this.onPointerDownBound);
+    window.addEventListener('pointermove', this.onPointerMoveBound);
+    window.addEventListener('pointerup', this.onPointerUpBound);
+    window.addEventListener('pointercancel', this.onPointerUpBound);
   }
 
   private init(): void {
@@ -325,8 +343,7 @@ export class HallWireframe {
     this.renderer.render(this.scene, this.camera);
   }
 
-  public dispose(): void {
-    window.removeEventListener('resize', this.onResizeBound);
+  private disposeSceneResources(): void {
     this.scene?.traverse((obj) => {
       if (obj instanceof THREE.Mesh || obj instanceof THREE.LineSegments || obj instanceof THREE.Line) {
         obj.geometry.dispose();
@@ -334,6 +351,21 @@ export class HallWireframe {
         mats.forEach((m) => m.dispose());
       }
     });
+    this.areaMeshes.clear();
+  }
+
+  public dispose(): void {
+    this.reducedMotionQuery.removeEventListener('change', this.onReducedMotionBound);
+    this.canvas.removeEventListener('webglcontextlost', this.onContextLostBound);
+    this.canvas.removeEventListener('pointerdown', this.onPointerDownBound);
+    window.removeEventListener('pointermove', this.onPointerMoveBound);
+    window.removeEventListener('pointerup', this.onPointerUpBound);
+    window.removeEventListener('pointercancel', this.onPointerUpBound);
+    this.disposeSceneResources();
     this.renderer?.dispose();
+    this.renderer = null;
+    this.scene = null;
+    this.camera = null;
+    this.rootGroup = null;
   }
 }
