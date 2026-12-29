@@ -68,9 +68,6 @@
   --line: rgba(255, 255, 255, 0.14);
   --pad: clamp(16px, 1.7vw, 26px);
   --e: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --d1: 0.16s;
-  --d2: 0.32s;
-  --d3: 0.6s;
   --hs: clamp(28px, 3.4vw, 54px);
   --ss: clamp(19px, 1.6vw, 22px);
   --h3: clamp(22px, 1.8vw, 26px);
@@ -85,6 +82,7 @@
 html {
   background: #000;
   color: #fff;
+  color-scheme: dark;
   scroll-behavior: smooth;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -101,6 +99,8 @@ body {
   overflow-x: clip;
 }
 
+html.gate-lock,
+html.menu-open,
 body.gate-lock,
 body.menu-open {
   overflow: hidden;
@@ -200,7 +200,7 @@ html.gl-ready .sr-stage-asset {
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--meta-dim);
+  color: var(--meta);
   margin-bottom: 14px;
   display: inline-flex;
   align-items: center;
@@ -236,9 +236,11 @@ html.gl-ready .sr-stage-asset {
   border-radius: 0;
   transition: background 0.18s var(--e), color 0.18s var(--e), transform 0.18s var(--e);
 }
-.btn-red:hover {
-  background: #fff;
-  color: #000;
+@media (hover: hover) and (pointer: fine) {
+  .btn-red:hover {
+    background: #fff;
+    color: #000;
+  }
 }
 
 /* Custom desktop cursor (composited transform positioning, exact live False Saint look) */
@@ -439,8 +441,10 @@ main, header, footer {
   background: #000;
   color: #fff;
 }
-.gate-half:hover .gate-title {
-  transform: scale(1.03);
+@media (hover: hover) and (pointer: fine) {
+  .gate-half:hover .gate-title {
+    transform: scale(1.03);
+  }
 }
 #gate.closing .gate-sound {
   transform: translateX(-101%);
@@ -557,8 +561,10 @@ main, header, footer {
   color: #fff;
   transition: opacity 0.2s ease;
 }
-.bar-snd:hover {
-  opacity: 0.75;
+@media (hover: hover) and (pointer: fine) {
+  .bar-snd:hover {
+    opacity: 0.75;
+  }
 }
 .snd-eq {
   display: inline-flex;
@@ -659,10 +665,15 @@ main, header, footer {
   color: #fff;
   transition: color 0.18s ease, transform 0.22s var(--e);
 }
-.menu-nav a:hover,
 .menu-nav a:focus-visible {
   color: var(--red);
   transform: translateX(8px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .menu-nav a:hover {
+    color: var(--red);
+    transform: translateX(8px);
+  }
 }
 .menu-preview {
   position: relative;
@@ -867,15 +878,6 @@ main, header, footer {
 .col-wrap {
   padding: 0 var(--pad);
 }
-.sec-label {
-  font-family: 'M', ui-monospace, monospace;
-  font-size: 13px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--meta);
-  margin-bottom: 14px;
-}
 .sec-title {
   margin: 0;
   font-family: 'D', 'I', sans-serif;
@@ -982,14 +984,20 @@ main, header, footer {
   color: #fff;
   font-weight: 700;
 }
-.artist-btn:hover .artist-name,
 .artist-btn:focus-visible .artist-name,
 .artist-btn.active .artist-name {
   color: #fff;
 }
-.artist-btn.active .artist-play,
-.artist-btn:hover .artist-play {
+.artist-btn.active .artist-play {
   color: var(--red);
+}
+@media (hover: hover) and (pointer: fine) {
+  .artist-btn:hover .artist-name {
+    color: #fff;
+  }
+  .artist-btn:hover .artist-play {
+    color: var(--red);
+  }
 }
 .artist-btn.active .artist-time {
   color: #fff;
@@ -1030,9 +1038,11 @@ main, header, footer {
   background: #fff;
   color: #000;
 }
-.day-tab:hover:not(.active) {
-  background: #2b2b2b;
-  color: #fff;
+@media (hover: hover) and (pointer: fine) {
+  .day-tab:hover:not(.active) {
+    background: #2b2b2b;
+    color: #fff;
+  }
 }
 
 .tt-grid {
@@ -1125,9 +1135,11 @@ main, header, footer {
   gap: 12px;
   text-align: left;
 }
-.slot-guest-btn:hover .slot-name {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+@media (hover: hover) and (pointer: fine) {
+  .slot-guest-btn:hover .slot-name {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 }
 .slot-live {
   font-family: 'M', ui-monospace, monospace;
@@ -1284,8 +1296,10 @@ main, header, footer {
   object-fit: cover;
   transition: transform 0.6s var(--e);
 }
-.sp-fig:hover .sp-frame img {
-  transform: scale(1.03);
+@media (hover: hover) and (pointer: fine) {
+  .sp-fig:hover .sp-frame img {
+    transform: scale(1.03);
+  }
 }
 
 .sp-wall {
@@ -1415,11 +1429,17 @@ main, header, footer {
   color: rgba(255, 255, 255, 0.72);
   transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
-.htag.active,
-.htag:hover {
+.htag.active {
   border-color: var(--red);
   background: var(--red);
   color: #000;
+}
+@media (hover: hover) and (pointer: fine) {
+  .htag:hover {
+    border-color: var(--red);
+    background: var(--red);
+    color: #000;
+  }
 }
 
 .hall-timeline {
@@ -1457,8 +1477,10 @@ main, header, footer {
 .hm-item.active .hm-year {
   color: var(--red);
 }
-.hm-item:hover .hm-year {
-  color: #fff;
+@media (hover: hover) and (pointer: fine) {
+  .hm-item:hover .hm-year {
+    color: #fff;
+  }
 }
 .hm-detail {
   display: grid;
@@ -1654,8 +1676,10 @@ main, header, footer {
   white-space: nowrap;
   transition: background 0.18s ease, color 0.18s ease;
 }
-#notifySubmit:hover {
-  background: #222;
+@media (hover: hover) and (pointer: fine) {
+  #notifySubmit:hover {
+    background: #222;
+  }
 }
 #notifySubmit:disabled {
   opacity: 0.65;
@@ -1809,8 +1833,10 @@ main, header, footer {
   flex-direction: column;
   gap: 2px;
 }
-.fc-links a:hover {
-  color: var(--red);
+@media (hover: hover) and (pointer: fine) {
+  .fc-links a:hover {
+    color: var(--red);
+  }
 }
 
 .fbot {
@@ -1876,8 +1902,10 @@ main, header, footer {
   font-size: 13px;
   color: #fff;
 }
-.pc button:hover {
-  background: rgba(255, 255, 255, 0.08);
+@media (hover: hover) and (pointer: fine) {
+  .pc button:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
 }
 .pc .ppl-btn {
   width: 68px;
@@ -1886,8 +1914,10 @@ main, header, footer {
   font-weight: 700;
   font-size: 16px;
 }
-.pc .ppl-btn:hover {
-  background: #fff;
+@media (hover: hover) and (pointer: fine) {
+  .pc .ppl-btn:hover {
+    background: #fff;
+  }
 }
 .pi {
   padding: 0 18px;
@@ -1933,8 +1963,10 @@ main, header, footer {
   font-weight: 600;
   font-size: 15px;
 }
-.pcl-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
+@media (hover: hover) and (pointer: fine) {
+  .pcl-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
 }
 
 /* ============================================================================

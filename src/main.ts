@@ -440,6 +440,7 @@ function boot(): void {
     clearCursorState();
     audio.setSoundEnabled(withSound);
     gate.classList.add('closing');
+    document.documentElement.classList.remove('gate-lock');
     document.body.classList.remove('gate-lock');
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       finishGateClose();
@@ -487,6 +488,7 @@ function boot(): void {
     mnb?.classList.toggle('x', open);
     mnb?.setAttribute('aria-expanded', String(open));
     if (mnbLabel) mnbLabel.textContent = open ? 'Close' : 'Menu';
+    document.documentElement.classList.toggle('menu-open', open);
     document.body.classList.toggle('menu-open', open);
   };
 
