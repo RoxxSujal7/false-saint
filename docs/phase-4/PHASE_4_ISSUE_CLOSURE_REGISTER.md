@@ -1,0 +1,9 @@
+# Phase 4 — Issue Closure Register
+
+| Issue | Description | Commit(s) | Status | Evidence Summary |
+|---|---|---|---|---|
+| `FS-002` | Wrong red extruded cross, checkerboard UV seam, self-intersecting bevels, missing diamond ridge, missing drag-to-turn | `cb954fb`, `1a7d8ae` | **`FIXED`** | Verified `stage_cross-b5ca59.webp` stored locally; replaced `ExtrudeGeometry` with exact 106-point `CROSS_PATH` custom diamond-ridge `BufferGeometry`, smooth analytical per-`(arm, side)` normals (zero zebra banding), planar UVs (zero seams), brushed dark-gunmetal `MeshPhysicalMaterial` (`anisotropy: 0.65`, `metalness: 0.96`, zero red paint), studio PMREM strips, sweeping key spotlight, and real drag-to-turn interaction (`p4-v2-turn-early/mid/late.png`, `p4-turn-dragged.png`, `p4-resp-768-turn-settled.png`, `p4-resp-390-turn-v2.png`). |
+| `FS-019` | `#turn` / `THE MARK` separation, misplaced orbital ring, static `THE MARK` image, `#turn` split curtain | `1a7d8ae` | **`FIXED`** | Removed opaque red ring from `#turn`; reconstructed full-bleed burgundy chamber + glowing `1px` `.turn-seam` horizontal split curtain (`--turn-seam` scroll curve) + sans-serif `.turn-cap`; built dedicated animated WebGL `MarkStage` inside `.sp-frame-mark` with winding 2-stage FBM crimson smoke shader, shared gunmetal cross, and delicate etched hollow metallic `"FALSE SAINT"` orbital ring (`p4-v2-spread.png`, `p4-v2-mark-closeup.png`, `p4-resp-768-mark.png`, `p4-resp-390-mark.png`). |
+
+## Honest Note on Phase 4 Scope
+Both assigned issues (`FS-002`, `FS-019`) are **`FIXED`** based on source inspection, zero-error builds, 8-viewport responsive checks, and live screenshot comparison. Stretch-goal visual polish items (`Turn` glitch-flash burst, `THE MARK` brighter steel bevel sheen) are logged transparently in `PHASE_4_VISUAL_LIKENESS_REPORT.md` without inflating percentages.
