@@ -1,0 +1,313 @@
+{
+  "eventCount": 35418,
+  "perfMetrics": {
+    "Timestamp": 11830.436918,
+    "AudioHandlers": 11,
+    "AudioWorkletProcessors": 0,
+    "Documents": 4,
+    "Frames": 3,
+    "JSEventListeners": 131,
+    "LayoutObjects": 1483,
+    "MediaKeySessions": 0,
+    "MediaKeys": 0,
+    "Nodes": 2051,
+    "Resources": 29,
+    "ContextLifecycleStateObservers": 10,
+    "V8PerContextDatas": 3,
+    "WorkerGlobalScopes": 0,
+    "UACSSResources": 0,
+    "RTCPeerConnections": 0,
+    "ResourceFetchers": 4,
+    "AdSubframes": 0,
+    "DetachedScriptStates": 0,
+    "ArrayBufferContents": 153,
+    "LayoutCount": 360,
+    "RecalcStyleCount": 373,
+    "LayoutDuration": 0.405054,
+    "RecalcStyleDuration": 0.289765,
+    "DevToolsCommandDuration": 0.053424,
+    "ScriptDuration": 4.903845,
+    "V8CompileDuration": 0.000236,
+    "TaskDuration": 6.995859,
+    "TaskOtherDuration": 1.343535,
+    "ThreadTime": 3.284567,
+    "ProcessTime": 5.240833,
+    "JSHeapUsedSize": 13735948,
+    "JSHeapTotalSize": 39387136,
+    "FirstMeaningfulPaint": 11822.348409,
+    "DomContentLoaded": 11824.536639,
+    "NavigationStart": 11821.102026
+  },
+  "pageSummary": {
+    "paints": {
+      "first-paint": 1248,
+      "first-contentful-paint": 1248
+    },
+    "nav": {
+      "domInteractive": 64,
+      "domContentLoaded": 3435,
+      "loadEventEnd": 3871
+    },
+    "longTasks": [
+      {
+        "name": "self",
+        "startTime": 384.5,
+        "duration": 3105
+      },
+      {
+        "name": "self",
+        "startTime": 3500.4,
+        "duration": 62
+      },
+      {
+        "name": "self",
+        "startTime": 3567.8,
+        "duration": 253
+      },
+      {
+        "name": "self",
+        "startTime": 3874.4,
+        "duration": 864
+      },
+      {
+        "name": "self",
+        "startTime": 6609.5,
+        "duration": 105
+      }
+    ],
+    "resources": [
+      {
+        "name": "FS-A-t.woff2",
+        "type": "link",
+        "start": 46,
+        "dur": 25,
+        "transfer": 5548,
+        "decoded": 5248
+      },
+      {
+        "name": "PirataOne-t.woff2",
+        "type": "link",
+        "start": 47,
+        "dur": 33,
+        "transfer": 8280,
+        "decoded": 7980
+      },
+      {
+        "name": "Inter-Medium-t.woff2",
+        "type": "link",
+        "start": 47,
+        "dur": 35,
+        "transfer": 17624,
+        "decoded": 17324
+      },
+      {
+        "name": "Inter-Regular-t.woff2",
+        "type": "link",
+        "start": 47,
+        "dur": 45,
+        "transfer": 16552,
+        "decoded": 16252
+      },
+      {
+        "name": "InterDisplay-SemiBold-t.woff2",
+        "type": "link",
+        "start": 47,
+        "dur": 60,
+        "transfer": 16264,
+        "decoded": 15964
+      },
+      {
+        "name": "index-Dw55UmH7.css",
+        "type": "link",
+        "start": 47,
+        "dur": 90,
+        "transfer": 11273,
+        "decoded": 48047
+      },
+      {
+        "name": "index-DIA5Z9Pj.js",
+        "type": "script",
+        "start": 47,
+        "dur": 282,
+        "transfer": 169568,
+        "decoded": 650285
+      },
+      {
+        "name": "hall_base4-08b3e4.webp",
+        "type": "img",
+        "start": 48,
+        "dur": 68,
+        "transfer": 21478,
+        "decoded": 21178
+      },
+      {
+        "name": "st_front-405d16.webp",
+        "type": "img",
+        "start": 48,
+        "dur": 76,
+        "transfer": 86608,
+        "decoded": 86308
+      },
+      {
+        "name": "hall_base4-fc3708.webp",
+        "type": "img",
+        "start": 48,
+        "dur": 93,
+        "transfer": 353874,
+        "decoded": 353574
+      },
+      {
+        "name": "AzeretMono-t.woff2",
+        "type": "css",
+        "start": 196,
+        "dur": 204,
+        "transfer": 22604,
+        "decoded": 22304
+      },
+      {
+        "name": "InterDisplay-Bold-t.woff2",
+        "type": "css",
+        "start": 197,
+        "dur": 202,
+        "transfer": 16308,
+        "decoded": 16008
+      },
+      {
+        "name": "InterDisplay-Medium-t.woff2",
+        "type": "css",
+        "start": 197,
+        "dur": 205,
+        "transfer": 17428,
+        "decoded": 17128
+      },
+      {
+        "name": "st_front-405d16.webp",
+        "type": "img",
+        "start": 1798,
+        "dur": 4,
+        "transfer": 300,
+        "decoded": 86308
+      },
+      {
+        "name": "tag-600cac.webp",
+        "type": "img",
+        "start": 3432,
+        "dur": 23,
+        "transfer": 33680,
+        "decoded": 33380
+      },
+      {
+        "name": "stage_face-085e9b.webp",
+        "type": "img",
+        "start": 3432,
+        "dur": 29,
+        "transfer": 118504,
+        "decoded": 118204
+      },
+      {
+        "name": "stage_cross-b5ca59.webp",
+        "type": "img",
+        "start": 3433,
+        "dur": 28,
+        "transfer": 83608,
+        "decoded": 83308
+      },
+      {
+        "name": "hall_m6-2d3192.webp",
+        "type": "img",
+        "start": 3433,
+        "dur": 29,
+        "transfer": 35888,
+        "decoded": 35588
+      },
+      {
+        "name": "hall_fr6-4d4f87.webp",
+        "type": "img",
+        "start": 3433,
+        "dur": 30,
+        "transfer": 35098,
+        "decoded": 34798
+      },
+      {
+        "name": "hall_bm6-d95538.webp",
+        "type": "img",
+        "start": 3434,
+        "dur": 29,
+        "transfer": 9516,
+        "decoded": 9216
+      },
+      {
+        "name": "hall_mask-51fe19.webp",
+        "type": "img",
+        "start": 3434,
+        "dur": 33,
+        "transfer": 8292,
+        "decoded": 7992
+      },
+      {
+        "name": "favicon.svg",
+        "type": "other",
+        "start": 4746,
+        "dur": 7,
+        "transfer": 2969,
+        "decoded": 9045
+      },
+      {
+        "name": "favicon.svg",
+        "type": "other",
+        "start": 6785,
+        "dur": 4,
+        "transfer": 300,
+        "decoded": 9045
+      }
+    ],
+    "canvasCount": 8,
+    "glReady": true
+  },
+  "totalsByEventNameMs": {
+    "RunTask": 22642.51100000003,
+    "GPUTask": 3871.231000000002,
+    "v8.evaluateModule": 3046.955,
+    "FunctionCall": 1997.7880000000007,
+    "FireAnimationFrame": 1664.785000000001,
+    "EventDispatch": 353.547,
+    "Layout": 305.0570000000001,
+    "UpdateLayoutTree": 113.672,
+    "Decode LazyPixelRef": 69.406,
+    "Decode Image": 68.931,
+    "BackgroundJSStreamManager::RunScriptStreamingTask": 45.58,
+    "v8.parseOnBackground": 45.483,
+    "V8.GC_MC_BACKGROUND_MARKING": 43.641000000000005,
+    "v8.parseOnBackgroundParsing": 34.97,
+    "Paint": 33.510999999999996,
+    "ImageDecodeTask": 29.396,
+    "EvaluateScript": 24.849,
+    "RasterTask": 18.534000000000002,
+    "PrePaint": 18.476999999999997,
+    "V8.StackGuard": 18.1,
+    "V8.HandleInterrupts": 17.081,
+    "MajorGC": 16.803,
+    "V8.GC_MARK_COMPACTOR": 16.528,
+    "Layerize": 16.073999999999998,
+    "Commit": 15.291999999999998
+  },
+  "majorEventsGe20Ms": {
+    "RunTask": 11364.996,
+    "GPUTask": 3286.424,
+    "v8.evaluateModule:index-DIA5Z9Pj.js": 3046.955,
+    "FireAnimationFrame": 936.21,
+    "FunctionCall:Ts": 898.328,
+    "EventDispatch": 350.791,
+    "Layout": 280.11199999999997,
+    "FunctionCall:C.onload": 253.154,
+    "FunctionCall:index-DIA5Z9Pj.js": 97.417,
+    "Decode LazyPixelRef": 51.132000000000005,
+    "Decode Image": 50.806,
+    "BackgroundJSStreamManager::RunScriptStreamingTask": 45.58,
+    "v8.parseOnBackground:index-DIA5Z9Pj.js": 45.483,
+    "FunctionCall:w": 37.66,
+    "ImageDecodeTask": 29.396,
+    "UpdateLayoutTree": 23.224,
+    "EvaluateScript": 21.457
+  }
+}

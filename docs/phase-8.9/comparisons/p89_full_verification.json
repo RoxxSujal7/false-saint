@@ -1,0 +1,318 @@
+{
+  "errors": {
+    "console": [],
+    "page": [],
+    "net": []
+  },
+  "initialLoad": {
+    "canvasCountBeforeScroll": 6,
+    "canvasesBeforeScroll": [
+      "gl",
+      "slot-spray",
+      "stageCanvas",
+      "hdc",
+      "tixSpray",
+      "pwc"
+    ],
+    "glReady": true,
+    "paints": {
+      "first-paint": 1640,
+      "first-contentful-paint": 1640
+    },
+    "longTasks": [
+      {
+        "start": 195.4,
+        "dur": 1089
+      },
+      {
+        "start": 1334.2,
+        "dur": 692
+      },
+      {
+        "start": 2082,
+        "dur": 825
+      }
+    ],
+    "scriptsLoadedOnBoot": [
+      {
+        "name": "index-CGaBJjFd.js",
+        "transfer": 155311,
+        "decoded": 595837,
+        "dur": 121
+      }
+    ],
+    "totalInitialJsTransfer": 155311,
+    "totalInitialJsDecoded": 595837
+  },
+  "dynamicImportTimings": [],
+  "roiEquivalence": {
+    "fullInpaintMs": 120.9,
+    "roiInpaintMs": 54,
+    "emissiveRoiMs": 15.4,
+    "diffBaseBytes": 173,
+    "diffGrafBytes": 0,
+    "bitIdentical": false
+  },
+  "saintStageRoiMicrobench": {},
+  "sectionHeights1916x1046": {
+    "hero": 1046,
+    "creed": 2510,
+    "lineup": 1614,
+    "nights2": 1086,
+    "turn": 3347,
+    "spread": 2910,
+    "stage": 3661,
+    "hall": 3389,
+    "tickets": 1211,
+    "faq": 310,
+    "foot": 1046,
+    "stageDwell": 2615
+  },
+  "afterFullScroll": {
+    "canvasCount": 8,
+    "canvases": [
+      {
+        "id": "gl",
+        "w": 1916,
+        "h": 1046
+      },
+      {
+        "id": "slot-spray",
+        "w": 856,
+        "h": 105
+      },
+      {
+        "id": "turn-gl",
+        "w": 1916,
+        "h": 1046
+      },
+      {
+        "id": "mark-gl",
+        "w": 608,
+        "h": 760
+      },
+      {
+        "id": "stageCanvas",
+        "w": 1916,
+        "h": 1046
+      },
+      {
+        "id": "hdc",
+        "w": 1030,
+        "h": 520
+      },
+      {
+        "id": "tixSpray",
+        "w": 604,
+        "h": 207
+      },
+      {
+        "id": "pwc",
+        "w": 300,
+        "h": 40
+      }
+    ],
+    "loadedFonts": 8,
+    "scrollHeight": 21161,
+    "markGlActive": true,
+    "scriptsAfterFullScroll": [
+      {
+        "name": "index-CGaBJjFd.js",
+        "transfer": 155311,
+        "decoded": 595837,
+        "start": 57,
+        "dur": 121
+      },
+      {
+        "name": "crossStage-CUqIfCCu.js",
+        "transfer": 5110,
+        "decoded": 14254,
+        "start": 14420,
+        "dur": 35
+      },
+      {
+        "name": "crossGeometry-C5JZ5fCe.js",
+        "transfer": 5998,
+        "decoded": 14469,
+        "start": 14421,
+        "dur": 34
+      },
+      {
+        "name": "markStage-BtQ2s_yL.js",
+        "transfer": 3044,
+        "decoded": 7313,
+        "start": 18642,
+        "dur": 12
+      },
+      {
+        "name": "stageFilm-BvqG4DO5.js",
+        "transfer": 4419,
+        "decoded": 11940,
+        "start": 23273,
+        "dur": 16
+      },
+      {
+        "name": "hallWireframe-BJOhX3ZD.js",
+        "transfer": 5113,
+        "decoded": 14122,
+        "start": 23819,
+        "dur": 106
+      }
+    ],
+    "totalJsTransferAfterScroll": 178995,
+    "totalJsDecodedAfterScroll": 657935
+  },
+  "gpuAfter": {
+    "turn": {
+      "frames": 115,
+      "fps": 57.5,
+      "avgMs": 17.39,
+      "p50Ms": 13.1,
+      "p95Ms": 32.5
+    },
+    "footer": {
+      "frames": 138,
+      "fps": 68.7,
+      "avgMs": 14.55,
+      "p50Ms": 12.9,
+      "p95Ms": 24.9
+    }
+  },
+  "fiveCycleHeap": [
+    {
+      "cycle": 1,
+      "usedMB": 26.38
+    },
+    {
+      "cycle": 2,
+      "usedMB": 17.78
+    },
+    {
+      "cycle": 3,
+      "usedMB": 21.21
+    },
+    {
+      "cycle": 4,
+      "usedMB": 24.41
+    },
+    {
+      "cycle": 5,
+      "usedMB": 27.61
+    }
+  ],
+  "rapidJumpCheck": {
+    "hallCanvasReady": true
+  },
+  "viewports": [
+    {
+      "sw": 1920,
+      "iw": 1920,
+      "overflowX": false,
+      "vp": "1920x1080"
+    },
+    {
+      "sw": 1916,
+      "iw": 1916,
+      "overflowX": false,
+      "vp": "1916x1046"
+    },
+    {
+      "sw": 1440,
+      "iw": 1440,
+      "overflowX": false,
+      "vp": "1440x900"
+    },
+    {
+      "sw": 1280,
+      "iw": 1280,
+      "overflowX": false,
+      "vp": "1280x720"
+    },
+    {
+      "sw": 1024,
+      "iw": 1024,
+      "overflowX": false,
+      "vp": "1024x768"
+    },
+    {
+      "sw": 768,
+      "iw": 768,
+      "overflowX": false,
+      "vp": "768x1024"
+    },
+    {
+      "sw": 430,
+      "iw": 430,
+      "overflowX": false,
+      "vp": "430x932"
+    },
+    {
+      "sw": 390,
+      "iw": 390,
+      "overflowX": false,
+      "vp": "390x844"
+    },
+    {
+      "sw": 360,
+      "iw": 360,
+      "overflowX": false,
+      "vp": "360x800"
+    }
+  ],
+  "axeRegression": {
+    "nonContrastViolations": [],
+    "sndButton": {
+      "text": "Sound on",
+      "ariaLabel": null,
+      "ariaPressed": "true"
+    },
+    "sampleArtistBtn": {
+      "text": "22:00 ODILE VARGA CRYPT 112 BPM \u25b6 PLAY",
+      "ariaLabel": null
+    },
+    "brandMarkRect": {
+      "w": 132,
+      "h": 36
+    },
+    "fcLinksHeights1916": [
+      24,
+      24,
+      24,
+      24,
+      24
+    ],
+    "fcLinksHeights390": [
+      24,
+      24,
+      24,
+      24,
+      24
+    ]
+  },
+  "reducedMotion": {
+    "matches": true,
+    "scrollBehavior": "auto",
+    "footPosition": "relative"
+  },
+  "keyboard": {
+    "menuEscapeFocus": "mnb",
+    "faqExpanded": "true",
+    "smkPressed": "true"
+  },
+  "screenshots": [
+    "docs\\phase-8.9\\comparisons\\p89_after_hero.png",
+    "docs\\phase-8.9\\comparisons\\p89_after_creed.png",
+    "docs\\phase-8.9\\comparisons\\p89_after_lineup.png",
+    "docs\\phase-8.9\\comparisons\\p89_after_timetable.png",
+    "docs\\phase-8.9\\comparisons\\p89_after_turn_tp56.png",
+    "docs\\phase-8.9\\comparisons\\p89_after_spread.png",
+    "docs\\phase-8.9\\comparisons\\p89_after_stage_mid.png",
+    "docs\\phase-8.9\\comparisons\\p89_after_hall.png",
+    "docs\\phase-8.9\\comparisons\\p89_after_tickets.png",
+    "docs\\phase-8.9\\comparisons\\p89_after_faq.png",
+    "docs\\phase-8.9\\comparisons\\p89_after_footer.png",
+    "docs\\phase-8.9\\comparisons\\p89_after_hero_after_reverse.png",
+    "docs\\phase-8.9\\comparisons\\p89_after_menu.png",
+    "docs\\phase-8.9\\comparisons\\p89_after_footer_390x844.png"
+  ]
+}

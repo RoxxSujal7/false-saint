@@ -1,0 +1,235 @@
+{
+  "v8ProfileTotalHits": 11795,
+  "v8ProfileEstSampleMs": 2359.0,
+  "topSelfHotspots": [
+    {
+      "site": "A @ index-DIA5Z9Pj.js:3767:285",
+      "hits": 4141,
+      "pct": 35.11,
+      "estMs": 828.2
+    },
+    {
+      "site": "(idle) @ :-1:-1",
+      "hits": 1567,
+      "pct": 13.29,
+      "estMs": 313.4
+    },
+    {
+      "site": "_t @ index-DIA5Z9Pj.js:3826:19922",
+      "hits": 1380,
+      "pct": 11.7,
+      "estMs": 276.0
+    },
+    {
+      "site": "(program) @ :-1:-1",
+      "hits": 990,
+      "pct": 8.39,
+      "estMs": 198.0
+    },
+    {
+      "site": "buildSculptedSaint @ index-DIA5Z9Pj.js:3921:1122",
+      "hits": 897,
+      "pct": 7.6,
+      "estMs": 179.4
+    },
+    {
+      "site": "e @ index-DIA5Z9Pj.js:3723:969",
+      "hits": 592,
+      "pct": 5.02,
+      "estMs": 118.4
+    },
+    {
+      "site": "Ts @ index-DIA5Z9Pj.js:4296:2788",
+      "hits": 419,
+      "pct": 3.55,
+      "estMs": 83.8
+    },
+    {
+      "site": "initWebGL @ index-DIA5Z9Pj.js:3826:67981",
+      "hits": 316,
+      "pct": 2.68,
+      "estMs": 63.2
+    },
+    {
+      "site": "(garbage collector) @ :-1:-1",
+      "hits": 93,
+      "pct": 0.79,
+      "estMs": 18.6
+    },
+    {
+      "site": "setSize @ index-DIA5Z9Pj.js:3826:21761",
+      "hits": 70,
+      "pct": 0.59,
+      "estMs": 14.0
+    },
+    {
+      "site": "B0 @ index-DIA5Z9Pj.js:3826:62726",
+      "hits": 59,
+      "pct": 0.5,
+      "estMs": 11.8
+    },
+    {
+      "site": "O0 @ index-DIA5Z9Pj.js:3826:63124",
+      "hits": 43,
+      "pct": 0.36,
+      "estMs": 8.6
+    },
+    {
+      "site": "To @ index-DIA5Z9Pj.js:3826:58730",
+      "hits": 41,
+      "pct": 0.35,
+      "estMs": 8.2
+    },
+    {
+      "site": "Wn @ index-DIA5Z9Pj.js:3826:33304",
+      "hits": 29,
+      "pct": 0.25,
+      "estMs": 5.8
+    },
+    {
+      "site": "Ar @ index-DIA5Z9Pj.js:3826:35803",
+      "hits": 27,
+      "pct": 0.23,
+      "estMs": 5.4
+    },
+    {
+      "site": "Ro @ index-DIA5Z9Pj.js:4257:16312",
+      "hits": 27,
+      "pct": 0.23,
+      "estMs": 5.4
+    },
+    {
+      "site": "renderBufferDirect @ index-DIA5Z9Pj.js:3826:24900",
+      "hits": 26,
+      "pct": 0.22,
+      "estMs": 5.2
+    },
+    {
+      "site": "p @ index-DIA5Z9Pj.js:3774:2364",
+      "hits": 26,
+      "pct": 0.22,
+      "estMs": 5.2
+    },
+    {
+      "site": "Z0 @ index-DIA5Z9Pj.js:4273:1519",
+      "hits": 26,
+      "pct": 0.22,
+      "estMs": 5.2
+    },
+    {
+      "site": "setXYZ @ index-DIA5Z9Pj.js:4:99359",
+      "hits": 24,
+      "pct": 0.2,
+      "estMs": 4.8
+    },
+    {
+      "site": "render @ index-DIA5Z9Pj.js:3964:1109",
+      "hits": 23,
+      "pct": 0.19,
+      "estMs": 4.6
+    },
+    {
+      "site": "C.onload @ index-DIA5Z9Pj.js:3903:157",
+      "hits": 22,
+      "pct": 0.19,
+      "estMs": 4.4
+    },
+    {
+      "site": "Te @ index-DIA5Z9Pj.js:4:100249",
+      "hits": 21,
+      "pct": 0.18,
+      "estMs": 4.2
+    },
+    {
+      "site": "(anon) @ index-DIA5Z9Pj.js:0:0",
+      "hits": 20,
+      "pct": 0.17,
+      "estMs": 4.0
+    },
+    {
+      "site": "getX @ index-DIA5Z9Pj.js:4:98494",
+      "hits": 20,
+      "pct": 0.17,
+      "estMs": 4.0
+    }
+  ],
+  "saintStageCpuMicrobench": {
+    "texW": 900,
+    "texH": 1088,
+    "heightfieldBlurMs": 33.5,
+    "bumpNoiseMs": 3.8,
+    "inpaintMs": 51.4,
+    "emissiveMs": 24.3,
+    "totalSaintCpuMs": 113,
+    "hfLen": 61924
+  },
+  "gpuBaseline": {
+    "turn": {
+      "frames": 112,
+      "fps": 55.9,
+      "avgMs": 17.88,
+      "p50Ms": 10.8,
+      "p95Ms": 17.2,
+      "mem": {
+        "usedMB": 40.01,
+        "totalMB": 58.28
+      }
+    },
+    "footer": {
+      "frames": 168,
+      "fps": 83.9,
+      "avgMs": 11.92,
+      "p50Ms": 11.6,
+      "p95Ms": 17,
+      "mem": {
+        "usedMB": 41.76,
+        "totalMB": 58.28
+      }
+    }
+  },
+  "canvases": {
+    "canvases": [
+      {
+        "id": "gl",
+        "w": 1916,
+        "h": 1046
+      },
+      {
+        "id": "slot-spray",
+        "w": 856,
+        "h": 105
+      },
+      {
+        "id": "turn-gl",
+        "w": 1916,
+        "h": 1046
+      },
+      {
+        "id": "mark-gl",
+        "w": 608,
+        "h": 760
+      },
+      {
+        "id": "stageCanvas",
+        "w": 1916,
+        "h": 1046
+      },
+      {
+        "id": "hdc",
+        "w": 1030,
+        "h": 520
+      },
+      {
+        "id": "tixSpray",
+        "w": 604,
+        "h": 207
+      },
+      {
+        "id": "pwc",
+        "w": 300,
+        "h": 40
+      }
+    ],
+    "canvasCount": 8
+  }
+}

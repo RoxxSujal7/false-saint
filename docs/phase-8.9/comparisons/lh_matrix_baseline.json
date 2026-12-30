@@ -1,0 +1,697 @@
+{
+  "mode": "baseline",
+  "timestamp": "2026-12-30T19:36:16.191Z",
+  "runsPerConfig": 3,
+  "configs": {
+    "local-desktop-provided": {
+      "runs": [
+        {
+          "run": 1,
+          "file": "lh_baseline_local-desktop-provided_run1.json",
+          "perf": 70,
+          "a11y": 97,
+          "bp": 100,
+          "seo": 92,
+          "fcpMs": 539,
+          "lcpMs": 539,
+          "siMs": 568,
+          "tbtMs": 2943,
+          "cls": 0.0001,
+          "totalBytes": 1098443,
+          "jsBytes": 169773,
+          "scriptEvalMs": 4561,
+          "mainThreadMs": 8094,
+          "maxLongTaskMs": 2288,
+          "longTaskCount": 4,
+          "chromeVersion": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        },
+        {
+          "run": 2,
+          "file": "lh_baseline_local-desktop-provided_run2.json",
+          "perf": 70,
+          "a11y": 97,
+          "bp": 100,
+          "seo": 92,
+          "fcpMs": 368,
+          "lcpMs": 368,
+          "siMs": 412,
+          "tbtMs": 2063,
+          "cls": 0.0001,
+          "totalBytes": 1098443,
+          "jsBytes": 169773,
+          "scriptEvalMs": 4632,
+          "mainThreadMs": 10947,
+          "maxLongTaskMs": 1146,
+          "longTaskCount": 6,
+          "chromeVersion": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        },
+        {
+          "run": 3,
+          "file": "lh_baseline_local-desktop-provided_run3.json",
+          "perf": 68,
+          "a11y": 97,
+          "bp": 100,
+          "seo": 92,
+          "fcpMs": 923,
+          "lcpMs": 942,
+          "siMs": 903,
+          "tbtMs": 2218,
+          "cls": 0.0001,
+          "totalBytes": 1098443,
+          "jsBytes": 169773,
+          "scriptEvalMs": 4913,
+          "mainThreadMs": 11731,
+          "maxLongTaskMs": 1152,
+          "longTaskCount": 6,
+          "chromeVersion": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        }
+      ],
+      "median": {
+        "perf": 70,
+        "a11y": 97,
+        "bp": 100,
+        "seo": 92,
+        "fcpMs": 539,
+        "lcpMs": 539,
+        "siMs": 568,
+        "tbtMs": 2218,
+        "cls": 0,
+        "totalBytes": 1098443,
+        "jsBytes": 169773,
+        "scriptEvalMs": 4632,
+        "mainThreadMs": 10947,
+        "maxLongTaskMs": 1152
+      },
+      "range": {
+        "perf": [
+          68,
+          70
+        ],
+        "a11y": [
+          97,
+          97
+        ],
+        "bp": [
+          100,
+          100
+        ],
+        "seo": [
+          92,
+          92
+        ],
+        "fcpMs": [
+          368,
+          923
+        ],
+        "lcpMs": [
+          368,
+          942
+        ],
+        "siMs": [
+          412,
+          903
+        ],
+        "tbtMs": [
+          2063,
+          2943
+        ],
+        "cls": [
+          0,
+          0
+        ],
+        "totalBytes": [
+          1098443,
+          1098443
+        ],
+        "jsBytes": [
+          169773,
+          169773
+        ],
+        "scriptEvalMs": [
+          4561,
+          4913
+        ],
+        "mainThreadMs": [
+          8094,
+          11731
+        ],
+        "maxLongTaskMs": [
+          1146,
+          2288
+        ]
+      }
+    },
+    "local-mobile-provided": {
+      "runs": [
+        {
+          "run": 1,
+          "file": "lh_baseline_local-mobile-provided_run1.json",
+          "perf": 72,
+          "a11y": 97,
+          "bp": 100,
+          "seo": 92,
+          "fcpMs": 412,
+          "lcpMs": 438,
+          "siMs": 556,
+          "tbtMs": 2386,
+          "cls": 0,
+          "totalBytes": 1131347,
+          "jsBytes": 169773,
+          "scriptEvalMs": 4505,
+          "mainThreadMs": 10544,
+          "maxLongTaskMs": 1240,
+          "longTaskCount": 9,
+          "chromeVersion": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        },
+        {
+          "run": 2,
+          "file": "lh_baseline_local-mobile-provided_run2.json",
+          "perf": 70,
+          "a11y": 97,
+          "bp": 100,
+          "seo": 92,
+          "fcpMs": 530,
+          "lcpMs": 565,
+          "siMs": 682,
+          "tbtMs": 3721,
+          "cls": 0,
+          "totalBytes": 1131347,
+          "jsBytes": 169773,
+          "scriptEvalMs": 6103,
+          "mainThreadMs": 12119,
+          "maxLongTaskMs": 2101,
+          "longTaskCount": 6,
+          "chromeVersion": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        },
+        {
+          "run": 3,
+          "file": "lh_baseline_local-mobile-provided_run3.json",
+          "perf": 70,
+          "a11y": 97,
+          "bp": 100,
+          "seo": 92,
+          "fcpMs": 419,
+          "lcpMs": 419,
+          "siMs": 618,
+          "tbtMs": 4249,
+          "cls": 0,
+          "totalBytes": 1131347,
+          "jsBytes": 169773,
+          "scriptEvalMs": 6651,
+          "mainThreadMs": 12580,
+          "maxLongTaskMs": 3048,
+          "longTaskCount": 6,
+          "chromeVersion": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        }
+      ],
+      "median": {
+        "perf": 70,
+        "a11y": 97,
+        "bp": 100,
+        "seo": 92,
+        "fcpMs": 419,
+        "lcpMs": 438,
+        "siMs": 618,
+        "tbtMs": 3721,
+        "cls": 0,
+        "totalBytes": 1131347,
+        "jsBytes": 169773,
+        "scriptEvalMs": 6103,
+        "mainThreadMs": 12119,
+        "maxLongTaskMs": 2101
+      },
+      "range": {
+        "perf": [
+          70,
+          72
+        ],
+        "a11y": [
+          97,
+          97
+        ],
+        "bp": [
+          100,
+          100
+        ],
+        "seo": [
+          92,
+          92
+        ],
+        "fcpMs": [
+          412,
+          530
+        ],
+        "lcpMs": [
+          419,
+          565
+        ],
+        "siMs": [
+          556,
+          682
+        ],
+        "tbtMs": [
+          2386,
+          4249
+        ],
+        "cls": [
+          0,
+          0
+        ],
+        "totalBytes": [
+          1131347,
+          1131347
+        ],
+        "jsBytes": [
+          169773,
+          169773
+        ],
+        "scriptEvalMs": [
+          4505,
+          6651
+        ],
+        "mainThreadMs": [
+          10544,
+          12580
+        ],
+        "maxLongTaskMs": [
+          1240,
+          3048
+        ]
+      }
+    },
+    "local-mobile-simulate": {
+      "runs": [
+        {
+          "run": 1,
+          "file": "lh_baseline_local-mobile-simulate_run1.json",
+          "perf": 37,
+          "a11y": 97,
+          "bp": 100,
+          "seo": 92,
+          "fcpMs": 4471,
+          "lcpMs": 6373,
+          "siMs": 4471,
+          "tbtMs": 2991,
+          "cls": 0,
+          "totalBytes": 1131347,
+          "jsBytes": 169773,
+          "scriptEvalMs": 8777,
+          "mainThreadMs": 16562,
+          "maxLongTaskMs": 2256,
+          "longTaskCount": 10,
+          "chromeVersion": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        },
+        {
+          "run": 2,
+          "file": "lh_baseline_local-mobile-simulate_run2.json",
+          "perf": 36,
+          "a11y": 97,
+          "bp": 100,
+          "seo": 92,
+          "fcpMs": 4573,
+          "lcpMs": 6464,
+          "siMs": 4772,
+          "tbtMs": 4268,
+          "cls": 0,
+          "totalBytes": 1131347,
+          "jsBytes": 169773,
+          "scriptEvalMs": 11502,
+          "mainThreadMs": 19742,
+          "maxLongTaskMs": 2361,
+          "longTaskCount": 9,
+          "chromeVersion": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        },
+        {
+          "run": 3,
+          "file": "lh_baseline_local-mobile-simulate_run3.json",
+          "perf": 42,
+          "a11y": 97,
+          "bp": 100,
+          "seo": 92,
+          "fcpMs": 2222,
+          "lcpMs": 6107,
+          "siMs": 5126,
+          "tbtMs": 4996,
+          "cls": 0,
+          "totalBytes": 1131347,
+          "jsBytes": 169773,
+          "scriptEvalMs": 12775,
+          "mainThreadMs": 20964,
+          "maxLongTaskMs": 3092,
+          "longTaskCount": 9,
+          "chromeVersion": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        }
+      ],
+      "median": {
+        "perf": 37,
+        "a11y": 97,
+        "bp": 100,
+        "seo": 92,
+        "fcpMs": 4471,
+        "lcpMs": 6373,
+        "siMs": 4772,
+        "tbtMs": 4268,
+        "cls": 0,
+        "totalBytes": 1131347,
+        "jsBytes": 169773,
+        "scriptEvalMs": 11502,
+        "mainThreadMs": 19742,
+        "maxLongTaskMs": 2361
+      },
+      "range": {
+        "perf": [
+          36,
+          42
+        ],
+        "a11y": [
+          97,
+          97
+        ],
+        "bp": [
+          100,
+          100
+        ],
+        "seo": [
+          92,
+          92
+        ],
+        "fcpMs": [
+          2222,
+          4573
+        ],
+        "lcpMs": [
+          6107,
+          6464
+        ],
+        "siMs": [
+          4471,
+          5126
+        ],
+        "tbtMs": [
+          2991,
+          4996
+        ],
+        "cls": [
+          0,
+          0
+        ],
+        "totalBytes": [
+          1131347,
+          1131347
+        ],
+        "jsBytes": [
+          169773,
+          169773
+        ],
+        "scriptEvalMs": [
+          8777,
+          12775
+        ],
+        "mainThreadMs": [
+          16562,
+          20964
+        ],
+        "maxLongTaskMs": [
+          2256,
+          3092
+        ]
+      }
+    },
+    "live-desktop-provided": {
+      "runs": [
+        {
+          "run": 1,
+          "file": "lh_baseline_live-desktop-provided_run1.json",
+          "perf": 39,
+          "a11y": 95,
+          "bp": 100,
+          "seo": 100,
+          "fcpMs": 3091,
+          "lcpMs": 3130,
+          "siMs": 2758,
+          "tbtMs": 882,
+          "cls": 0.0207,
+          "totalBytes": 1015570,
+          "jsBytes": 705486,
+          "scriptEvalMs": 1280,
+          "mainThreadMs": 4531,
+          "maxLongTaskMs": 932,
+          "longTaskCount": 4,
+          "chromeVersion": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        },
+        {
+          "run": 2,
+          "file": "lh_baseline_live-desktop-provided_run2.json",
+          "perf": 81,
+          "a11y": 95,
+          "bp": 100,
+          "seo": 100,
+          "fcpMs": 419,
+          "lcpMs": 419,
+          "siMs": 427,
+          "tbtMs": 427,
+          "cls": 0,
+          "totalBytes": 1015026,
+          "jsBytes": 705279,
+          "scriptEvalMs": 1006,
+          "mainThreadMs": 3994,
+          "maxLongTaskMs": 345,
+          "longTaskCount": 3,
+          "chromeVersion": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        },
+        {
+          "run": 3,
+          "file": "lh_baseline_live-desktop-provided_run3.json",
+          "perf": 81,
+          "a11y": 95,
+          "bp": 100,
+          "seo": 100,
+          "fcpMs": 437,
+          "lcpMs": 437,
+          "siMs": 443,
+          "tbtMs": 446,
+          "cls": 0,
+          "totalBytes": 1015071,
+          "jsBytes": 705258,
+          "scriptEvalMs": 996,
+          "mainThreadMs": 3776,
+          "maxLongTaskMs": 369,
+          "longTaskCount": 3,
+          "chromeVersion": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        }
+      ],
+      "median": {
+        "perf": 81,
+        "a11y": 95,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 437,
+        "lcpMs": 437,
+        "siMs": 443,
+        "tbtMs": 446,
+        "cls": 0,
+        "totalBytes": 1015071,
+        "jsBytes": 705279,
+        "scriptEvalMs": 1006,
+        "mainThreadMs": 3994,
+        "maxLongTaskMs": 369
+      },
+      "range": {
+        "perf": [
+          39,
+          81
+        ],
+        "a11y": [
+          95,
+          95
+        ],
+        "bp": [
+          100,
+          100
+        ],
+        "seo": [
+          100,
+          100
+        ],
+        "fcpMs": [
+          419,
+          3091
+        ],
+        "lcpMs": [
+          419,
+          3130
+        ],
+        "siMs": [
+          427,
+          2758
+        ],
+        "tbtMs": [
+          427,
+          882
+        ],
+        "cls": [
+          0,
+          0.021
+        ],
+        "totalBytes": [
+          1015026,
+          1015570
+        ],
+        "jsBytes": [
+          705258,
+          705486
+        ],
+        "scriptEvalMs": [
+          996,
+          1280
+        ],
+        "mainThreadMs": [
+          3776,
+          4531
+        ],
+        "maxLongTaskMs": [
+          345,
+          932
+        ]
+      }
+    },
+    "live-mobile-provided": {
+      "runs": [
+        {
+          "run": 1,
+          "file": "lh_baseline_live-mobile-provided_run1.json",
+          "perf": 90,
+          "a11y": 95,
+          "bp": 100,
+          "seo": 100,
+          "fcpMs": 405,
+          "lcpMs": 405,
+          "siMs": 473,
+          "tbtMs": 417,
+          "cls": 0,
+          "totalBytes": 1015019,
+          "jsBytes": 705295,
+          "scriptEvalMs": 946,
+          "mainThreadMs": 3862,
+          "maxLongTaskMs": 347,
+          "longTaskCount": 3,
+          "chromeVersion": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        },
+        {
+          "run": 2,
+          "file": "lh_baseline_live-mobile-provided_run2.json",
+          "perf": 85,
+          "a11y": 95,
+          "bp": 100,
+          "seo": 100,
+          "fcpMs": 456,
+          "lcpMs": 456,
+          "siMs": 520,
+          "tbtMs": 582,
+          "cls": 0,
+          "totalBytes": 1015071,
+          "jsBytes": 705244,
+          "scriptEvalMs": 1165,
+          "mainThreadMs": 4549,
+          "maxLongTaskMs": 408,
+          "longTaskCount": 3,
+          "chromeVersion": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        },
+        {
+          "run": 3,
+          "file": "lh_baseline_live-mobile-provided_run3.json",
+          "perf": 79,
+          "a11y": 95,
+          "bp": 100,
+          "seo": 100,
+          "fcpMs": 1491,
+          "lcpMs": 1491,
+          "siMs": 1458,
+          "tbtMs": 892,
+          "cls": 0,
+          "totalBytes": 1015041,
+          "jsBytes": 705279,
+          "scriptEvalMs": 1386,
+          "mainThreadMs": 5122,
+          "maxLongTaskMs": 928,
+          "longTaskCount": 4,
+          "chromeVersion": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        }
+      ],
+      "median": {
+        "perf": 85,
+        "a11y": 95,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 456,
+        "lcpMs": 456,
+        "siMs": 520,
+        "tbtMs": 582,
+        "cls": 0,
+        "totalBytes": 1015041,
+        "jsBytes": 705279,
+        "scriptEvalMs": 1165,
+        "mainThreadMs": 4549,
+        "maxLongTaskMs": 408
+      },
+      "range": {
+        "perf": [
+          79,
+          90
+        ],
+        "a11y": [
+          95,
+          95
+        ],
+        "bp": [
+          100,
+          100
+        ],
+        "seo": [
+          100,
+          100
+        ],
+        "fcpMs": [
+          405,
+          1491
+        ],
+        "lcpMs": [
+          405,
+          1491
+        ],
+        "siMs": [
+          473,
+          1458
+        ],
+        "tbtMs": [
+          417,
+          892
+        ],
+        "cls": [
+          0,
+          0
+        ],
+        "totalBytes": [
+          1015019,
+          1015071
+        ],
+        "jsBytes": [
+          705244,
+          705295
+        ],
+        "scriptEvalMs": [
+          946,
+          1386
+        ],
+        "mainThreadMs": [
+          3862,
+          5122
+        ],
+        "maxLongTaskMs": [
+          347,
+          928
+        ]
+      }
+    }
+  }
+}
