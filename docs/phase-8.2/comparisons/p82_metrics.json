@@ -1,0 +1,12 @@
+{
+  "stage_pinned_luma": 29.38,
+  "stage_hall_mid_luma": 13.42,
+  "hall_settled_luma": 9.77,
+  "menu_cross_3d_luma": 5.04,
+  "sticker_front_luma": 14.05,
+  "sticker_back_luma": 37.26,
+  "generated_strips": [
+    "p82_sticker_flip_strip.jpg",
+    "p82_stage_hall_slide_strip.jpg"
+  ]
+}
