@@ -1,0 +1,417 @@
+{
+  "audit_base": {
+    "canvases": [
+      {
+        "id": "gl",
+        "w": 1916,
+        "h": 1046
+      },
+      {
+        "id": "slot-spray",
+        "w": 856,
+        "h": 105
+      },
+      {
+        "id": "turn-gl",
+        "w": 1916,
+        "h": 1046
+      },
+      {
+        "id": "mark-gl",
+        "w": 608,
+        "h": 760
+      },
+      {
+        "id": "stageCanvas",
+        "w": 1916,
+        "h": 1046
+      },
+      {
+        "id": "hdc",
+        "w": 1030,
+        "h": 520
+      },
+      {
+        "id": "tixSpray",
+        "w": 604,
+        "h": 207
+      },
+      {
+        "id": "pwc",
+        "w": 300,
+        "h": 40
+      }
+    ],
+    "canvasCount": 8,
+    "brokenImgs": [],
+    "loadedFonts": [
+      "M:100 900",
+      "XA:400",
+      "I:400",
+      "I:500",
+      "D:500",
+      "D:600",
+      "D:700",
+      "G:400"
+    ],
+    "fontCount": 8,
+    "heapMB": 16.31,
+    "glRenderers": [
+      {
+        "id": "gl",
+        "type": "webgl2",
+        "vendor": "Google Inc. (Google)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      {
+        "id": "anon",
+        "type": "webgl2",
+        "vendor": "Google Inc. (Google)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      {
+        "id": "anon",
+        "type": "webgl2",
+        "vendor": "Google Inc. (Google)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      {
+        "id": "stageCanvas",
+        "type": "webgl2",
+        "vendor": "Google Inc. (Google)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      {
+        "id": "hdc",
+        "type": "webgl2",
+        "vendor": "Google Inc. (Google)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      }
+    ],
+    "glContextCount": 5
+  },
+  "geom": {
+    "scrollHeight": 19592,
+    "sections": {
+      "hero": {
+        "top": 0,
+        "h": 1046
+      },
+      "creed": {
+        "top": 1046,
+        "h": 2510
+      },
+      "lineup": {
+        "top": 3556,
+        "h": 1614
+      },
+      "nights2": {
+        "top": 5170,
+        "h": 1086
+      },
+      "turn": {
+        "top": 6256,
+        "h": 3347
+      },
+      "spread": {
+        "top": 9603,
+        "h": 2910
+      },
+      "stage": {
+        "top": 12513,
+        "h": 2092
+      },
+      "hall": {
+        "top": 13559,
+        "h": 3389
+      },
+      "tickets": {
+        "top": 16948,
+        "h": 1211
+      },
+      "faq": {
+        "top": 18159,
+        "h": 310
+      },
+      "foot": {
+        "top": 0,
+        "h": 1046
+      }
+    },
+    "smk_style": {
+      "left": "213.109px",
+      "top": "108.766px",
+      "smrFilter": "none",
+      "smfBoxShadow": "rgba(0, 0, 0, 0.58) 0px 3px 8px 0px"
+    }
+  },
+  "smk_keyboard_flip": {
+    "pressed": "true",
+    "hasFlip": true,
+    "backText": "NO PHONES\nCINDER HALL\n20/21 AUG"
+  },
+  "sw_perf": {
+    "turn": {
+      "frames": 4,
+      "avgMs": 251.9,
+      "fps": 4,
+      "p95Ms": 350,
+      "drawsInWindow": 20,
+      "trisInWindow": 91896,
+      "avgDrawsPerFrame": 5,
+      "avgTrisPerFrame": 22974
+    },
+    "footer": {
+      "frames": 4,
+      "avgMs": 250.42,
+      "fps": 4,
+      "p95Ms": 350,
+      "drawsInWindow": 24,
+      "trisInWindow": 91912,
+      "avgDrawsPerFrame": 6,
+      "avgTrisPerFrame": 22978
+    }
+  },
+  "lifecycle_heap_5cycles_mb": [
+    16.31,
+    16.31,
+    16.31,
+    16.31,
+    16.31
+  ],
+  "dense_count": 61,
+  "reverse_check": [
+    {
+      "sy": 18546,
+      "creedP": true,
+      "stageDk": "0.920",
+      "footVis": true
+    },
+    {
+      "sy": 13909,
+      "creedP": true,
+      "stageDk": "0.920",
+      "footVis": false
+    },
+    {
+      "sy": 9273,
+      "creedP": true,
+      "stageDk": "0.000",
+      "footVis": false
+    },
+    {
+      "sy": 4636,
+      "creedP": true,
+      "stageDk": "0.000",
+      "footVis": false
+    },
+    {
+      "sy": 0,
+      "creedP": false,
+      "stageDk": "0.000",
+      "footVis": false
+    }
+  ],
+  "dense_summary": {
+    "tpy_range": [
+      "-2.07%",
+      "-4.92%",
+      "7.80%"
+    ],
+    "pp_seen": true,
+    "stage_dk_max": 0.92,
+    "hall_ry_distinct": 7,
+    "foot_vis_at_end": true
+  },
+  "a11y": {
+    "skip": true,
+    "lang": "en",
+    "h1s": 1,
+    "landmarks": {
+      "header": true,
+      "main": true,
+      "footer": true,
+      "nav": true
+    },
+    "imgsMissingAlt": 0,
+    "unnamedButtons": 0,
+    "smallTouchCount": 0,
+    "smallTouchSample": [],
+    "menu_open": {
+      "expanded": "true",
+      "hidden": "false"
+    },
+    "menu_close_escape": {
+      "expanded": "false",
+      "hidden": "true",
+      "activeId": "mnb"
+    }
+  },
+  "viewports": [
+    {
+      "vp": "1920x1080",
+      "sw": 1920,
+      "iw": 1920,
+      "overflowX": false
+    },
+    {
+      "vp": "1916x1046",
+      "sw": 1916,
+      "iw": 1916,
+      "overflowX": false
+    },
+    {
+      "vp": "1440x900",
+      "sw": 1440,
+      "iw": 1440,
+      "overflowX": false
+    },
+    {
+      "vp": "1280x720",
+      "sw": 1280,
+      "iw": 1280,
+      "overflowX": false
+    },
+    {
+      "vp": "1024x768",
+      "sw": 1024,
+      "iw": 1024,
+      "overflowX": false
+    },
+    {
+      "vp": "768x1024",
+      "sw": 768,
+      "iw": 768,
+      "overflowX": false
+    },
+    {
+      "vp": "430x932",
+      "sw": 430,
+      "iw": 430,
+      "overflowX": false
+    },
+    {
+      "vp": "390x844",
+      "sw": 390,
+      "iw": 390,
+      "overflowX": false
+    },
+    {
+      "vp": "360x800",
+      "sw": 360,
+      "iw": 360,
+      "overflowX": false
+    }
+  ],
+  "reduced_motion": {
+    "matches": true,
+    "scrollBehavior": "auto",
+    "footPos": "relative"
+  },
+  "gpu_probe": {
+    "attempted": true,
+    "chromeExists": true,
+    "ok": true,
+    "renderers": [
+      {
+        "id": "gl",
+        "type": "webgl2",
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      {
+        "id": "anon",
+        "type": "webgl2",
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      {
+        "id": "anon",
+        "type": "webgl2",
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      {
+        "id": "stageCanvas",
+        "type": "webgl2",
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      {
+        "id": "hdc",
+        "type": "webgl2",
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    ],
+    "isSoftware": false,
+    "turn_perf": {
+      "frames": 65,
+      "avgMs": 13.61,
+      "fps": 73.5,
+      "p95Ms": 34.6,
+      "drawsInWindow": 585,
+      "trisInWindow": 2986620,
+      "avgDrawsPerFrame": 9,
+      "avgTrisPerFrame": 45948
+    },
+    "foot_perf": {
+      "frames": 65,
+      "avgMs": 13.13,
+      "fps": 76.2,
+      "p95Ms": 21.1,
+      "drawsInWindow": 390,
+      "trisInWindow": 1493570,
+      "avgDrawsPerFrame": 6,
+      "avgTrisPerFrame": 22978
+    }
+  },
+  "metrics": {
+    "turn_62_vs_live": {
+      "mae": 24.51,
+      "pixsim_pct": 90.39,
+      "ssim_pct": 41.1,
+      "color_hist_pct": 73.33
+    },
+    "turn_crop_p86_vs_live": {
+      "mae": 28.95,
+      "pixsim_pct": 88.65,
+      "ssim_pct": 32.26,
+      "color_hist_pct": 27.19
+    },
+    "turn_crop_p85_vs_live": {
+      "mae": 29.7,
+      "pixsim_pct": 88.35,
+      "ssim_pct": 36.27,
+      "color_hist_pct": 39.48
+    },
+    "footer_p86_vs_live": {
+      "mae": 26.89,
+      "pixsim_pct": 89.45,
+      "ssim_pct": 53.68,
+      "color_hist_pct": 86.46
+    },
+    "footer_p85_vs_live": {
+      "mae": 29.02,
+      "pixsim_pct": 88.62,
+      "ssim_pct": 53.01,
+      "color_hist_pct": 73.6
+    },
+    "hero_rev_vs_hero": {
+      "mae": 4.55,
+      "pixsim_pct": 98.21,
+      "ssim_pct": 93.38,
+      "color_hist_pct": 99.77
+    }
+  },
+  "errors": {
+    "console": [
+      "[.WebGL-0x3ecc001d0400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x3ecc00ae5400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x3ecc001d0400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x3ecc001d0400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ],
+    "page": [],
+    "network": []
+  }
+}
