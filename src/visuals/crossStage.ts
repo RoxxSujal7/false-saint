@@ -15,6 +15,10 @@ export class CrossStage {
   private group: THREE.Group | null = null;
   private ringGroup: THREE.Group | null = null;
   private ringMat: THREE.MeshBasicMaterial | null = null;
+  private saintPlane: THREE.Mesh | null = null;
+  private saintMat: THREE.ShaderMaterial | null = null;
+  private crossClipPlane: THREE.Plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 10);
+  private glitchPlane: THREE.Mesh | null = null;
   private glitchMat: THREE.ShaderMaterial | null = null;
   private keyLight: THREE.DirectionalLight | null = null;
   private sweepLight: THREE.SpotLight | null = null;
@@ -126,6 +130,7 @@ export class CrossStage {
         powerPreference: 'high-performance',
       });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.localClippingEnabled = true;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.18;
       renderer.domElement.className = 'turn-gl';
@@ -172,6 +177,8 @@ export class CrossStage {
 
       const crossGeo = buildFacetedCrossGeometry();
       const crossMat = createGunmetalCrossMaterial(this.ownedTextures);
+      crossMat.clippingPlanes = [this.crossClipPlane];
+      crossMat.clipShadows = false;
       const crossMesh = new THREE.Mesh(crossGeo, crossMat);
       crossMesh.scale.setScalar(1.12);
       group.add(crossMesh);
@@ -186,15 +193,86 @@ export class CrossStage {
       ringGroup.position.y = 0.24;
       const ringMat = ringMesh.material as THREE.MeshBasicMaterial;
       ringMat.opacity = 0;
+      ringMat.clippingPlanes = [this.crossClipPlane];
       group.add(ringGroup);
 
-      // Horizontal crimson/white slice-glitch burst during Saint -> Cross morph entry (f1440-f1470)
+      // Deterministic scroll-driven Saint bust inside #turn aperture (VF-015: f1410 -> f1440 -> f1470 -> f1500)
+      const saintTex = new THREE.TextureLoader().load('./assets/img/st_front-405d16.webp');
+      saintTex.colorSpace = THREE.SRGBColorSpace;
+      saintTex.minFilter = THREE.LinearFilter;
+      saintTex.magFilter = THREE.LinearFilter;
+      this.ownedTextures.push(saintTex);
+
+      const saintMat = new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        uniforms: {
+          uMap: { value: saintTex },
+          uSeamY: { value: 2.8 },
+          uAlpha: { value: 1.0 },
+          uSliceAmp: { value: 1.0 },
+          uBass: { value: 0.0 },
+        },
+        vertexShader: `
+          varying vec2 vUv;
+          varying float vWorldY;
+          void main() {
+            vUv = uv;
+            vec4 wp = modelMatrix * vec4(position, 1.0);
+            vWorldY = wp.y;
+            gl_Position = projectionMatrix * viewMatrix * wp;
+          }
+        `,
+        fragmentShader: `
+          uniform sampler2D uMap;
+          uniform float uSeamY;
+          uniform float uAlpha;
+          uniform float uSliceAmp;
+          uniform float uBass;
+          varying vec2 vUv;
+          varying float vWorldY;
+          float hash(float n) { return fract(sin(n) * 43758.5453123); }
+          void main() {
+            if (uAlpha < 0.01) discard;
+            float distAbove = vWorldY - uSeamY;
+            if (distAbove > 0.14) discard;
+
+            // Deterministic horizontal slice displacement strictly near the morph boundary (f1440-f1470)
+            float band = exp(-pow(distAbove / 0.34, 2.0)) * uSliceAmp;
+            float row = floor(vWorldY * 14.0);
+            float rShift = (hash(row * 1.91 + 3.7) - 0.5) * 0.24 * band;
+            float rGate = step(0.28, hash(row * 2.37 + 1.3));
+            vec2 sUv = vec2(vUv.x + rShift * rGate, vUv.y);
+            if (sUv.x < 0.0 || sUv.x > 1.0) discard;
+
+            vec4 tex = texture2D(uMap, sUv);
+            if (tex.a < 0.06) discard;
+
+            // Hide lower chest white graffiti inside #turn so silhouette reads pure red-lit plaster (f1410)
+            float lum = max(tex.r * 0.65, tex.g * 0.55 + tex.b * 0.45);
+            float shadowFace = smoothstep(0.08, 0.72, lum);
+            vec3 crimson = mix(vec3(0.04, 0.002, 0.006), vec3(0.86, 0.04, 0.14) * (1.05 + uBass * 0.22), shadowFace);
+            // Hot pink-white slice rim glowing right along the descending morph cut
+            float edgeGlow = exp(-pow((vWorldY - uSeamY) / 0.16, 2.0)) * uSliceAmp * (0.45 + 0.55 * rGate);
+            vec3 col = mix(crimson, vec3(1.0, 0.78, 0.84), clamp(edgeGlow * 0.92, 0.0, 1.0));
+            // Soft bottom taper matching #turn horizontal aperture
+            float outA = tex.a * uAlpha * (1.0 - smoothstep(-0.02, 0.14, distAbove));
+            gl_FragColor = vec4(col, clamp(outA, 0.0, 1.0));
+          }
+        `,
+      });
+      const saintPlane = new THREE.Mesh(new THREE.PlaneGeometry(4.35, 5.45), saintMat);
+      saintPlane.position.set(0, -0.35, -0.04);
+      saintPlane.renderOrder = 2;
+      scene.add(saintPlane);
+
+      // Horizontal crimson/white slice-glitch burst riding exact morph seam (f1440-f1470)
       const glitchMat = new THREE.ShaderMaterial({
         transparent: true,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
         uniforms: {
-          uTime: { value: 0 },
+          uSeed: { value: 0 },
           uBurst: { value: 0 },
         },
         vertexShader: `
@@ -205,25 +283,25 @@ export class CrossStage {
           }
         `,
         fragmentShader: `
-          uniform float uTime;
+          uniform float uSeed;
           uniform float uBurst;
           varying vec2 vUv;
           float hash(float n) { return fract(sin(n) * 43758.5453123); }
           void main() {
             if (uBurst < 0.01) discard;
-            float row = floor(vUv.y * 42.0);
-            float r1 = hash(row + floor(uTime * 18.0) * 1.13);
+            float row = floor(vUv.y * 28.0);
+            float r1 = hash(row + uSeed * 1.13);
             float r2 = hash(row * 1.7 + 5.1);
-            float centerBand = exp(-pow((vUv.y - 0.54) * 3.8, 2.0));
-            float slice = step(0.42, r1) * centerBand;
-            float widthMask = smoothstep(0.08, 0.30, vUv.x - (r2 - 0.5) * 0.25) * (1.0 - smoothstep(0.70, 0.92, vUv.x - (r2 - 0.5) * 0.25));
-            float a = slice * widthMask * uBurst * 0.92;
-            vec3 col = mix(vec3(0.95, 0.08, 0.22), vec3(1.0, 0.90, 0.92), step(0.72, r2));
+            float centerBand = exp(-pow((vUv.y - 0.5) * 4.2, 2.0));
+            float slice = step(0.40, r1) * centerBand;
+            float widthMask = smoothstep(0.06, 0.28, vUv.x - (r2 - 0.5) * 0.28) * (1.0 - smoothstep(0.72, 0.94, vUv.x - (r2 - 0.5) * 0.28));
+            float a = slice * widthMask * uBurst * 0.95;
+            vec3 col = mix(vec3(0.96, 0.06, 0.20), vec3(1.0, 0.88, 0.92), step(0.68, r2));
             gl_FragColor = vec4(col * a, clamp(a, 0.0, 1.0));
           }
         `,
       });
-      const glitchPlane = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 4.6), glitchMat);
+      const glitchPlane = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 1.65), glitchMat);
       glitchPlane.position.set(0, 0.22, 1.15);
       glitchPlane.renderOrder = 6;
       scene.add(glitchPlane);
@@ -255,6 +333,9 @@ export class CrossStage {
       this.group = group;
       this.ringGroup = ringGroup;
       this.ringMat = ringMat;
+      this.saintPlane = saintPlane;
+      this.saintMat = saintMat;
+      this.glitchPlane = glitchPlane;
       this.glitchMat = glitchMat;
       this.keyLight = keyLight;
       this.sweepLight = sweepLight;
@@ -313,18 +394,44 @@ export class CrossStage {
     this.group.rotation.x = Math.sin(p * Math.PI) * 0.08 - 0.04;
     this.group.position.y = -0.18 + (0.38 - p) * 0.22;
 
-    // Orbital "FALSE SAINT" ring fades in cleanly after cross forms (f1485-f1545)
+    // Deterministic scroll-driven Saint -> horizontal slice-glitch -> Cross handoff (VF-015: f1410 -> f1440 -> f1470 -> f1500)
+    // Morph window: tp in [0.16, 0.50]; seam sweeps downward from +2.55 (crown) to -2.55 (chest base)
+    const morphStart = 0.16;
+    const morphEnd = 0.50;
+    const morphT = Math.max(0, Math.min(1, (p - morphStart) / (morphEnd - morphStart)));
+    const seamY = 2.55 - morphT * 5.10;
+
+    // Cross clips strictly ABOVE seamY (constant = -seamY for normal (0, 1, 0))
+    this.crossClipPlane.constant = -seamY;
+    this.group.visible = p > morphStart - 0.02;
+
+    if (this.saintPlane && this.saintMat) {
+      const saintVisible = p < morphEnd + 0.04;
+      this.saintPlane.visible = saintVisible;
+      const fadeIn = Math.max(0, Math.min(1, (p - 0.06) / 0.10));
+      const fadeOut = 1 - Math.max(0, Math.min(1, (p - (morphEnd - 0.04)) / 0.06));
+      this.saintMat.uniforms.uSeamY.value = seamY;
+      this.saintMat.uniforms.uAlpha.value = fadeIn * fadeOut;
+      this.saintMat.uniforms.uSliceAmp.value = this.reducedMotion ? 0.0 : Math.sin(morphT * Math.PI);
+      this.saintMat.uniforms.uBass.value = Math.max(0, Math.min(1, bass));
+      // Subtle downward poise matching f1410 framing inside aperture
+      this.saintPlane.position.y = -0.35 + (morphT - 0.5) * -0.08;
+      this.saintPlane.scale.setScalar(1 + bass * 0.02);
+    }
+
+    // Orbital "FALSE SAINT" ring fades in cleanly after upper crossbar emerges (f1485-f1545)
     if (this.ringGroup && this.ringMat) {
       const ringAlpha = Math.max(0, Math.min(1, (p - 0.36) / 0.18));
       this.ringMat.opacity = ringAlpha * 0.88;
       this.ringGroup.rotation.y = this.reducedMotion ? 0.22 : -timeSec * 0.34 - p * 1.4;
     }
 
-    // Horizontal crimson/white slice-glitch burst during Saint -> Cross morph (f1440-f1470)
-    if (this.glitchMat) {
-      const burst = this.reducedMotion ? 0 : Math.max(0, 1 - Math.abs(p - 0.29) / 0.14);
-      this.glitchMat.uniforms.uTime.value = timeSec;
-      this.glitchMat.uniforms.uBurst.value = burst * burst;
+    // Horizontal crimson/white slice-glitch wave rides deterministically along seamY
+    if (this.glitchPlane && this.glitchMat) {
+      const burst = this.reducedMotion ? 0 : Math.sin(morphT * Math.PI);
+      this.glitchPlane.position.y = seamY;
+      this.glitchMat.uniforms.uSeed.value = Math.floor(morphT * 24.0);
+      this.glitchMat.uniforms.uBurst.value = burst * burst * 0.92;
     }
 
     // Cool specular light sweeps horizontally across the diamond ridges as the user scrolls
@@ -376,6 +483,9 @@ export class CrossStage {
     this.group = null;
     this.ringGroup = null;
     this.ringMat = null;
+    this.saintPlane = null;
+    this.saintMat = null;
+    this.glitchPlane = null;
     this.glitchMat = null;
     this.keyLight = null;
     this.sweepLight = null;
