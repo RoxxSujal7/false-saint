@@ -924,6 +924,21 @@ function boot(): void {
     });
   }
 
+  // Continuous scroll-linked DOM choreography targets (Phase 8.3B live parity)
+  const creedPEl = document.getElementById('creedp');
+  const ttPanelEl = document.getElementById('ttPanel');
+  const nights2Sec = document.getElementById('nights2');
+  const spreadParallaxImgs = [...document.querySelectorAll<HTMLImageElement>('#spread .sp-fig .sp-frame:not(.sp-frame-mark):not(.sp-frame-phone) img')];
+  const hallTimelineEl = document.getElementById('hallTimeline');
+
+  const syncHallRail = () => {
+    if (!hallTimelineEl) return;
+    const activeItem = hallTimelineEl.children[activeMilestone] as HTMLElement | undefined;
+    if (!activeItem) return;
+    hallTimelineEl.style.setProperty('--ry', `${activeItem.offsetTop}px`);
+    hallTimelineEl.style.setProperty('--rh', `${activeItem.offsetHeight}px`);
+  };
+
   let rafId: number | null = null;
   let pageHidden = document.hidden;
   let tornDown = false;
@@ -982,10 +997,44 @@ function boot(): void {
       const sp = sectionProgress(stageSec);
       const stageStickEl = stageSec?.querySelector<HTMLElement>('.stage-stick');
       if (stageStickEl) {
-        const dk = reducedMotionQuery.matches ? 0 : Math.max(0, Math.min(0.84, ((sp - 0.45) / 0.55) * 0.84));
+        const dk = reducedMotionQuery.matches ? 0 : Math.max(0, Math.min(0.88, ((sp - 0.45) / 0.55) * 0.88));
+        const stagePy = reducedMotionQuery.matches ? 0 : 4.0 - sp * 8.5;
         stageStickEl.style.setProperty('--stage-dk', dk.toFixed(3));
+        stageStickEl.style.setProperty('--stage-py', `${stagePy.toFixed(2)}vh`);
       }
       stageFilm.render(sp, tSec, bass);
+    }
+
+    if (creedPEl) {
+      const creedEl = document.getElementById('creed');
+      const cp = creedEl ? sectionProgress(creedEl) : 0;
+      const litP = reducedMotionQuery.matches || cp >= 0.72;
+      if (litP !== creedPEl.classList.contains('on')) {
+        creedPEl.classList.toggle('on', litP);
+      }
+    }
+
+    if (ttPanelEl && nights2Sec) {
+      if (reducedMotionQuery.matches) {
+        ttPanelEl.style.setProperty('--tpy', '0%');
+        ttPanelEl.style.setProperty('--tt-op', '1');
+      } else {
+        const nr = nights2Sec.getBoundingClientRect();
+        const exitT = Math.max(0, Math.min(1, (-nr.top) / Math.max(1, nr.height)));
+        ttPanelEl.style.setProperty('--tpy', `${(-exitT * 2.4).toFixed(2)}%`);
+        ttPanelEl.style.setProperty('--tt-op', (exitT > 0.55 ? Math.max(0.18, 1 - (exitT - 0.55) / 0.45) : 1).toFixed(2));
+      }
+    }
+
+    if (spreadParallaxImgs.length > 0 && !reducedMotionQuery.matches) {
+      const vh = window.innerHeight || 900;
+      for (const imgEl of spreadParallaxImgs) {
+        const r = imgEl.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) continue;
+        const norm = (r.top + r.height * 0.5 - vh * 0.5) / vh;
+        const pp = Math.max(-4.5, Math.min(4.5, norm * 4.5));
+        imgEl.style.setProperty('--pp', `${pp.toFixed(2)}%`);
+      }
     }
 
     if (hallWireframe && hallActive) {
@@ -1001,6 +1050,7 @@ function boot(): void {
           }
         }
       }
+      syncHallRail();
       hallWireframe.setPulse(bass);
     }
 

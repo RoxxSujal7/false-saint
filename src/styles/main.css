@@ -605,7 +605,7 @@ body.cidle #cur:not(.big) {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  background: radial-gradient(ellipse 68% 62% at 52% 48%, #420816 0%, #190208 56%, #000 100%);
+  background: radial-gradient(ellipse 68% 62% at 52% 48%, #4a0624 0%, #16010a 56%, #000 100%);
 }
 
 /* Fixed Background Saint Canvas */
@@ -1241,10 +1241,10 @@ header {
 
 .hero-wordmark {
   position: absolute;
-  left: 1.5vw;
-  right: 1.5vw;
+  left: 2.2vw;
+  right: 2.2vw;
   top: 50%;
-  transform: translateY(-54%);
+  transform: translateY(-58%);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1368,6 +1368,11 @@ body.gate-lock .hero-bottom {
   font-size: 28.8px;
   line-height: 1.38;
   color: var(--meta-dim);
+  transition: color 0.6s ease;
+}
+
+#creedp.on {
+  color: #fff;
 }
 
 .creed-seal {
@@ -1637,6 +1642,9 @@ html.rv .creed-seal.in {
   grid-template-columns: 1fr 1fr;
   gap: 0;
   min-width: 0;
+  transform: translate3d(0, var(--tpy, 0%), 0);
+  opacity: var(--tt-op, 1);
+  will-change: transform, opacity;
 }
 
 .room-card {
@@ -2235,12 +2243,16 @@ html.rv .creed-seal.in {
   animation: hzz 11s ease-in-out infinite alternate;
 }
 
-#stageCanvas {
+#stageCanvas,
+.stage-base-img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
+  object-fit: cover;
+  transform: translate3d(0, var(--stage-py, 0vh), 0) scale(1.1);
+  will-change: transform;
   z-index: 1;
 }
 
@@ -2363,6 +2375,7 @@ html.rv .creed-seal.in {
 }
 
 .hall-timeline {
+  position: relative;
   grid-area: time;
   list-style: none;
   margin: 0;
@@ -2374,17 +2387,26 @@ html.rv .creed-seal.in {
   border-left: 2px solid rgba(255, 255, 255, 0.18);
 }
 
+/* Phase 8.3 continuous sliding crimson timeline indicator (live #hst --ry / --rh parity) */
+.hall-timeline::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: 0;
+  width: 3px;
+  height: var(--rh, 120px);
+  background: var(--red);
+  transform: translate3d(0, var(--ry, 0px), 0);
+  transition: transform 0.28s var(--e), height 0.28s var(--e);
+  pointer-events: none;
+}
+
 .hm-item {
   position: relative;
   padding: 10px 0 18px 28px;
   cursor: pointer;
-  border-left: 3px solid transparent;
-  margin-left: -2.5px;
-  transition: border-color 0.22s ease, opacity 0.22s ease;
-}
-
-.hm-item.active {
-  border-left-color: var(--red);
+  margin-left: 0;
+  transition: opacity 0.22s ease;
 }
 
 .hm-year {
@@ -2854,9 +2876,10 @@ html.rv #spread .sp-fig:not(.in) .sp-frame:not(.sp-frame-mark) img {
   transform: scale(1.12);
 }
 
-html.rv #spread .sp-fig.in .sp-frame:not(.sp-frame-mark) img {
-  transform: scale(1);
-  transition: transform 1.25s cubic-bezier(0.2, 0.6, 0.2, 1);
+html.rv #spread .sp-fig.in .sp-frame:not(.sp-frame-mark):not(.sp-frame-phone) img {
+  transform: translate3d(0, var(--pp, 0%), 0) scale(1.16);
+  transition: transform 0.12s linear;
+  will-change: transform;
 }
 
 html.rv #spread .sp-fig:not(.in) figcaption {
@@ -3536,6 +3559,21 @@ html.rv #faq .faq-item {
 
   .stage-stick::after {
     opacity: 0 !important;
+  }
+
+  #creedp {
+    color: #fff;
+  }
+
+  .tt-grid,
+  #stageCanvas,
+  .stage-base-img {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .hall-timeline::after {
+    transition: none !important;
   }
 
   .reveal-words .rw {
