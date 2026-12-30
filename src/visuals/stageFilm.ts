@@ -60,9 +60,8 @@ export class StageFilm {
         return tex;
       };
 
-      // Local source imagery (note: live stage_face-085e9b.webp is not present in this repo)
-      const wallTex = loadTex('./assets/img/ph_wall3-935094.webp', true);
-      const saintTex = loadTex('./assets/img/st_front-405d16.webp', true);
+      // Exact original cracked-stone closed-eyes face texture (recovered HTTP 200, 1584x672)
+      const faceTex = loadTex('./assets/img/stage_face-085e9b.webp', true);
 
       // Exact original Nave LED screen compositing masks (sub-pixel aligned to hall_base4-fc3708.webp)
       const m6Tex = loadTex('./assets/img/hall_m6-2d3192.webp', false);
@@ -79,8 +78,7 @@ export class StageFilm {
           uProgress: { value: 0 },
           uBass: { value: 0 },
           uAspect: { value: 2400 / 1339 },
-          uWall: { value: wallTex },
-          uSaint: { value: saintTex },
+          uFace: { value: faceTex },
           uM6: { value: m6Tex },
           uFr6: { value: fr6Tex },
           uBm6: { value: bm6Tex },
@@ -98,8 +96,7 @@ export class StageFilm {
           uniform float uProgress;
           uniform float uBass;
           uniform float uAspect;
-          uniform sampler2D uWall;
-          uniform sampler2D uSaint;
+          uniform sampler2D uFace;
           uniform sampler2D uM6;
           uniform sampler2D uFr6;
           uniform sampler2D uBm6;
@@ -167,29 +164,14 @@ export class StageFilm {
             // Slow continuous film progression (no strobes)
             float t = uTime * 0.055 + uProgress * 0.30;
 
-            // Exact face crop measured from ph_wall3-935094.webp (896x1200):
-            // Sculpted marble face spans x=[0.34..0.68], gl_v=[0.37..0.61] (zero top bar, zero DJ booth).
-            // Aspect-matched to the 1.67 LED wall with gentle atmospheric drift.
-            float zoom = 1.04 + 0.03 * sin(t * 0.75);
-            vec2 faceOffset = vec2(0.010 * sin(t * 0.30), 0.008 * cos(t * 0.25));
-            vec2 wUv = vec2(
-              (sUv.x - 0.5) * (0.44 / zoom) + 0.505 + faceOffset.x,
-              (sUv.y - 0.5) * (0.215 / zoom) + 0.488 + faceOffset.y
-            );
-            vec3 wallSample = texture2D(uWall, clamp(wUv, vec2(0.24, 0.355), vec2(0.78, 0.605))).rgb;
-
-            // Preserve full sculpted marble tonal gradient while gently muting baked cool blue-white beams
-            float rawRed = clamp(wallSample.r, 0.0, 1.0);
-            float coolExcess = max(0.0, wallSample.b - wallSample.r * 0.62);
-            float faceLum = clamp(rawRed - coolExcess * 0.55, 0.0, 1.0);
-
-            // Gentle secondary cross-blend toward winged Saint bust late in scroll (no harsh cut)
-            vec2 stUv = (sUv - 0.5) * vec2(0.88, 0.60) / (1.03 + 0.03 * cos(t * 0.65)) + vec2(0.5, 0.48);
-            vec4 saintSample = texture2D(uSaint, clamp(stUv, 0.04, 0.96));
-            float saintLum = clamp(saintSample.r * 0.95 * saintSample.a, 0.0, 1.0);
-
-            float saintMix = smoothstep(0.62, 0.98, uProgress) * 0.28;
-            float baseLum = mix(faceLum, max(faceLum * 0.72, saintLum), saintMix);
+            // Exact original closed-eyes cracked-stone face (stage_face-085e9b.webp, 1584x672).
+            // Zoom cleanly inside the symmetric face region so closed eyelids dominate the 1.67 LED wall
+            // matching ref-06-stage.png with gentle atmospheric breathing drift.
+            float zoom = 1.08 + 0.03 * sin(t * 0.68);
+            vec2 faceOffset = vec2(0.008 * sin(t * 0.28), 0.006 * cos(t * 0.22));
+            vec2 fUv = coverUv(sUv, 1.67, 1584.0 / 672.0);
+            fUv = (fUv - 0.5) / zoom + vec2(0.50, 0.49) + faceOffset;
+            vec3 faceSample = texture2D(uFace, clamp(fUv, 0.005, 0.995)).rgb;
 
             // Subtle 2-stage domain-warped crimson smoke drifting inside deep shadow regions
             vec2 q = vec2(
@@ -198,24 +180,18 @@ export class StageFilm {
             );
             float smoke = fbm(sUv * vec2(3.1, 2.2) + q * 0.6 + vec2(t * 0.18, 0.0));
 
-            // Natural chiaroscuro red cinema tone (rich dark shadows, preserved midtone facial shading)
-            float edgeVig = 1.0 - smoothstep(0.38, 0.70, length((sUv - vec2(0.5, 0.50)) * vec2(0.92, 1.04)));
-            float tonal = pow(clamp(baseLum, 0.0, 1.0), 1.08) * (0.78 + edgeVig * 0.30);
-            tonal = clamp(tonal + (smoke - 0.46) * 0.16 * (1.0 - tonal * 0.55), 0.0, 1.0);
-
-            vec3 deepBlack = vec3(0.03, 0.002, 0.005);
-            vec3 coreRed = vec3(0.88, 0.075, 0.145);
-            vec3 hotHighlight = vec3(1.0, 0.26, 0.30);
-            vec3 crimson = mix(deepBlack, coreRed, smoothstep(0.03, 0.78, tonal));
-            crimson = mix(crimson, hotHighlight, smoothstep(0.68, 1.0, tonal) * (0.48 + uBass * 0.22));
-            crimson *= (0.94 + uBass * 0.20);
+            // Preserve authentic cracked-stone contrast, closed eyelid detail, and gentle bass lift
+            float edgeVig = 1.0 - smoothstep(0.42, 0.78, length((sUv - vec2(0.5, 0.50)) * vec2(0.92, 1.04)));
+            vec3 faceRgb = faceSample * (0.94 + edgeVig * 0.14) * (0.96 + uBass * 0.22);
+            float smokeLift = max(0.0, smoke - 0.44) * 0.24 * (1.0 - faceSample.r * 0.65);
+            vec3 crimson = faceRgb + vec3(0.85, 0.06, 0.12) * smokeLift;
 
             // Subtle physical LED cabinet seams + fine pixel pitch (matching reference wall texture)
             vec2 cab = fract(sUv * vec2(12.0, 7.0));
             float seamX = smoothstep(0.0, 0.018, cab.x) * (1.0 - smoothstep(0.982, 1.0, cab.x));
             float seamY = smoothstep(0.0, 0.024, cab.y) * (1.0 - smoothstep(0.976, 1.0, cab.y));
-            float cabinet = mix(0.84, 1.0, seamX * seamY);
-            float finePitch = 0.90 + 0.10 * smoothstep(0.15, 0.85, sin(sUv.x * 420.0) * sin(sUv.y * 252.0) * 0.5 + 0.5);
+            float cabinet = mix(0.86, 1.0, seamX * seamY);
+            float finePitch = 0.92 + 0.08 * smoothstep(0.15, 0.85, sin(sUv.x * 420.0) * sin(sUv.y * 252.0) * 0.5 + 0.5);
             vec3 screenRgb = crimson * cabinet * finePitch;
 
             // Composite order (premultiplied alpha): LED screen projection (masked by m6*mk) -> crisp white beams -> foreground lights/DJ/hands (fr6)
