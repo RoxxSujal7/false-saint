@@ -454,6 +454,7 @@ function boot(): void {
     if (!gate || gate.classList.contains('closing') || gateFinalized) return;
     clearCursorState();
     audio.setSoundEnabled(withSound);
+    saintStage?.startHeroIntro();
     gate.classList.add('closing');
     document.documentElement.classList.remove('gate-lock');
     document.body.classList.remove('gate-lock');
@@ -987,6 +988,7 @@ function boot(): void {
     window.addEventListener('pointermove', onCursorMove);
     document.documentElement.addEventListener('mouseleave', hideCursor);
     window.addEventListener('blur', hideCursor);
+    window.addEventListener('scroll', clearCursorState, { passive: true });
   }
 
   window.addEventListener('pagehide', (e) => {
@@ -1007,6 +1009,7 @@ function boot(): void {
     if (hideCursor) {
       document.documentElement.removeEventListener('mouseleave', hideCursor);
       window.removeEventListener('blur', hideCursor);
+      window.removeEventListener('scroll', clearCursorState);
     }
     saintStage?.dispose();
     crossStage?.dispose();

@@ -20,6 +20,9 @@ export class SaintStage {
   private dissolveTex: THREE.CanvasTexture | null = null;
   private lastDissolve = -1;
   private graffitiGlowMesh: THREE.Mesh | null = null;
+  private graffitiOverlayMat: THREE.ShaderMaterial | null = null;
+  private glitchAccentsMat: THREE.ShaderMaterial | null = null;
+  private heroIntroStart: number | null = null;
 
   private fallbackCtx: CanvasRenderingContext2D | null = null;
   private fallbackImg: HTMLImageElement | null = null;
@@ -94,6 +97,8 @@ export class SaintStage {
     this.dissolveCanvas = null;
     this.dissolveTex = null;
     this.graffitiGlowMesh = null;
+    this.graffitiOverlayMat = null;
+    this.glitchAccentsMat = null;
     this.lastDissolve = -1;
   }
 
@@ -108,32 +113,32 @@ export class SaintStage {
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setClearColor(0x000000, 0);
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.18;
+      renderer.toneMappingExposure = 1.12;
 
       const scene = new THREE.Scene();
       scene.fog = new THREE.FogExp2(0x080002, 0.06);
 
       const camera = new THREE.PerspectiveCamera(32, window.innerWidth / Math.max(1, window.innerHeight), 0.1, 60);
-      camera.position.set(0, 0.16, 8.1);
+      camera.position.set(0, 0.12, 7.95);
 
-      // Dramatic chiaroscuro rig: crimson plaster key + cool white-pink right-wing specular bloom
-      const ambient = new THREE.AmbientLight(0x160206, 0.55);
+      // Dramatic chiaroscuro rig: deep saturated blood-crimson key + velvet black left wing shadow
+      const ambient = new THREE.AmbientLight(0x140104, 0.45);
       scene.add(ambient);
 
-      const keyLight = new THREE.DirectionalLight(0xff1a36, 2.85);
+      const keyLight = new THREE.DirectionalLight(0xff0a24, 3.25);
       keyLight.position.set(4.6, 2.0, 3.1);
       scene.add(keyLight);
 
-      // Restrained upper-right pink-white wing rim (softened so nose bridge stays velvety crimson, not peach)
-      const wingWhiteLight = new THREE.DirectionalLight(0xffdce6, 1.05);
+      // Restrained saturated crimson-rose wing rim (avoids orange-peach desaturation under ACES)
+      const wingWhiteLight = new THREE.DirectionalLight(0xff3858, 0.48);
       wingWhiteLight.position.set(4.8, 3.4, 1.6);
       scene.add(wingWhiteLight);
 
-      const rimLight = new THREE.PointLight(0xde122c, 16, 18, 1.4);
+      const rimLight = new THREE.PointLight(0xde0c26, 17, 18, 1.4);
       rimLight.position.set(2.4, 1.4, 2.2);
       scene.add(rimLight);
 
-      const backLight = new THREE.PointLight(0xff1434, 18, 18, 1.45);
+      const backLight = new THREE.PointLight(0xff0828, 22, 18, 1.42);
       backLight.position.set(1.6, 1.8, -2.5);
       scene.add(backLight);
 
@@ -147,8 +152,8 @@ export class SaintStage {
       const saintGroup = new THREE.Group();
       scene.add(saintGroup);
 
-      // Pure elliptical upper-right wing flare (zero horizontal/vertical box edge over forehead)
-      const streakGeo = new THREE.PlaneGeometry(5.6, 4.4);
+      // Elliptical right-wing flare + subtle crimson halftone dot aura + horizontal wind-shear scanlines (3W-03)
+      const streakGeo = new THREE.PlaneGeometry(6.8, 5.2);
       const streakMat = new THREE.ShaderMaterial({
         transparent: true,
         depthWrite: false,
@@ -157,6 +162,7 @@ export class SaintStage {
           uTime: { value: 0 },
           uEnergy: { value: 0.25 },
           uAlpha: { value: 1 },
+          uReduced: { value: this.reducedMotion ? 1 : 0 },
         },
         vertexShader: `
           varying vec2 vUv;
@@ -169,22 +175,78 @@ export class SaintStage {
           uniform float uTime;
           uniform float uEnergy;
           uniform float uAlpha;
+          uniform float uReduced;
           varying vec2 vUv;
           void main() {
             vec2 p = (vUv - vec2(0.5)) * 2.0;
-            float r2 = dot(p * vec2(1.05, 1.15), p * vec2(1.05, 1.15));
-            float outer = exp(-r2 * 2.8) * smoothstep(1.0, 0.2, length(p));
-            float core = exp(-dot((p - vec2(-0.08, 0.14)) * vec2(2.2, 2.8), (p - vec2(-0.08, 0.14)) * vec2(2.2, 2.8)));
-            float shimmer = 0.88 + 0.12 * sin(p.y * 10.0 + uTime * 0.55);
-            float glow = (outer * 0.36 + core * 0.52) * shimmer * (0.48 + uEnergy * 0.45) * uAlpha;
-            vec3 col = mix(vec3(0.92, 0.08, 0.20), vec3(1.0, 0.68, 0.78), clamp(core * 0.92, 0.0, 1.0));
+            float r2 = dot(p * vec2(1.0, 1.1), p * vec2(1.0, 1.1));
+            float outer = exp(-r2 * 2.6) * smoothstep(1.0, 0.16, length(p));
+            float core = exp(-dot((p - vec2(-0.10, 0.12)) * vec2(2.1, 2.7), (p - vec2(-0.10, 0.12)) * vec2(2.1, 2.7)));
+            float scanPhase = uReduced > 0.5 ? 0.0 : uTime * 1.4;
+            float scan = 0.90 + 0.10 * sin(p.y * 120.0 + scanPhase);
+            // Subtle crimson halftone dot patch behind right wordmark / wing (matches f0300, af-live-04)
+            vec2 htCell = fract(vUv * vec2(58.0, 44.0)) - 0.5;
+            float htDot = 1.0 - smoothstep(0.16, 0.30, length(htCell));
+            float htZone = exp(-dot((p - vec2(0.18, -0.02)) * vec2(2.4, 2.1), (p - vec2(0.18, -0.02)) * vec2(2.4, 2.1)));
+            float htGlow = htDot * htZone * 0.24 * (0.75 + 0.25 * sin(uTime * 0.7));
+            float shimmer = 0.90 + 0.10 * sin(p.y * 12.0 + uTime * 0.55);
+            float glow = ((outer * 0.38 + core * 0.50) * shimmer * scan + htGlow) * (0.50 + uEnergy * 0.42) * uAlpha;
+            vec3 col = mix(vec3(0.92, 0.04, 0.16), vec3(1.0, 0.42, 0.56), clamp(core * 0.72, 0.0, 1.0));
             gl_FragColor = vec4(col * glow, clamp(glow, 0.0, 1.0));
           }
         `,
       });
       const streakMesh = new THREE.Mesh(streakGeo, streakMat);
-      streakMesh.position.set(2.55, 1.08, -1.12);
+      streakMesh.position.set(2.45, 0.92, -1.12);
       saintGroup.add(streakMesh);
+
+      // Ultra-restrained analog pixel-block dash accents (matches af-live-04/05/11; off under reduced motion)
+      const glitchAccentsMat = new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        uniforms: {
+          uTime: { value: 0 },
+          uAlpha: { value: 1 },
+          uReduced: { value: this.reducedMotion ? 1 : 0 },
+        },
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime;
+          uniform float uAlpha;
+          uniform float uReduced;
+          varying vec2 vUv;
+          float box(vec2 p, vec2 c, vec2 s) {
+            vec2 d = abs(p - c) - s;
+            return step(max(d.x, d.y), 0.0);
+          }
+          void main() {
+            if (uReduced > 0.5 || uAlpha <= 0.01) discard;
+            float t = uTime;
+            // Two subtle slow-drifting crimson dash/square pairs near wing margins
+            float cycleA = smoothstep(0.15, 0.35, sin(t * 0.95)) * (1.0 - smoothstep(0.85, 1.0, sin(t * 0.95)));
+            float cycleB = smoothstep(0.25, 0.45, sin(t * 0.72 + 2.1));
+            vec2 ca = vec2(0.375 + sin(t * 0.3) * 0.018, 0.635 + cos(t * 0.23) * 0.012);
+            vec2 cb = vec2(0.648 + cos(t * 0.27) * 0.014, 0.545 + sin(t * 0.21) * 0.015);
+            float dashA = box(vUv, ca, vec2(0.014, 0.003)) * 0.55 + box(vUv, ca + vec2(0.018, -0.008), vec2(0.0045, 0.006)) * 0.65;
+            float dashB = box(vUv, cb, vec2(0.005, 0.007)) * 0.50;
+            float m = (dashA * cycleA + dashB * cycleB) * uAlpha;
+            vec3 col = mix(vec3(0.88, 0.06, 0.16), vec3(1.0, 0.92, 0.94), step(0.6, dashA * cycleA));
+            gl_FragColor = vec4(col * m, clamp(m, 0.0, 0.75));
+          }
+        `,
+      });
+      const glitchPlane = new THREE.Mesh(new THREE.PlaneGeometry(11.6, 6.4), glitchAccentsMat);
+      glitchPlane.position.z = 1.85;
+      glitchPlane.renderOrder = 8;
+      scene.add(glitchPlane);
+      this.glitchAccentsMat = glitchAccentsMat;
 
       // Subtle atmospheric embers drifting in true 3D depth
       const count = 80;
@@ -398,8 +460,101 @@ export class SaintStage {
     bumpTex.repeat.set(4, 5);
     this.ownedTextures.push(bumpTex);
 
-    // Extract emissive white-graffiti ("pray louder") & bright wing-tip mask straight from st_front-405d16.webp
-    // so neon white graffiti blazes bright white instead of turning dull red under red directional light!
+    // Separate bare-chest plaster base texture from "pray louder" white paint overlay (3W-01)
+    // Exact white-paint bbox measured on st_front-405d16.webp (900x1088): x 0.358..0.729, y 0.759..0.886
+    const texW = img.naturalWidth || 900;
+    const texH = img.naturalHeight || 1088;
+    const baseCanvas = document.createElement('canvas');
+    baseCanvas.width = texW;
+    baseCanvas.height = texH;
+    const baseCtx = baseCanvas.getContext('2d');
+
+    const grafCanvas = document.createElement('canvas');
+    grafCanvas.width = texW;
+    grafCanvas.height = texH;
+    const grafCtx = grafCanvas.getContext('2d');
+
+    if (baseCtx && grafCtx) {
+      baseCtx.drawImage(img, 0, 0, texW, texH);
+      const srcData = baseCtx.getImageData(0, 0, texW, texH);
+      const sd = srcData.data;
+      const grafData = grafCtx.createImageData(texW, texH);
+      const gd = grafData.data;
+
+      const xMin = Math.floor(texW * 0.348);
+      const xMax = Math.ceil(texW * 0.734);
+      const yMin = Math.floor(texH * 0.748);
+      const yMax = Math.ceil(texH * 0.896);
+
+      const isPaintMask = new Uint8Array(texW * texH);
+      for (let y = yMin; y < yMax; y++) {
+        for (let x = xMin; x < xMax; x++) {
+          const idx = (y * texW + x) * 4;
+          const r = sd[idx];
+          const g = sd[idx + 1];
+          const b = sd[idx + 2];
+          const a = sd[idx + 3];
+          if (a < 40) continue;
+          const minGB = Math.min(g, b);
+          // Strict white-paint isolation (excludes bright pink/red collarbone highlights!)
+          const paintScore = Math.max(0, Math.min(1, (minGB - 138) / 48));
+          if (paintScore > 0.08 && r > 175) {
+            isPaintMask[y * texW + x] = 1;
+            gd[idx] = 255;
+            gd[idx + 1] = Math.min(255, Math.round(230 + paintScore * 25));
+            gd[idx + 2] = Math.min(255, Math.round(234 + paintScore * 21));
+            gd[idx + 3] = Math.min(255, Math.round(paintScore * 255));
+          }
+        }
+      }
+
+      // Dilate mask by 2px horizontally when inpainting base so no faint pink outline remains on bare chest
+      const inpaintMask = new Uint8Array(texW * texH);
+      for (let y = yMin; y < yMax; y++) {
+        for (let x = xMin; x < xMax; x++) {
+          let hit = 0;
+          for (let dx = -2; dx <= 2; dx++) {
+            const nx = Math.max(0, Math.min(texW - 1, x + dx));
+            if (isPaintMask[y * texW + nx]) { hit = 1; break; }
+          }
+          inpaintMask[y * texW + x] = hit;
+        }
+      }
+
+      // Smooth horizontal row-interpolation inpainting using nearest clean crimson plaster pixels
+      const origCopy = new Uint8ClampedArray(sd);
+      for (let y = yMin; y < yMax; y++) {
+        for (let x = xMin; x < xMax; x++) {
+          const p = y * texW + x;
+          if (!inpaintMask[p]) continue;
+          let lx = x - 1;
+          while (lx >= Math.max(0, xMin - 24) && inpaintMask[y * texW + lx]) lx--;
+          let rx = x + 1;
+          while (rx < Math.min(texW, xMax + 24) && inpaintMask[y * texW + rx]) rx++;
+          const li = (y * texW + Math.max(0, lx)) * 4;
+          const ri = (y * texW + Math.min(texW - 1, rx)) * 4;
+          const span = Math.max(1, rx - lx);
+          const t = Math.max(0, Math.min(1, (x - lx) / span));
+          const oi = p * 4;
+          const okL = lx >= 0 && origCopy[li + 3] > 60;
+          const okR = rx < texW && origCopy[ri + 3] > 60;
+          if (okL && okR) {
+            sd[oi] = Math.round(origCopy[li] * (1 - t) + origCopy[ri] * t);
+            sd[oi + 1] = Math.round(origCopy[li + 1] * (1 - t) + origCopy[ri + 1] * t);
+            sd[oi + 2] = Math.round(origCopy[li + 2] * (1 - t) + origCopy[ri + 2] * t);
+          } else if (okL) {
+            sd[oi] = origCopy[li]; sd[oi + 1] = origCopy[li + 1]; sd[oi + 2] = origCopy[li + 2];
+          } else if (okR) {
+            sd[oi] = origCopy[ri]; sd[oi + 1] = origCopy[ri + 1]; sd[oi + 2] = origCopy[ri + 2];
+          }
+        }
+      }
+
+      baseCtx.putImageData(srcData, 0, 0);
+      grafCtx.putImageData(grafData, 0, 0);
+    }
+
+    // Restrained wing-tip emissive map ONLY (chest graffiti now lives cleanly on its own reveal shader!)
     const emCanvas = document.createElement('canvas');
     emCanvas.width = 512;
     emCanvas.height = 620;
@@ -414,19 +569,11 @@ export class SaintStage {
         const g = d[i + 1];
         const b = d[i + 2];
         const a = d[i + 3];
-        // White graffiti lives on chest (y > 0.68) with high green+blue; pink-white wing highlight at y < 0.36
-        const whiteScore = Math.min(g, b);
-        if (a > 40 && yNorm > 0.68 && whiteScore > 118) {
-          const boost = Math.min(255, Math.round((whiteScore - 90) * 1.9));
+        if (a > 40 && yNorm < 0.42 && r > 220 && g > 110 && b > 110) {
+          const w = Math.min(255, Math.round((Math.min(g, b) - 95) * 1.1));
           d[i] = 255;
-          d[i + 1] = boost;
-          d[i + 2] = boost;
-          d[i + 3] = 255;
-        } else if (a > 40 && yNorm < 0.42 && r > 220 && g > 105 && b > 105) {
-          const w = Math.min(255, Math.round((Math.min(g, b) - 95) * 1.5));
-          d[i] = 255;
-          d[i + 1] = Math.round(w * 0.85);
-          d[i + 2] = Math.round(w * 0.88);
+          d[i + 1] = Math.round(w * 0.42);
+          d[i + 2] = Math.round(w * 0.50);
           d[i + 3] = 255;
         } else {
           d[i] = 0;
@@ -455,23 +602,28 @@ export class SaintStage {
     this.ownedTextures.push(dissolveTex);
     this.updateDissolveMask(0);
 
-    const tex = new THREE.Texture(img);
+    const tex = new THREE.CanvasTexture(baseCanvas);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.needsUpdate = true;
     this.ownedTextures.push(tex);
+
+    const grafTex = new THREE.CanvasTexture(grafCanvas);
+    grafTex.colorSpace = THREE.SRGBColorSpace;
+    grafTex.needsUpdate = true;
+    this.ownedTextures.push(grafTex);
 
     const frontMat = new THREE.MeshStandardMaterial({
       map: tex,
       alphaMap: dissolveTex,
       bumpMap: bumpTex,
-      bumpScale: 0.014,
+      bumpScale: 0.015,
       transparent: true,
       alphaTest: 0.08,
       metalness: 0.08,
-      roughness: 0.62,
-      emissive: new THREE.Color(0xffffff),
+      roughness: 0.60,
+      emissive: new THREE.Color(0xff2442),
       emissiveMap: emTex,
-      emissiveIntensity: 1.45,
+      emissiveIntensity: 0.95,
       side: THREE.FrontSide,
     });
     this.frontMat = frontMat;
@@ -480,6 +632,52 @@ export class SaintStage {
     bustMesh.position.set(0, 0, 0);
     bustMesh.name = 'saintRelief';
     parent.add(bustMesh);
+
+    // Dedicated painted-letter overlay mesh driven by uReveal left-to-right brush mask (3W-01)
+    const grafMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+      polygonOffsetUnits: -2,
+      uniforms: {
+        uMap: { value: grafTex },
+        uReveal: { value: this.reducedMotion ? 1.0 : 0.0 },
+        uOpacity: { value: 1.0 },
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform sampler2D uMap;
+        uniform float uReveal;
+        uniform float uOpacity;
+        varying vec2 vUv;
+        void main() {
+          vec4 g = texture2D(uMap, vUv);
+          if (g.a < 0.04) discard;
+          // UV x spans graffiti bbox 0.352..0.735
+          float lead = mix(0.34, 0.75, uReveal);
+          float mask = 1.0 - smoothstep(lead - 0.025, lead + 0.008, vUv.x);
+          float tip = exp(-pow((vUv.x - lead) * 42.0, 2.0)) * smoothstep(0.01, 0.08, uReveal) * (1.0 - smoothstep(0.94, 1.0, uReveal));
+          vec3 col = mix(vec3(0.96, 0.94, 0.95), vec3(1.0, 1.0, 1.0), clamp(tip * 1.4, 0.0, 1.0));
+          float a = g.a * mask * uOpacity;
+          if (a < 0.02) discard;
+          gl_FragColor = vec4(col * (1.05 + tip * 0.65), a);
+        }
+      `,
+    });
+    const grafGeo = geo.clone();
+    grafGeo.translate(0, 0, 0.008);
+    const grafMesh = new THREE.Mesh(grafGeo, grafMat);
+    grafMesh.name = 'saintGraffitiOverlay';
+    grafMesh.renderOrder = 3;
+    parent.add(grafMesh);
+    this.graffitiOverlayMat = grafMat;
 
     // Subtle darkened depth-shell backing behind the relief for solid sculptural edge thickness
     const backGeo = geo.clone();
@@ -549,6 +747,10 @@ export class SaintStage {
     this.resize();
   }
 
+  public startHeroIntro(): void {
+    this.heroIntroStart = performance.now() / 1000;
+  }
+
   public setLightLevel(val: number): void {
     this.lightLevel = Math.max(0, Math.min(1, val));
   }
@@ -565,7 +767,7 @@ export class SaintStage {
       this.canvas.style.width = '100%';
       this.canvas.style.height = '100%';
       this.camera.aspect = w / Math.max(1, h);
-      this.camera.position.z = w <= 760 ? 11.4 : w <= 820 ? 10.6 : 8.1;
+      this.camera.position.z = w <= 760 ? 11.4 : w <= 820 ? 10.6 : 7.95;
       this.camera.updateProjectionMatrix();
     } else if (this.fallbackCtx) {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -623,9 +825,9 @@ export class SaintStage {
         this.embers.rotation.y = this.reducedMotion ? 0 : timeSec * 0.028;
       }
 
-      // Hero centered -> Creed tucked lower-right in deep dark crimson side-oriented pose (matches f0840 & p7-ref-1440-creed.png)
-      const targetX = easedShift * (isMobile ? 0.55 : 2.75);
-      const targetY = (isMobile ? 0.42 : 0.22) - easedShift * (isMobile ? 0.20 : 0.78);
+      // Monumental Hero centered (wingtip approaches top edge like f0300/af-live-04) -> Creed deep crimson profile
+      const targetX = easedShift * (isMobile ? 0.55 : 2.85);
+      const targetY = (isMobile ? 0.42 : 0.08) - easedShift * (isMobile ? 0.20 : 0.72);
       const targetRotY = -easedShift * 0.84 + this.pointerX * 0.08 + (this.reducedMotion ? 0 : Math.sin(timeSec * 0.4) * 0.025);
       const targetRotX = this.pointerY * 0.04 + easedShift * 0.06;
 
@@ -633,38 +835,49 @@ export class SaintStage {
       this.saintGroup.position.y = targetY;
       this.saintGroup.rotation.y = targetRotY;
       this.saintGroup.rotation.x = targetRotX;
-      this.saintGroup.scale.setScalar((isMobile ? 0.86 : 0.89) + easedShift * 0.28 + energy * 0.03);
+      this.saintGroup.scale.setScalar((isMobile ? 0.86 : 1.03) + easedShift * 0.20 + energy * 0.03);
 
-      // Dramatic Hero illumination -> deep velvety black + crimson rim profile in Creed -> subtle red glow behind Lineup
+      // Dramatic Hero chiaroscuro -> deep velvety black + crimson rim profile in Creed -> subtle red glow behind Lineup
       const creedDark = Math.max(0.03, 1 - easedShift * 0.96);
       const lineupDim = 1 - lineupEnter * 0.36;
       if (this.keyLight) {
-        this.keyLight.intensity = (1.95 + energy * 3.4 + breath * 0.22) * creedDark * lineupDim * alpha;
+        this.keyLight.intensity = (2.15 + energy * 3.4 + breath * 0.22) * creedDark * lineupDim * alpha;
       }
       if (this.wingWhiteLight) {
-        this.wingWhiteLight.intensity = (1.05 + energy * 0.95) * Math.max(0, 1 - easedShift * 1.25) * alpha;
+        this.wingWhiteLight.intensity = (0.48 + energy * 0.45) * Math.max(0, 1 - easedShift * 1.25) * alpha;
       }
       if (this.rimLight) {
-        this.rimLight.intensity = (12 + energy * 20) * (0.24 + 0.76 * creedDark) * lineupDim * alpha;
+        this.rimLight.intensity = (14 + energy * 20) * (0.24 + 0.76 * creedDark) * lineupDim * alpha;
         this.rimLight.position.x = 2.2 + Math.sin(timeSec * 0.75) * 0.38;
       }
       if (this.backLight) {
-        // Vivid crimson rim backlight carves jaw, neck, and wings against pure #000 in Creed & Lineup
-        this.backLight.intensity = (18 + easedShift * 10 + energy * 18) * lineupDim * alpha;
+        this.backLight.intensity = (22 + easedShift * 10 + energy * 18) * lineupDim * alpha;
       }
 
       if (this.frontMat) {
         this.frontMat.opacity = alpha * (1 - lineupEnter * 0.28);
-        // Hot-white "pray louder" graffiti blazes in Hero and vanishes smoothly behind Creed copy
-        this.frontMat.emissiveIntensity = (1.55 + energy * 0.65) * Math.max(0, 1 - easedShift * 1.35) * alpha;
+        this.frontMat.emissiveIntensity = (0.95 + energy * 0.45) * Math.max(0, 1 - easedShift * 1.35) * alpha;
       }
       if (this.backMat) {
         this.backMat.opacity = alpha * (1 - lineupEnter * 0.28);
       }
+
+      // Compute true left-to-right "pray louder" stroke reveal starting when Gate exits (3W-01)
+      const introElapsed = this.heroIntroStart === null ? 0 : Math.max(0, timeSec - this.heroIntroStart);
+      const paintReveal = this.reducedMotion
+        ? 1
+        : this.heroIntroStart === null
+          ? 0
+          : Math.min(1, Math.max(0, (introElapsed - 0.55) / 4.0));
+      const grafAlpha = Math.max(0, 1 - easedShift * 1.45) * (1 - dissolve) * alpha;
+
+      if (this.graffitiOverlayMat) {
+        this.graffitiOverlayMat.uniforms.uReveal.value = paintReveal;
+        this.graffitiOverlayMat.uniforms.uOpacity.value = grafAlpha;
+      }
       if (this.graffitiGlowMesh && this.graffitiGlowMesh.material instanceof THREE.ShaderMaterial) {
-        const reveal = this.reducedMotion ? 1 : Math.min(1, Math.max(0, (timeSec - 0.4) / 2.2));
-        this.graffitiGlowMesh.material.uniforms.uOpacity.value = (0.68 + energy * 0.28) * Math.max(0, 1 - easedShift * 1.25) * (1 - dissolve);
-        this.graffitiGlowMesh.material.uniforms.uReveal.value = reveal;
+        this.graffitiGlowMesh.material.uniforms.uOpacity.value = (0.48 + energy * 0.24) * grafAlpha;
+        this.graffitiGlowMesh.material.uniforms.uReveal.value = paintReveal;
       }
 
       if (this.haloMat) {
@@ -676,6 +889,12 @@ export class SaintStage {
         this.streakMat.uniforms.uTime.value = timeSec;
         this.streakMat.uniforms.uEnergy.value = energy;
         this.streakMat.uniforms.uAlpha.value = alpha * (1 - easedShift * 0.88);
+        this.streakMat.uniforms.uReduced.value = this.reducedMotion ? 1 : 0;
+      }
+      if (this.glitchAccentsMat) {
+        this.glitchAccentsMat.uniforms.uTime.value = timeSec;
+        this.glitchAccentsMat.uniforms.uAlpha.value = alpha * (1 - easedShift * 1.15);
+        this.glitchAccentsMat.uniforms.uReduced.value = this.reducedMotion ? 1 : 0;
       }
       if (this.grainMat) {
         this.grainMat.uniforms.uTime.value = timeSec;
