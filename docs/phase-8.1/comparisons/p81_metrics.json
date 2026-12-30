@@ -1,0 +1,13 @@
+{
+  "hero_y48": {
+    "pix_sim_pct": 87.3,
+    "global_ssim_pct": 42.63,
+    "color_hist_pct": 78.39,
+    "mean_luma_ref": 28.87,
+    "mean_luma_loc": 34.82,
+    "size": [
+      1916,
+      998
+    ]
+  }
+}
