@@ -826,17 +826,17 @@ export class SaintStage {
         this.embers.rotation.y = this.reducedMotion ? 0 : timeSec * 0.028;
       }
 
-      // Monumental Hero centered (wingtip approaches top edge) -> Creed/Lineup wings stay framed high right (f0878/f0935)
-      const targetX = easedShift * (isMobile ? 0.55 : 2.80);
-      const targetY = (isMobile ? 0.42 : 0.08) - easedShift * (isMobile ? 0.16 : 0.44) + lineupEnter * (isMobile ? 0.0 : 0.22);
-      const targetRotY = -easedShift * 0.84 + this.pointerX * 0.08 + (this.reducedMotion ? 0 : Math.sin(timeSec * 0.4) * 0.025);
+      // Hero centered -> Creed high-right silhouette -> Lineup pulls slightly inward/smaller so both crimson wings frame cleanly (f0935)
+      const targetX = easedShift * (isMobile ? 0.55 : 2.80) - lineupEnter * (isMobile ? 0.0 : 0.42);
+      const targetY = (isMobile ? 0.42 : 0.08) - easedShift * (isMobile ? 0.16 : 0.44) + lineupEnter * (isMobile ? 0.0 : 0.24);
+      const targetRotY = -easedShift * 0.84 + lineupEnter * (isMobile ? 0.0 : 0.16) + this.pointerX * 0.08 + (this.reducedMotion ? 0 : Math.sin(timeSec * 0.4) * 0.025);
       const targetRotX = this.pointerY * 0.04 + easedShift * 0.06;
 
       this.saintGroup.position.x = targetX;
       this.saintGroup.position.y = targetY;
       this.saintGroup.rotation.y = targetRotY;
       this.saintGroup.rotation.x = targetRotX;
-      this.saintGroup.scale.setScalar((isMobile ? 0.86 : 1.03) + easedShift * 0.20 + energy * 0.03);
+      this.saintGroup.scale.setScalar((isMobile ? 0.86 : 1.03) + easedShift * 0.20 - lineupEnter * (isMobile ? 0.0 : 0.24) + energy * 0.03);
 
       // Dramatic Hero chiaroscuro -> deep velvety black + crimson rim profile in Creed -> subtle red glow behind Lineup
       const creedDark = Math.max(0.03, 1 - easedShift * 0.96);

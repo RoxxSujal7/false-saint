@@ -51,7 +51,7 @@ interface WordGroup {
 
 const STICKY_REVEAL_RANGES: Record<string, { sectionId: string; start: number; end: number }> = {
   creedh: { sectionId: 'creed', start: 0.0, end: 0.78 },
-  turnCrossText: { sectionId: 'turn', start: 0.12, end: 0.88 },
+  turnCrossText: { sectionId: 'turn', start: 0.36, end: 0.90 },
   stageTitle: { sectionId: 'stage', start: 0.0, end: 0.62 },
 };
 

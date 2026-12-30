@@ -160,12 +160,12 @@ export class CrossStage {
       sweepLight.position.set(-3.2, 1.6, 5.2);
       scene.add(sweepLight);
 
-      const rimRight = new THREE.PointLight(0xde122c, 26, 14);
-      rimRight.position.set(3.4, -0.4, -0.6);
+      const rimRight = new THREE.PointLight(0xff0c26, 38, 16);
+      rimRight.position.set(3.2, -0.35, -0.45);
       scene.add(rimRight);
 
-      const rimLeft = new THREE.PointLight(0xff1c36, 22, 14);
-      rimLeft.position.set(-3.6, -1.0, -0.8);
+      const rimLeft = new THREE.PointLight(0xff1430, 32, 16);
+      rimLeft.position.set(-3.4, -0.85, -0.65);
       scene.add(rimLeft);
 
       const underBounce = new THREE.PointLight(0x9e0a1e, 14, 12);
@@ -248,10 +248,11 @@ export class CrossStage {
             vec4 tex = texture2D(uMap, sUv);
             if (tex.a < 0.06) discard;
 
-            // Hide lower chest white graffiti inside #turn so silhouette reads pure red-lit plaster (f1410-f1470)
-            float isChestPaint = smoothstep(0.32, 0.46, min(tex.g, tex.b)) * (1.0 - smoothstep(0.24, 0.30, sUv.y)) * step(0.10, sUv.y);
+            // Replace lower chest white graffiti inside #turn with matching crimson plaster tone (no dark ghosted letters)
+            float isChestPaint = smoothstep(0.24, 0.42, min(tex.g, tex.b)) * (1.0 - smoothstep(0.24, 0.30, sUv.y)) * step(0.10, sUv.y);
             float rawLum = max(tex.r * 0.65, tex.g * 0.55 + tex.b * 0.45);
-            float lum = mix(rawLum, tex.r * 0.48, isChestPaint);
+            float chestTone = 0.56 + 0.08 * sin(sUv.x * 12.0);
+            float lum = mix(rawLum, chestTone, isChestPaint);
             float shadowFace = smoothstep(0.08, 0.72, lum);
             vec3 crimson = mix(vec3(0.04, 0.002, 0.006), vec3(0.86, 0.04, 0.14) * (1.05 + uBass * 0.22), shadowFace);
             // Hot pink-white slice rim glowing right along the descending morph cut
