@@ -1,0 +1,128 @@
+[
+  {
+    "section": "hero",
+    "ref": "04_hero_settled_10s_f0300.jpg",
+    "pix_sim": 89.1,
+    "ssim": 60.8,
+    "color_hist": 95.9,
+    "imgdiff_layout": 51.4,
+    "imgdiff_verdict": "partly"
+  },
+  {
+    "section": "turn_saint",
+    "ref": "15_turn_saint_47s_f1410.jpg",
+    "pix_sim": 91.4,
+    "ssim": 21.4,
+    "color_hist": 97.0,
+    "imgdiff_layout": 35.1,
+    "imgdiff_verdict": "different"
+  },
+  {
+    "section": "turn_mid",
+    "ref": "16_turn_morph_slice_48s_f1440.jpg",
+    "pix_sim": 88.0,
+    "ssim": 14.5,
+    "color_hist": 93.1,
+    "imgdiff_layout": 33.4,
+    "imgdiff_verdict": "different"
+  },
+  {
+    "section": "turn_emerge",
+    "ref": "17_turn_cross_form_49s_f1470.jpg",
+    "pix_sim": 89.0,
+    "ssim": 16.2,
+    "color_hist": 93.3,
+    "imgdiff_layout": 31.0,
+    "imgdiff_verdict": "different"
+  },
+  {
+    "section": "turn_settled",
+    "ref": "18_turn_cross_sharp_50s_f1500.jpg",
+    "pix_sim": 89.8,
+    "ssim": 24.4,
+    "color_hist": 93.7,
+    "imgdiff_layout": 34.8,
+    "imgdiff_verdict": "different"
+  },
+  {
+    "section": "tickets_arc",
+    "ref": "33_tickets_mid_76s_f2285.jpg",
+    "pix_sim": 84.9,
+    "ssim": 7.5,
+    "color_hist": 94.5,
+    "imgdiff_layout": 30.8,
+    "imgdiff_verdict": "different"
+  },
+  {
+    "section": "tickets_full",
+    "ref": "33_tickets_mid_76s_f2285.jpg",
+    "pix_sim": 91.2,
+    "ssim": 55.7,
+    "color_hist": 93.4,
+    "imgdiff_layout": 50.2,
+    "imgdiff_verdict": "partly"
+  },
+  {
+    "section": "stage_face",
+    "ref": "23_stage_face_lit_62s_f1860.jpg",
+    "pix_sim": 88.1,
+    "ssim": 31.2,
+    "color_hist": 96.9,
+    "imgdiff_layout": 38.6,
+    "imgdiff_verdict": "different"
+  },
+  {
+    "section": "stage_cross",
+    "ref": "24_stage_cross_mid_65s_f1950.jpg",
+    "pix_sim": 89.4,
+    "ssim": 31.7,
+    "color_hist": 98.2,
+    "imgdiff_layout": 39.2,
+    "imgdiff_verdict": "different"
+  },
+  {
+    "section": "hall_now",
+    "ref": "31_hall_now_front_74s_f2220.jpg",
+    "pix_sim": 96.3,
+    "ssim": 24.3,
+    "color_hist": 100.0,
+    "imgdiff_layout": 34.4,
+    "imgdiff_verdict": "different"
+  },
+  {
+    "section": "spread_mark",
+    "ref": "19_spread_wall_52s_f1560.jpg",
+    "pix_sim": 94.4,
+    "ssim": 42.3,
+    "color_hist": 99.8,
+    "imgdiff_layout": 38.7,
+    "imgdiff_verdict": "different"
+  },
+  {
+    "section": "timetable",
+    "ref": "14_timetable_spray_40s_f1200.jpg",
+    "pix_sim": 78.5,
+    "ssim": 0.1,
+    "color_hist": 91.0,
+    "imgdiff_layout": 21.2,
+    "imgdiff_verdict": "different"
+  },
+  {
+    "section": "faq",
+    "ref": "34_tickets_spray_77s_f2310.jpg",
+    "pix_sim": 78.2,
+    "ssim": -8.0,
+    "color_hist": 94.6,
+    "imgdiff_layout": 21.7,
+    "imgdiff_verdict": "different"
+  },
+  {
+    "section": "menu",
+    "ref": "38_menu_timetable_85s_f2550.jpg",
+    "pix_sim": 93.8,
+    "ssim": 35.2,
+    "color_hist": 99.9,
+    "imgdiff_layout": 47.9,
+    "imgdiff_verdict": "different"
+  }
+]
