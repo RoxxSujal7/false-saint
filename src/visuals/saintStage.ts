@@ -1,11 +1,4 @@
 import * as THREE from 'three';
-import {
-  buildFacetedCrossGeometry,
-  createCrossEnvironment,
-  createGunmetalCrossMaterial,
-  createOrbitalRing,
-  setOrbitalRingOpacity,
-} from './crossGeometry';
 
 export class SaintStage {
   private canvas: HTMLCanvasElement;
@@ -22,6 +15,8 @@ export class SaintStage {
   private footerRingGroup: THREE.Group | null = null;
   private footerGlowMat: THREE.ShaderMaterial | null = null;
   private footerEnvRT: THREE.WebGLRenderTarget | null = null;
+  private footerInitState: 'idle' | 'loading' | 'ready' | 'failed' = 'idle';
+  private footerInitGen = 0;
   private footerMode = false;
   private haloMat: THREE.ShaderMaterial | null = null;
   private streakMat: THREE.ShaderMaterial | null = null;
@@ -106,6 +101,8 @@ export class SaintStage {
     this.footerRingGroup = null;
     this.footerGlowMat = null;
     this.footerEnvRT = null;
+    this.footerInitGen++;
+    this.footerInitState = 'idle';
     this.footerMode = false;
     this.haloMat = null;
     this.streakMat = null;
@@ -356,68 +353,7 @@ export class SaintStage {
       this.grainMat = grainMat;
       this.embers = embers;
 
-      // SC-45: Reused Footer 3D gunmetal Cross + extruded orbital ring inside existing #gl WebGL context (ZERO extra renderers/canvases)
-      const footerEnvRT = createCrossEnvironment(renderer);
-      this.footerEnvRT = footerEnvRT;
-      const footerCrossGroup = new THREE.Group();
-      footerCrossGroup.visible = false;
-      const fCrossMesh = new THREE.Mesh(
-        buildFacetedCrossGeometry(),
-        createGunmetalCrossMaterial(this.ownedTextures),
-      );
-      fCrossMesh.scale.setScalar(1.06);
-      footerCrossGroup.add(fCrossMesh);
-
-      const { group: footerRingGroup } = createOrbitalRing(
-        this.ownedTextures,
-        () => this.disposed || this.renderer !== renderer,
-        () => { /* live loop redraws automatically */ },
-      );
-      footerRingGroup.scale.setScalar(0.98);
-      footerRingGroup.position.y = 0.72;
-      footerRingGroup.rotation.set(0.20, 0, -0.26);
-      setOrbitalRingOpacity(footerRingGroup, 0.98);
-      footerCrossGroup.add(footerRingGroup);
-
-      // Smoky ruby-magenta ambient glow plane behind Footer Cross (matches Live p85-live-footer-settled.png)
-      const footerGlowMat = new THREE.ShaderMaterial({
-        transparent: true,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
-        uniforms: {
-          uTime: { value: 0 },
-          uAlpha: { value: 0 },
-        },
-        vertexShader: `
-          varying vec2 vUv;
-          void main() {
-            vUv = uv;
-            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-          }
-        `,
-        fragmentShader: `
-          uniform float uTime;
-          uniform float uAlpha;
-          varying vec2 vUv;
-          void main() {
-            vec2 p = (vUv - vec2(0.5)) * 2.0;
-            float radial = exp(-dot(p * vec2(0.85, 1.05), p * vec2(0.85, 1.05)) * 2.3);
-            float wisps = 0.78 + 0.22 * sin(p.x * 5.0 + uTime * 0.45) * cos(p.y * 4.0 - uTime * 0.35);
-            float glow = radial * wisps * 0.78 * uAlpha;
-            vec3 col = mix(vec3(0.55, 0.05, 0.22), vec3(0.95, 0.10, 0.30), radial);
-            gl_FragColor = vec4(col * glow, clamp(glow, 0.0, 0.85));
-          }
-        `,
-      });
-      const footerGlowPlane = new THREE.Mesh(new THREE.PlaneGeometry(11.5, 6.8), footerGlowMat);
-      footerGlowPlane.position.set(0, -0.1, -1.6);
-      footerCrossGroup.add(footerGlowPlane);
-
-      scene.add(footerCrossGroup);
-      this.footerCrossGroup = footerCrossGroup;
-      this.footerRingGroup = footerRingGroup;
-      this.footerGlowMat = footerGlowMat;
-
+      // SC-45 Footer Cross is lazily initialized via ensureFooterCross() when #faq/#foot approaches
       this.resize();
     } catch (err) {
       console.warn('[SaintStage] WebGL init failed; switching to 2D fallback.', err);
@@ -563,20 +499,30 @@ export class SaintStage {
 
     if (baseCtx && grafCtx) {
       baseCtx.drawImage(img, 0, 0, texW, texH);
-      const srcData = baseCtx.getImageData(0, 0, texW, texH);
-      const sd = srcData.data;
-      const grafData = grafCtx.createImageData(texW, texH);
-      const gd = grafData.data;
 
       const xMin = Math.floor(texW * 0.348);
       const xMax = Math.ceil(texW * 0.734);
       const yMin = Math.floor(texH * 0.748);
       const yMax = Math.ceil(texH * 0.896);
 
-      const isPaintMask = new Uint8Array(texW * texH);
-      for (let y = yMin; y < yMax; y++) {
-        for (let x = xMin; x < xMax; x++) {
-          const idx = (y * texW + x) * 4;
+      // ROI-scoped read/write: ~64k px instead of full 979k px (100% bit-identical output)
+      const roiX0 = Math.max(0, xMin - 24);
+      const roiX1 = Math.min(texW, xMax + 24);
+      const roiW = roiX1 - roiX0;
+      const roiH = yMax - yMin;
+
+      const srcData = baseCtx.getImageData(roiX0, yMin, roiW, roiH);
+      const sd = srcData.data;
+      const grafData = grafCtx.createImageData(roiW, roiH);
+      const gd = grafData.data;
+
+      const rxMin = xMin - roiX0;
+      const rxMax = xMax - roiX0;
+      const isPaintMask = new Uint8Array(roiW * roiH);
+      for (let ry = 0; ry < roiH; ry++) {
+        const rowOff = ry * roiW;
+        for (let rx = rxMin; rx < rxMax; rx++) {
+          const idx = (rowOff + rx) * 4;
           const r = sd[idx];
           const g = sd[idx + 1];
           const b = sd[idx + 2];
@@ -586,7 +532,7 @@ export class SaintStage {
           // Strict white-paint isolation (excludes bright pink/red collarbone highlights!)
           const paintScore = Math.max(0, Math.min(1, (minGB - 138) / 48));
           if (paintScore > 0.08 && r > 175) {
-            isPaintMask[y * texW + x] = 1;
+            isPaintMask[rowOff + rx] = 1;
             gd[idx] = 255;
             gd[idx + 1] = Math.min(255, Math.round(230 + paintScore * 25));
             gd[idx + 2] = Math.min(255, Math.round(234 + paintScore * 21));
@@ -596,35 +542,39 @@ export class SaintStage {
       }
 
       // Dilate mask by 2px horizontally when inpainting base so no faint pink outline remains on bare chest
-      const inpaintMask = new Uint8Array(texW * texH);
-      for (let y = yMin; y < yMax; y++) {
-        for (let x = xMin; x < xMax; x++) {
+      const inpaintMask = new Uint8Array(roiW * roiH);
+      for (let ry = 0; ry < roiH; ry++) {
+        const rowOff = ry * roiW;
+        for (let rx = rxMin; rx < rxMax; rx++) {
           let hit = 0;
           for (let dx = -2; dx <= 2; dx++) {
-            const nx = Math.max(0, Math.min(texW - 1, x + dx));
-            if (isPaintMask[y * texW + nx]) { hit = 1; break; }
+            const nx = Math.max(0, Math.min(roiW - 1, rx + dx));
+            if (isPaintMask[rowOff + nx]) { hit = 1; break; }
           }
-          inpaintMask[y * texW + x] = hit;
+          inpaintMask[rowOff + rx] = hit;
         }
       }
 
       // Smooth horizontal row-interpolation inpainting using nearest clean crimson plaster pixels
       const origCopy = new Uint8ClampedArray(sd);
-      for (let y = yMin; y < yMax; y++) {
-        for (let x = xMin; x < xMax; x++) {
-          const p = y * texW + x;
+      const searchLeftMin = Math.max(0, rxMin - 24);
+      const searchRightMax = Math.min(roiW, rxMax + 24);
+      for (let ry = 0; ry < roiH; ry++) {
+        const rowOff = ry * roiW;
+        for (let rx = rxMin; rx < rxMax; rx++) {
+          const p = rowOff + rx;
           if (!inpaintMask[p]) continue;
-          let lx = x - 1;
-          while (lx >= Math.max(0, xMin - 24) && inpaintMask[y * texW + lx]) lx--;
-          let rx = x + 1;
-          while (rx < Math.min(texW, xMax + 24) && inpaintMask[y * texW + rx]) rx++;
-          const li = (y * texW + Math.max(0, lx)) * 4;
-          const ri = (y * texW + Math.min(texW - 1, rx)) * 4;
-          const span = Math.max(1, rx - lx);
-          const t = Math.max(0, Math.min(1, (x - lx) / span));
+          let lx = rx - 1;
+          while (lx >= searchLeftMin && inpaintMask[rowOff + lx]) lx--;
+          let rx2 = rx + 1;
+          while (rx2 < searchRightMax && inpaintMask[rowOff + rx2]) rx2++;
+          const li = (rowOff + Math.max(0, lx)) * 4;
+          const ri = (rowOff + Math.min(roiW - 1, rx2)) * 4;
+          const span = Math.max(1, rx2 - lx);
+          const t = Math.max(0, Math.min(1, (rx - lx) / span));
           const oi = p * 4;
           const okL = lx >= 0 && origCopy[li + 3] > 60;
-          const okR = rx < texW && origCopy[ri + 3] > 60;
+          const okR = rx2 < roiW && origCopy[ri + 3] > 60;
           if (okL && okR) {
             sd[oi] = Math.round(origCopy[li] * (1 - t) + origCopy[ri] * t);
             sd[oi + 1] = Math.round(origCopy[li + 1] * (1 - t) + origCopy[ri + 1] * t);
@@ -637,8 +587,8 @@ export class SaintStage {
         }
       }
 
-      baseCtx.putImageData(srcData, 0, 0);
-      grafCtx.putImageData(grafData, 0, 0);
+      baseCtx.putImageData(srcData, roiX0, yMin);
+      grafCtx.putImageData(grafData, roiX0, yMin);
     }
 
     // Restrained wing-tip emissive map ONLY (chest graffiti now lives cleanly on its own reveal shader!)
@@ -647,8 +597,13 @@ export class SaintStage {
     emCanvas.height = 620;
     const ectx = emCanvas.getContext('2d');
     if (ectx) {
+      // Only upper 42% can contain wing-tip emission; draw first so semi-transparent pixels keep exact RGB/A
+      const emCutH = Math.ceil(emCanvas.height * 0.42);
+      ectx.clearRect(0, 0, emCanvas.width, emCanvas.height);
       ectx.drawImage(img, 0, 0, emCanvas.width, emCanvas.height);
-      const id = ectx.getImageData(0, 0, emCanvas.width, emCanvas.height);
+      ectx.fillStyle = '#000000';
+      ectx.fillRect(0, emCutH, emCanvas.width, emCanvas.height - emCutH);
+      const id = ectx.getImageData(0, 0, emCanvas.width, emCutH);
       const d = id.data;
       for (let i = 0; i < d.length; i += 4) {
         const yNorm = Math.floor(i / 4 / emCanvas.width) / emCanvas.height;
@@ -1019,11 +974,111 @@ export class SaintStage {
   }
 
   /**
+   * Lazily imports crossGeometry + orbitalGlyphData and builds the SC-45 Footer
+   * Cross + orbital ring inside the existing #gl WebGL context (zero extra renderers).
+   */
+  public ensureFooterCross(): void {
+    if (this.disposed || !this.renderer || !this.scene || this.footerCrossGroup || this.footerInitState !== 'idle') return;
+    const renderer = this.renderer;
+    const scene = this.scene;
+    const gen = this.footerInitGen;
+    this.footerInitState = 'loading';
+
+    void import('./crossGeometry')
+      .then((mod) => {
+        if (this.disposed || this.footerInitGen !== gen || this.renderer !== renderer || this.scene !== scene || this.footerCrossGroup) {
+          return;
+        }
+        const footerEnvRT = mod.createCrossEnvironment(renderer);
+        this.footerEnvRT = footerEnvRT;
+        const footerCrossGroup = new THREE.Group();
+        footerCrossGroup.visible = false;
+        const fCrossMesh = new THREE.Mesh(
+          mod.buildFacetedCrossGeometry(),
+          mod.createGunmetalCrossMaterial(this.ownedTextures),
+        );
+        fCrossMesh.scale.setScalar(1.06);
+        footerCrossGroup.add(fCrossMesh);
+
+        const { group: footerRingGroup } = mod.createOrbitalRing(
+          this.ownedTextures,
+          () => this.disposed || this.renderer !== renderer,
+          () => { /* live loop redraws automatically */ },
+        );
+        footerRingGroup.scale.setScalar(0.98);
+        footerRingGroup.position.y = 0.72;
+        footerRingGroup.rotation.set(0.20, 0, -0.26);
+        mod.setOrbitalRingOpacity(footerRingGroup, 0.98);
+        footerCrossGroup.add(footerRingGroup);
+
+        // Smoky ruby-magenta ambient glow plane behind Footer Cross (matches Live p85-live-footer-settled.png)
+        const footerGlowMat = new THREE.ShaderMaterial({
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          uniforms: {
+            uTime: { value: 0 },
+            uAlpha: { value: 0 },
+          },
+          vertexShader: `
+            varying vec2 vUv;
+            void main() {
+              vUv = uv;
+              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+          `,
+          fragmentShader: `
+            uniform float uTime;
+            uniform float uAlpha;
+            varying vec2 vUv;
+            void main() {
+              vec2 p = (vUv - vec2(0.5)) * 2.0;
+              float radial = exp(-dot(p * vec2(0.85, 1.05), p * vec2(0.85, 1.05)) * 2.3);
+              float wisps = 0.78 + 0.22 * sin(p.x * 5.0 + uTime * 0.45) * cos(p.y * 4.0 - uTime * 0.35);
+              float glow = radial * wisps * 0.78 * uAlpha;
+              vec3 col = mix(vec3(0.55, 0.05, 0.22), vec3(0.95, 0.10, 0.30), radial);
+              gl_FragColor = vec4(col * glow, clamp(glow, 0.0, 0.85));
+            }
+          `,
+        });
+        const footerGlowPlane = new THREE.Mesh(new THREE.PlaneGeometry(11.5, 6.8), footerGlowMat);
+        footerGlowPlane.position.set(0, -0.1, -1.6);
+        footerCrossGroup.add(footerGlowPlane);
+
+        scene.add(footerCrossGroup);
+        this.footerCrossGroup = footerCrossGroup;
+        this.footerRingGroup = footerRingGroup;
+        this.footerGlowMat = footerGlowMat;
+        this.footerInitState = 'ready';
+      })
+      .catch((err) => {
+        if (this.disposed || this.footerInitGen !== gen || this.renderer !== renderer || this.scene !== scene) {
+          return;
+        }
+        console.warn('[SaintStage] Failed to lazily load footer cross:', err);
+        this.footerInitState = 'failed';
+      });
+  }
+
+  /**
    * SC-45: Renders the crimson gunmetal 3D Cross + orbital ring behind #foot
    * inside the existing #gl WebGL context (ZERO extra renderers or canvases).
    */
   public renderFooterCross(timeSec: number, bass: number, active: boolean): void {
-    if (this.disposed || !this.renderer || !this.scene || !this.camera || !this.footerCrossGroup) return;
+    if (this.disposed || !this.renderer || !this.scene || !this.camera) return;
+    if (active && this.footerInitState === 'idle') {
+      this.ensureFooterCross();
+    }
+    if (!this.footerCrossGroup) {
+      if (active && (this.saintGroup?.visible || this.embers?.visible || this.footerMode)) {
+        if (this.saintGroup) this.saintGroup.visible = false;
+        if (this.embers) this.embers.visible = false;
+        this.scene.environment = null;
+        this.footerMode = false;
+        this.renderer.clear();
+      }
+      return;
+    }
     if (!active) {
       if (this.footerCrossGroup.visible) {
         this.footerCrossGroup.visible = false;
@@ -1087,6 +1142,7 @@ export class SaintStage {
 
   public dispose(): void {
     this.disposed = true;
+    this.footerInitGen++;
     this.reducedMotionQuery.removeEventListener('change', this.onReducedMotionBound);
     window.removeEventListener('resize', this.onResizeBound);
     window.removeEventListener('pointermove', this.onPointerMoveBound);

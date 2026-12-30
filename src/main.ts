@@ -9,10 +9,10 @@ import {
 } from './data/festival';
 import { FalseSaintAudioEngine } from './audio/engine';
 import { SaintStage } from './visuals/saintStage';
-import { CrossStage } from './visuals/crossStage';
-import { MarkStage } from './visuals/markStage';
-import { StageFilm } from './visuals/stageFilm';
-import { HallWireframe, type HallArea } from './visuals/hallWireframe';
+import type { CrossStage } from './visuals/crossStage';
+import type { MarkStage } from './visuals/markStage';
+import type { StageFilm } from './visuals/stageFilm';
+import type { HallWireframe, HallArea } from './visuals/hallWireframe';
 import { createSealMarkup, createSprayArc, drawSprayOval } from './visuals/sprayMarks';
 
 /* ----------------------------------------------------------------------------
@@ -330,7 +330,11 @@ function startCountdown(targetEl: HTMLElement | null): number | null {
 /* ----------------------------------------------------------------------------
    6. Smooth Anchor Navigation
    -------------------------------------------------------------------------- */
-function bindSmoothLinks(closeMenu: () => void, reducedMotionQuery: MediaQueryList): void {
+function bindSmoothLinks(
+  closeMenu: () => void,
+  reducedMotionQuery: MediaQueryList,
+  onNavigate?: (id: string) => void,
+): void {
   document.querySelectorAll<HTMLAnchorElement>('[data-go]').forEach((link) => {
     link.addEventListener('click', (e) => {
       const id = link.dataset.go;
@@ -338,6 +342,7 @@ function bindSmoothLinks(closeMenu: () => void, reducedMotionQuery: MediaQueryLi
       const target = document.getElementById(id);
       if (!target) return;
       e.preventDefault();
+      onNavigate?.(id);
       closeMenu();
       target.scrollIntoView({
         behavior: reducedMotionQuery.matches ? 'auto' : 'smooth',
@@ -368,21 +373,120 @@ function boot(): void {
   // Word-by-word reveals
   const wordGroups = splitRevealWords();
 
-  // Visual stages
+  // Visual stages: Hero SaintStage initializes immediately; below-the-fold scenes load lazily via dynamic import()
   const glCanvas = document.getElementById('gl') as HTMLCanvasElement | null;
   const saintStage = glCanvas ? new SaintStage(glCanvas) : null;
 
   const turnHost = document.getElementById('turnStage');
-  const crossStage = turnHost ? new CrossStage(turnHost) : null;
-
   const markHost = document.getElementById('markStage');
-  const markStage = markHost ? new MarkStage(markHost) : null;
-
   const stageCanvas = document.getElementById('stageCanvas') as HTMLCanvasElement | null;
-  const stageFilm = stageCanvas ? new StageFilm(stageCanvas) : null;
-
   const hallCanvas = document.getElementById('hdc') as HTMLCanvasElement | null;
-  const hallWireframe = hallCanvas ? new HallWireframe(hallCanvas) : null;
+
+  let crossStage: CrossStage | null = null;
+  let markStage: MarkStage | null = null;
+  let stageFilm: StageFilm | null = null;
+  let hallWireframe: HallWireframe | null = null;
+
+  type LazyState = 'idle' | 'loading' | 'ready' | 'failed';
+  let crossState: LazyState = turnHost ? 'idle' : 'failed';
+  let markState: LazyState = markHost ? 'idle' : 'failed';
+  let stageState: LazyState = stageCanvas ? 'idle' : 'failed';
+  let hallState: LazyState = hallCanvas ? 'idle' : 'failed';
+  let tornDown = false;
+
+  // Forward-declared state shared with lazy HallWireframe sync
+  let activeMilestone = 0;
+  let manualSelectedArea: HallArea | null = null;
+
+  const ensureCrossStage = () => {
+    if (tornDown || !turnHost || crossState !== 'idle') return;
+    crossState = 'loading';
+    void import('./visuals/crossStage')
+      .then(({ CrossStage: Ctor }) => {
+        if (tornDown) return;
+        const inst = new Ctor(turnHost);
+        crossStage = inst;
+        crossStage.resize();
+        crossState = 'ready';
+      })
+      .catch((err) => {
+        if (tornDown) return;
+        console.warn('[main] Failed to lazy-load CrossStage:', err);
+        if (!turnHost.querySelector('.turn-fallback')) {
+          const img = document.createElement('img');
+          img.src = './assets/img/mc-e5e40a.webp';
+          img.alt = '';
+          img.className = 'turn-fallback';
+          img.setAttribute('aria-hidden', 'true');
+          turnHost.appendChild(img);
+        }
+        crossState = 'failed';
+      });
+  };
+
+  const ensureMarkStage = () => {
+    if (tornDown || !markHost || markState !== 'idle') return;
+    markState = 'loading';
+    void import('./visuals/markStage')
+      .then(({ MarkStage: Ctor }) => {
+        if (tornDown) return;
+        const inst = new Ctor(markHost);
+        markStage = inst;
+        markStage.resize();
+        markState = 'ready';
+      })
+      .catch((err) => {
+        if (tornDown) return;
+        console.warn('[main] Failed to lazy-load MarkStage:', err);
+        markState = 'failed';
+      });
+  };
+
+  const ensureStageFilm = () => {
+    if (tornDown || !stageCanvas || stageState !== 'idle') return;
+    stageState = 'loading';
+    void import('./visuals/stageFilm')
+      .then(({ StageFilm: Ctor }) => {
+        if (tornDown) return;
+        const inst = new Ctor(stageCanvas);
+        stageFilm = inst;
+        stageFilm.resize();
+        stageState = 'ready';
+      })
+      .catch((err) => {
+        if (tornDown) return;
+        console.warn('[main] Failed to lazy-load StageFilm:', err);
+        stageState = 'failed';
+      });
+  };
+
+  const ensureHallWireframe = () => {
+    if (tornDown || !hallCanvas || hallState !== 'idle') return;
+    hallState = 'loading';
+    void import('./visuals/hallWireframe')
+      .then(({ HallWireframe: Ctor }) => {
+        if (tornDown) return;
+        const inst = new Ctor(hallCanvas);
+        hallWireframe = inst;
+        hallWireframe.resize();
+        const areas = manualSelectedArea ? [manualSelectedArea] : HALL_MILESTONES[activeMilestone].highlight;
+        hallWireframe.setActiveAreas(areas);
+        hallState = 'ready';
+      })
+      .catch((err) => {
+        if (tornDown) return;
+        console.warn('[main] Failed to lazy-load HallWireframe:', err);
+        hallState = 'failed';
+      });
+  };
+
+  const ensureStagesForTarget = (id: string) => {
+    if (id === 'turn') ensureCrossStage();
+    else if (id === 'spread') ensureMarkStage();
+    else if (id === 'stage') ensureStageFilm();
+    else if (id === 'hall' || id === 'hallScroll') ensureHallWireframe();
+    else if (id === 'tickets' || id === 'faq' || id === 'foot') saintStage?.ensureFooterCross();
+  };
 
   // Spray ring on Release 02 (scroll-driven clockwise chalk arc, matches f2280->f2285->f2310)
   const tixSpray = document.getElementById('tixSpray') as HTMLCanvasElement | null;
@@ -578,7 +682,7 @@ function boot(): void {
     phoneSticker.addEventListener('click', toggleSticker);
   }
 
-  bindSmoothLinks(() => setMenuOpen(false), reducedMotionQuery);
+  bindSmoothLinks(() => setMenuOpen(false), reducedMotionQuery, ensureStagesForTarget);
 
   // Lineup & Docked Player
   const nightsEl = document.getElementById('nights');
@@ -745,10 +849,8 @@ function boot(): void {
   // The Hall Milestones + Area Buttons
   const timelineEl = document.getElementById('hallTimeline');
   const areaBtns = [...document.querySelectorAll<HTMLButtonElement>('.htag')];
-  let activeMilestone = 0;
   let manualAreaOverride = false;
   let manualOverrideScrollY = 0;
-  let manualSelectedArea: HallArea | null = null;
 
   const setMilestone = (index: number) => {
     activeMilestone = Math.max(0, Math.min(HALL_MILESTONES.length - 1, index));
@@ -878,7 +980,30 @@ function boot(): void {
   let hallActive = true;
   let ticketsActive = true;
   let io: IntersectionObserver | null = null;
+  let preloadIo: IntersectionObserver | null = null;
   const visibleSaintSections = new Set<Element>();
+
+  const preloadMargin = 1200;
+  const triggerPreload = (id: string) => {
+    if (id === 'turn') ensureCrossStage();
+    else if (id === 'spread') ensureMarkStage();
+    else if (id === 'stage') ensureStageFilm();
+    else if (id === 'hallScroll') ensureHallWireframe();
+    else if (id === 'faq' || id === 'foot') saintStage?.ensureFooterCross();
+  };
+
+  const checkPreloadProximity = () => {
+    const vh = window.innerHeight || 900;
+    // Exclude sticky #foot (which measures {top:0, bottom:vh} at scrollY=0); preload footer via #faq instead
+    ['turn', 'spread', 'stage', 'hallScroll', 'faq'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      if (r.top <= vh + preloadMargin && r.bottom >= -preloadMargin) {
+        triggerPreload(id);
+      }
+    });
+  };
 
   if (typeof IntersectionObserver !== 'undefined') {
     saintActive = false;
@@ -899,16 +1024,20 @@ function boot(): void {
             saintActive = visibleSaintSections.size > 0;
           } else if (id === 'turn') {
             turnActive = entry.isIntersecting;
+            if (entry.isIntersecting) ensureCrossStage();
           } else if (id === 'spread') {
             markActive = entry.isIntersecting;
+            if (entry.isIntersecting) ensureMarkStage();
           } else if (id === 'stage') {
             stageActive = entry.isIntersecting;
+            if (entry.isIntersecting) ensureStageFilm();
           } else if (id === 'hallScroll') {
             if (hallActive && !entry.isIntersecting) {
               // Leaving the Hall resets any manual override so re-entry follows scroll cleanly
               releaseManualOverride();
             }
             hallActive = entry.isIntersecting;
+            if (entry.isIntersecting) ensureHallWireframe();
           } else if (id === 'tickets') {
             ticketsActive = entry.isIntersecting;
           }
@@ -917,10 +1046,34 @@ function boot(): void {
       { rootMargin: '200px 0px' },
     );
 
+    preloadIo = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            triggerPreload(entry.target.id);
+            preloadIo?.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: `${preloadMargin}px 0px` },
+    );
+
     ['hero', 'creed', 'lineup', 'nights2', 'turn', 'spread', 'stage', 'hallScroll', 'tickets'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) io?.observe(el);
     });
+    ['turn', 'spread', 'stage', 'hallScroll', 'faq'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) preloadIo?.observe(el);
+    });
+    checkPreloadProximity();
+  } else {
+    // Deterministic fallback when IntersectionObserver is unavailable
+    ensureCrossStage();
+    ensureMarkStage();
+    ensureStageFilm();
+    ensureHallWireframe();
+    saintStage?.ensureFooterCross();
   }
 
   // Continuous scroll-linked DOM choreography targets (Phase 8.3B live parity)
@@ -940,7 +1093,6 @@ function boot(): void {
 
   let rafId: number | null = null;
   let pageHidden = document.hidden;
-  let tornDown = false;
 
   const loop = (now: number) => {
     if (tornDown || pageHidden) {
@@ -963,7 +1115,7 @@ function boot(): void {
       }
     }
 
-    if (crossStage && turnActive) {
+    if (turnActive) {
       const tp = sectionProgress(turnSec);
       if (turnStick) {
         // Horizontal crimson curtain reveal: full black on entry -> fully open (0%) across reading plateau -> closes toward dagger tip
@@ -992,14 +1144,16 @@ function boot(): void {
           turnStick.style.setProperty('--turn-seam-opacity', seamOpacity);
         }
       }
-      crossStage.render(tp, tSec, bass);
+      if (crossStage) {
+        crossStage.render(tp, tSec, bass);
+      }
     }
 
     if (markStage && markActive) {
       markStage.render(tSec, bass);
     }
 
-    if (stageFilm && stageActive) {
+    if (stageActive) {
       const sp = sectionProgress(stageSec);
       const stageStickEl = stageSec?.querySelector<HTMLElement>('.stage-stick');
       if (stageStickEl) {
@@ -1008,7 +1162,9 @@ function boot(): void {
         stageStickEl.style.setProperty('--stage-dk', dk.toFixed(3));
         stageStickEl.style.setProperty('--stage-py', `${stagePy.toFixed(2)}vh`);
       }
-      stageFilm.render(sp, tSec, bass);
+      if (stageFilm) {
+        stageFilm.render(sp, tSec, bass);
+      }
     }
 
     if (creedPEl) {
@@ -1044,7 +1200,7 @@ function boot(): void {
       }
     }
 
-    if (hallWireframe && hallActive) {
+    if (hallActive) {
       if (hallScroll) {
         if (manualAreaOverride && Math.abs(sy - manualOverrideScrollY) > 140) {
           releaseManualOverride();
@@ -1058,7 +1214,9 @@ function boot(): void {
         }
       }
       syncHallRail();
-      hallWireframe.setPulse(bass);
+      if (hallWireframe) {
+        hallWireframe.setPulse(bass);
+      }
     }
 
     if (tixArc && ticketsActive && tixSpray) {
@@ -1171,6 +1329,7 @@ function boot(): void {
     if (idleTimer !== null) window.clearTimeout(idleTimer);
     ro?.disconnect();
     io?.disconnect();
+    preloadIo?.disconnect();
     rvIo?.disconnect();
     window.removeEventListener('resize', onResizeFallback);
     document.removeEventListener('visibilitychange', onVisibilityChange);
