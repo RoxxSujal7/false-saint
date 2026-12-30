@@ -1,0 +1,368 @@
+{
+  "front": {
+    "cls": "smk drawn",
+    "smk": {
+      "left": "204.734px",
+      "top": "100.562px",
+      "filter": "none",
+      "boxShadow": "none",
+      "transformStyle": "flat",
+      "backfaceVisibility": "visible",
+      "webkitBackfaceVisibility": "visible",
+      "transform": "matrix(0.987688, -0.156434, 0.156434, 0.987688, 0, 0)",
+      "opacity": "1",
+      "zIndex": "4"
+    },
+    "smr": {
+      "left": "0px",
+      "top": "0px",
+      "filter": "drop-shadow(rgba(0, 0, 0, 0.58) 0px 2px 3px)",
+      "boxShadow": "none",
+      "transformStyle": "preserve-3d",
+      "backfaceVisibility": "visible",
+      "webkitBackfaceVisibility": "visible",
+      "transform": "none",
+      "opacity": "1",
+      "zIndex": "auto"
+    },
+    "f1": {
+      "left": "0px",
+      "top": "0px",
+      "filter": "none",
+      "boxShadow": "none",
+      "transformStyle": "flat",
+      "backfaceVisibility": "hidden",
+      "webkitBackfaceVisibility": "hidden",
+      "transform": "none",
+      "opacity": "1",
+      "zIndex": "auto"
+    },
+    "b2": {
+      "left": "0px",
+      "top": "0px",
+      "filter": "none",
+      "boxShadow": "none",
+      "transformStyle": "flat",
+      "backfaceVisibility": "hidden",
+      "webkitBackfaceVisibility": "hidden",
+      "transform": "matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1)",
+      "opacity": "1",
+      "zIndex": "auto"
+    },
+    "rect": {
+      "x": 173.5823516845703,
+      "y": 468.99755859375,
+      "width": 108.18827819824219,
+      "height": 108.188232421875,
+      "top": 468.99755859375,
+      "right": 281.7706298828125,
+      "bottom": 577.185791015625,
+      "left": 173.5823516845703
+    }
+  },
+  "hover": {
+    "cls": "smk drawn",
+    "smk": {
+      "left": "204.734px",
+      "top": "100.562px",
+      "filter": "none",
+      "boxShadow": "none",
+      "transformStyle": "flat",
+      "backfaceVisibility": "visible",
+      "webkitBackfaceVisibility": "visible",
+      "transform": "matrix(0.987688, -0.156434, 0.156434, 0.987688, 0, 0)",
+      "opacity": "1",
+      "zIndex": "4"
+    },
+    "smr": {
+      "left": "0px",
+      "top": "0px",
+      "filter": "drop-shadow(rgba(0, 0, 0, 0.55) -3.78789px 5.78789px 5.84092px)",
+      "boxShadow": "none",
+      "transformStyle": "preserve-3d",
+      "backfaceVisibility": "visible",
+      "webkitBackfaceVisibility": "visible",
+      "transform": "matrix3d(0.886022, 0, 0.463643, 0, -0.126118, 0.962293, 0.241012, 0, -0.44616, -0.272015, 0.852613, 0, -3.52115, -2.14678, 6.72892, 1)",
+      "opacity": "1",
+      "zIndex": "auto"
+    },
+    "f1": {
+      "left": "0px",
+      "top": "0px",
+      "filter": "none",
+      "boxShadow": "none",
+      "transformStyle": "flat",
+      "backfaceVisibility": "hidden",
+      "webkitBackfaceVisibility": "hidden",
+      "transform": "none",
+      "opacity": "1",
+      "zIndex": "auto"
+    },
+    "b2": {
+      "left": "0px",
+      "top": "0px",
+      "filter": "none",
+      "boxShadow": "none",
+      "transformStyle": "flat",
+      "backfaceVisibility": "hidden",
+      "webkitBackfaceVisibility": "hidden",
+      "transform": "matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1)",
+      "opacity": "1",
+      "zIndex": "auto"
+    },
+    "rect": {
+      "x": 172.4414825439453,
+      "y": 437.48834228515625,
+      "width": 109.83580017089844,
+      "height": 109.8358154296875,
+      "top": 437.48834228515625,
+      "right": 282.27728271484375,
+      "bottom": 547.3241577148438,
+      "left": 172.4414825439453
+    }
+  },
+  "mid": {
+    "cls": "smk drawn flip",
+    "smk": {
+      "left": "204.734px",
+      "top": "100.562px",
+      "filter": "none",
+      "boxShadow": "none",
+      "transformStyle": "flat",
+      "backfaceVisibility": "visible",
+      "webkitBackfaceVisibility": "visible",
+      "transform": "matrix(0.987688, -0.156434, 0.156434, 0.987688, 0, 0)",
+      "opacity": "1",
+      "zIndex": "6"
+    },
+    "smr": {
+      "left": "0px",
+      "top": "0px",
+      "filter": "drop-shadow(rgba(0, 0, 0, 0.55) -4px 6px 6px)",
+      "boxShadow": "none",
+      "transformStyle": "preserve-3d",
+      "backfaceVisibility": "visible",
+      "webkitBackfaceVisibility": "visible",
+      "transform": "matrix3d(-0.0253553, -0.238667, -1.40582, 0, 0.395582, 1.34967, -0.23627, 0, 0.960597, -0.276366, 0.0295935, 0, 32.7563, -9.39716, 1.00687, 1)",
+      "opacity": "1",
+      "zIndex": "auto"
+    },
+    "f1": {
+      "left": "0px",
+      "top": "0px",
+      "filter": "none",
+      "boxShadow": "none",
+      "transformStyle": "flat",
+      "backfaceVisibility": "hidden",
+      "webkitBackfaceVisibility": "hidden",
+      "transform": "none",
+      "opacity": "1",
+      "zIndex": "auto"
+    },
+    "b2": {
+      "left": "0px",
+      "top": "0px",
+      "filter": "none",
+      "boxShadow": "none",
+      "transformStyle": "flat",
+      "backfaceVisibility": "hidden",
+      "webkitBackfaceVisibility": "hidden",
+      "transform": "matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1)",
+      "opacity": "1",
+      "zIndex": "auto"
+    },
+    "rect": {
+      "x": 172.4414825439453,
+      "y": 437.48834228515625,
+      "width": 109.83580017089844,
+      "height": 109.8358154296875,
+      "top": 437.48834228515625,
+      "right": 282.27728271484375,
+      "bottom": 547.3241577148438,
+      "left": 172.4414825439453
+    }
+  },
+  "back": {
+    "cls": "smk drawn flip",
+    "smk": {
+      "left": "204.734px",
+      "top": "100.562px",
+      "filter": "none",
+      "boxShadow": "none",
+      "transformStyle": "flat",
+      "backfaceVisibility": "visible",
+      "webkitBackfaceVisibility": "visible",
+      "transform": "matrix(0.987688, -0.156434, 0.156434, 0.987688, 0, 0)",
+      "opacity": "1",
+      "zIndex": "6"
+    },
+    "smr": {
+      "left": "0px",
+      "top": "0px",
+      "filter": "drop-shadow(rgba(0, 0, 0, 0.55) -4px 6px 6px)",
+      "boxShadow": "none",
+      "transformStyle": "preserve-3d",
+      "backfaceVisibility": "visible",
+      "webkitBackfaceVisibility": "visible",
+      "transform": "matrix3d(-1.83987, -0.193378, 0, 0, -0.193378, 1.83987, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1)",
+      "opacity": "1",
+      "zIndex": "auto"
+    },
+    "f1": {
+      "left": "0px",
+      "top": "0px",
+      "filter": "none",
+      "boxShadow": "none",
+      "transformStyle": "flat",
+      "backfaceVisibility": "hidden",
+      "webkitBackfaceVisibility": "hidden",
+      "transform": "none",
+      "opacity": "1",
+      "zIndex": "auto"
+    },
+    "b2": {
+      "left": "0px",
+      "top": "0px",
+      "filter": "none",
+      "boxShadow": "none",
+      "transformStyle": "flat",
+      "backfaceVisibility": "hidden",
+      "webkitBackfaceVisibility": "hidden",
+      "transform": "matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1)",
+      "opacity": "1",
+      "zIndex": "auto"
+    },
+    "rect": {
+      "x": 172.4414825439453,
+      "y": 437.48834228515625,
+      "width": 109.83580017089844,
+      "height": 109.8358154296875,
+      "top": 437.48834228515625,
+      "right": 282.27728271484375,
+      "bottom": 547.3241577148438,
+      "left": 172.4414825439453
+    }
+  },
+  "unflip_mid": {
+    "cls": "smk drawn unflip",
+    "smk": {
+      "left": "204.734px",
+      "top": "100.562px",
+      "filter": "none",
+      "boxShadow": "none",
+      "transformStyle": "flat",
+      "backfaceVisibility": "visible",
+      "webkitBackfaceVisibility": "visible",
+      "transform": "matrix(0.987688, -0.156434, 0.156434, 0.987688, 0, 0)",
+      "opacity": "1",
+      "zIndex": "4"
+    },
+    "smr": {
+      "left": "0px",
+      "top": "0px",
+      "filter": "drop-shadow(rgba(0, 0, 0, 0.55) -4px 6px 6px)",
+      "boxShadow": "none",
+      "transformStyle": "preserve-3d",
+      "backfaceVisibility": "visible",
+      "webkitBackfaceVisibility": "visible",
+      "transform": "matrix3d(-0.0808371, -0.237839, -1.39509, 0, 0.389256, 1.33973, -0.250956, 0, 0.959865, -0.280354, -0.00782295, 0, 33.2097, -9.69977, -0.270661, 1)",
+      "opacity": "1",
+      "zIndex": "auto"
+    },
+    "f1": {
+      "left": "0px",
+      "top": "0px",
+      "filter": "none",
+      "boxShadow": "none",
+      "transformStyle": "flat",
+      "backfaceVisibility": "hidden",
+      "webkitBackfaceVisibility": "hidden",
+      "transform": "none",
+      "opacity": "1",
+      "zIndex": "auto"
+    },
+    "b2": {
+      "left": "0px",
+      "top": "0px",
+      "filter": "none",
+      "boxShadow": "none",
+      "transformStyle": "flat",
+      "backfaceVisibility": "hidden",
+      "webkitBackfaceVisibility": "hidden",
+      "transform": "matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1)",
+      "opacity": "1",
+      "zIndex": "auto"
+    },
+    "rect": {
+      "x": 172.4414825439453,
+      "y": 437.48834228515625,
+      "width": 109.83580017089844,
+      "height": 109.8358154296875,
+      "top": 437.48834228515625,
+      "right": 282.27728271484375,
+      "bottom": 547.3241577148438,
+      "left": 172.4414825439453
+    }
+  },
+  "unflip_front": {
+    "cls": "smk drawn unflip",
+    "smk": {
+      "left": "204.734px",
+      "top": "100.562px",
+      "filter": "none",
+      "boxShadow": "none",
+      "transformStyle": "flat",
+      "backfaceVisibility": "visible",
+      "webkitBackfaceVisibility": "visible",
+      "transform": "matrix(0.987688, -0.156434, 0.156434, 0.987688, 0, 0)",
+      "opacity": "1",
+      "zIndex": "4"
+    },
+    "smr": {
+      "left": "0px",
+      "top": "0px",
+      "filter": "drop-shadow(rgba(0, 0, 0, 0.55) -4px 6px 6px)",
+      "boxShadow": "none",
+      "transformStyle": "preserve-3d",
+      "backfaceVisibility": "visible",
+      "webkitBackfaceVisibility": "visible",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "opacity": "1",
+      "zIndex": "auto"
+    },
+    "f1": {
+      "left": "0px",
+      "top": "0px",
+      "filter": "none",
+      "boxShadow": "none",
+      "transformStyle": "flat",
+      "backfaceVisibility": "hidden",
+      "webkitBackfaceVisibility": "hidden",
+      "transform": "none",
+      "opacity": "1",
+      "zIndex": "auto"
+    },
+    "b2": {
+      "left": "0px",
+      "top": "0px",
+      "filter": "none",
+      "boxShadow": "none",
+      "transformStyle": "flat",
+      "backfaceVisibility": "hidden",
+      "webkitBackfaceVisibility": "hidden",
+      "transform": "matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1)",
+      "opacity": "1",
+      "zIndex": "auto"
+    },
+    "rect": {
+      "x": 172.4414825439453,
+      "y": 437.48834228515625,
+      "width": 109.83580017089844,
+      "height": 109.8358154296875,
+      "top": 437.48834228515625,
+      "right": 282.27728271484375,
+      "bottom": 547.3241577148438,
+      "left": 172.4414825439453
+    }
+  }
+}

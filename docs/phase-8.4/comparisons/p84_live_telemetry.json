@@ -1,0 +1,2850 @@
+{
+  "name": "live",
+  "url": "https://falsesaint.space/",
+  "elapsed_s": 360.4,
+  "dismissed": "gq",
+  "console_errors": [],
+  "page_errors": [
+    "Cannot read properties of null (reading 'setTransform')"
+  ],
+  "failed_reqs": [],
+  "dom_info": {
+    "scrollHeight": 21085,
+    "innerWidth": 1916,
+    "innerHeight": 1046,
+    "canvases": [
+      {
+        "id": "gl",
+        "w": 1916,
+        "h": 1046,
+        "cw": 1916,
+        "ch": 1046,
+        "ctxType": "webgl2"
+      },
+      {
+        "id": "",
+        "w": 400,
+        "h": 500,
+        "cw": 400,
+        "ch": 500,
+        "ctxType": "2d-or-other"
+      },
+      {
+        "id": "wallc",
+        "w": 300,
+        "h": 150,
+        "cw": 884,
+        "ch": 530,
+        "ctxType": "2d-or-other"
+      },
+      {
+        "id": "wallc2",
+        "w": 300,
+        "h": 150,
+        "cw": 884,
+        "ch": 530,
+        "ctxType": "2d-or-other"
+      },
+      {
+        "id": "hdc",
+        "w": 300,
+        "h": 150,
+        "cw": 1085,
+        "ch": 814,
+        "ctxType": "2d-or-other"
+      },
+      {
+        "id": "spr spr-ring",
+        "w": 300,
+        "h": 150,
+        "cw": 300,
+        "ch": 150,
+        "ctxType": "webgl2"
+      },
+      {
+        "id": "pwc",
+        "w": 300,
+        "h": 40,
+        "cw": 1280,
+        "ch": 40,
+        "ctxType": "2d-or-other"
+      }
+    ],
+    "sections": [
+      {
+        "id": "hero",
+        "top": 0,
+        "h": 1046,
+        "cls": ""
+      },
+      {
+        "id": "creed",
+        "top": 1046,
+        "h": 2510,
+        "cls": ""
+      },
+      {
+        "id": "lineup",
+        "top": 3556,
+        "h": 1615,
+        "cls": ""
+      },
+      {
+        "id": "nights2",
+        "top": 5171,
+        "h": 1092,
+        "cls": ""
+      },
+      {
+        "id": "turn",
+        "top": 6263,
+        "h": 3347,
+        "cls": ""
+      },
+      {
+        "id": "spread",
+        "top": 9611,
+        "h": 2893,
+        "cls": ""
+      },
+      {
+        "id": "stage",
+        "top": 12504,
+        "h": 1046,
+        "cls": ""
+      },
+      {
+        "id": "hall",
+        "top": 15119,
+        "h": 3401,
+        "cls": ""
+      },
+      {
+        "id": "tickets",
+        "top": 18520,
+        "h": 1221,
+        "cls": ""
+      },
+      {
+        "id": "faq",
+        "top": 19742,
+        "h": 298,
+        "cls": ""
+      },
+      {
+        "id": "foot",
+        "top": 0,
+        "h": 1046,
+        "cls": ""
+      }
+    ],
+    "loadedFonts": [
+      "M",
+      "XA",
+      "I",
+      "D",
+      "G"
+    ],
+    "brokenImgs": [
+      {
+        "src": "assets/img/g_room_nave-863da0.jpg",
+        "complete": false,
+        "nw": 0,
+        "nh": 0
+      },
+      {
+        "src": "assets/img/g_room_crypt-62eb12.jpg",
+        "complete": false,
+        "nw": 0,
+        "nh": 0
+      },
+      {
+        "src": "assets/img/ph_wall3-935094.webp",
+        "complete": false,
+        "nw": 0,
+        "nh": 0
+      },
+      {
+        "src": "assets/img/ph_crowd2-580203.webp",
+        "complete": false,
+        "nw": 0,
+        "nh": 0
+      },
+      {
+        "src": "assets/img/fs_hands2c-7dc9d8.webp",
+        "complete": false,
+        "nw": 0,
+        "nh": 0
+      },
+      {
+        "src": "assets/img/phone3-313b81.webp",
+        "complete": false,
+        "nw": 0,
+        "nh": 0
+      },
+      {
+        "src": "assets/img/ph_booth2-7e37dc.webp",
+        "complete": false,
+        "nw": 0,
+        "nh": 0
+      },
+      {
+        "src": "assets/img/hall_base4-fc3708.webp",
+        "complete": false,
+        "nw": 0,
+        "nh": 0
+      },
+      {
+        "src": "assets/img/hall_bm6-d95538.webp",
+        "complete": false,
+        "nw": 0,
+        "nh": 0
+      },
+      {
+        "src": "assets/img/hall_fr6-4d4f87.webp",
+        "complete": false,
+        "nw": 0,
+        "nh": 0
+      }
+    ],
+    "totalImgs": 15,
+    "wordmarkSpans": [],
+    "heroTextRects": [
+      {
+        "t": "Sound off",
+        "x": 1612,
+        "y": 24,
+        "w": 70,
+        "h": 23,
+        "fs": "17px",
+        "ff": "D, I, sans-serif",
+        "fw": "500",
+        "ls": "-0.34px"
+      },
+      {
+        "t": "Tickets",
+        "x": 1702,
+        "y": 14,
+        "w": 90,
+        "h": 44,
+        "fs": "17px",
+        "ff": "D, I, sans-serif",
+        "fw": "600",
+        "ls": "-0.34px"
+      },
+      {
+        "t": "Tickets",
+        "x": 1702,
+        "y": 113,
+        "w": 90,
+        "h": 8,
+        "fs": "17px",
+        "ff": "D, I, sans-serif",
+        "fw": "600",
+        "ls": "-0.34px"
+      },
+      {
+        "t": "Menu",
+        "x": 1844,
+        "y": 24,
+        "w": 42,
+        "h": 23,
+        "fs": "17px",
+        "ff": "D, I, sans-serif",
+        "fw": "500",
+        "ls": "-0.34px"
+      },
+      {
+        "t": "20/21 Aug 2027",
+        "x": 26,
+        "y": 945,
+        "w": 239,
+        "h": 37,
+        "fs": "36px",
+        "ff": "D, I, sans-serif",
+        "fw": "600",
+        "ls": "-1.44px"
+      },
+      {
+        "t": "Cinder Hall",
+        "x": 26,
+        "y": 983,
+        "w": 239,
+        "h": 37,
+        "fs": "36px",
+        "ff": "D, I, sans-serif",
+        "fw": "600",
+        "ls": "-1.44px"
+      },
+      {
+        "t": "Tickets from",
+        "x": 1512,
+        "y": 979,
+        "w": 154,
+        "h": 36,
+        "fs": "30px",
+        "ff": "D, I, sans-serif",
+        "fw": "500",
+        "ls": "-1.05px"
+      },
+      {
+        "t": "Tickets",
+        "x": 1441,
+        "y": 195,
+        "w": 53,
+        "h": 23,
+        "fs": "16px",
+        "ff": "I, system-ui, sans-serif",
+        "fw": "400",
+        "ls": "-0.192px"
+      },
+      {
+        "t": "20/21 Aug 2027",
+        "x": 26,
+        "y": 560,
+        "w": 239,
+        "h": 37,
+        "fs": "36px",
+        "ff": "D, I, sans-serif",
+        "fw": "600",
+        "ls": "-1.44px"
+      },
+      {
+        "t": "Cinder Hall",
+        "x": 1727,
+        "y": 560,
+        "w": 163,
+        "h": 37,
+        "fs": "36px",
+        "ff": "D, I, sans-serif",
+        "fw": "600",
+        "ls": "-1.44px"
+      },
+      {
+        "t": "False",
+        "x": 26,
+        "y": 619,
+        "w": 847,
+        "h": 313,
+        "fs": "390.864px",
+        "ff": "XA",
+        "fw": "400",
+        "ls": "1.56346px"
+      },
+      {
+        "t": "Saint",
+        "x": 1074,
+        "y": 619,
+        "w": 816,
+        "h": 313,
+        "fs": "390.864px",
+        "ff": "XA",
+        "fw": "400",
+        "ls": "1.56346px"
+      }
+    ]
+  },
+  "telemetry": [
+    {
+      "pct": -0.0,
+      "sy": 0,
+      "activeId": "hero",
+      "litWords": 0,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "",
+        "color": "rgb(58, 58, 58)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "",
+        "--tt-op": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "0.00",
+        "--tout": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 0)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "",
+        "--dk": "",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.025,
+      "sy": 501,
+      "activeId": "hero",
+      "litWords": 0,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "",
+        "color": "rgb(58, 58, 58)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "",
+        "--tt-op": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "0.00",
+        "--tout": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 0)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "",
+        "--dk": "",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.05,
+      "sy": 1002,
+      "activeId": "creed",
+      "litWords": 7,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "",
+        "color": "rgb(58, 58, 58)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "",
+        "--tt-op": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "0.00",
+        "--tout": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 0)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "",
+        "--dk": "",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.075,
+      "sy": 1503,
+      "activeId": "creed",
+      "litWords": 15,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "",
+        "color": "rgb(58, 58, 58)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "",
+        "--tt-op": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "0.00",
+        "--tout": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 0)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "",
+        "--dk": "",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.1,
+      "sy": 2004,
+      "activeId": "creed",
+      "litWords": 23,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "",
+        "color": "rgb(58, 58, 58)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "",
+        "--tt-op": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "0.00",
+        "--tout": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 0)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "",
+        "--dk": "",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.125,
+      "sy": 2505,
+      "activeId": "creed",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "",
+        "--tt-op": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "0.00",
+        "--tout": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 0)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "",
+        "--dk": "",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.15,
+      "sy": 3006,
+      "activeId": "creed",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "",
+        "--tt-op": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "0.00",
+        "--tout": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 0)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "",
+        "--dk": "",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.175,
+      "sy": 3507,
+      "activeId": "lineup",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "",
+        "--tt-op": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "0.00",
+        "--tout": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 0)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "",
+        "--dk": "",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.2,
+      "sy": 4008,
+      "activeId": "lineup",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "",
+        "--tt-op": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "0.00",
+        "--tout": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 0)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "",
+        "--dk": "",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.225,
+      "sy": 4509,
+      "activeId": "lineup",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "-6.5%",
+        "--tt-op": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "0.00",
+        "--tout": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 0)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "",
+        "--dk": "",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.25,
+      "sy": 5010,
+      "activeId": "nights2",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "-1.7%",
+        "--tt-op": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "0.00",
+        "--tout": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 0)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "",
+        "--dk": "",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.275,
+      "sy": 5511,
+      "activeId": "nights2",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "3.1%",
+        "--tt-op": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "0.04",
+        "--tout": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 0)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "",
+        "--dk": "",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.3,
+      "sy": 6012,
+      "activeId": "nights2",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0.1",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "1.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 0)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "",
+        "--dk": "",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.325,
+      "sy": 6513,
+      "activeId": "turn",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "1.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 0)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "",
+        "--dk": "",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.35,
+      "sy": 7014,
+      "activeId": "turn",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "1.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 0)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "",
+        "--dk": "",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.375,
+      "sy": 7515,
+      "activeId": "turn",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "1.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 0)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "",
+        "--dk": "",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.4,
+      "sy": 8016,
+      "activeId": "turn",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "1.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 0)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "",
+        "--dk": "",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.425,
+      "sy": 8517,
+      "activeId": "turn",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "1.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 0)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "",
+        "--dk": "",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.45,
+      "sy": 9018,
+      "activeId": "turn",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "0.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "-6.33%",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, -38.4013)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "",
+        "--dk": "",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.475,
+      "sy": 9519,
+      "activeId": "spread",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "0.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "-2.02%",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, -12.2545)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "",
+        "--dk": "",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.5,
+      "sy": 10020,
+      "activeId": "spread",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "0.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "2.29%",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 13.8924)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "",
+        "--dk": "",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.525,
+      "sy": 10520,
+      "activeId": "spread",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "0.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "6.59%",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 39.9786)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "",
+        "--dk": "",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.55,
+      "sy": 11021,
+      "activeId": "spread",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "0.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "6.59%",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 39.9786)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "",
+        "--dk": "",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.575,
+      "sy": 11522,
+      "activeId": "spread",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "0.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "6.59%",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 39.9786)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "4.34vh",
+        "--dk": "0.000",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.6,
+      "sy": 12023,
+      "activeId": "spread",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "0.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "6.59%",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 39.9786)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "3.11vh",
+        "--dk": "0.000",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.625,
+      "sy": 12524,
+      "activeId": "stage",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "0.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "6.59%",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 39.9786)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "1.88vh",
+        "--dk": "0.000",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.65,
+      "sy": 13025,
+      "activeId": "stage",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "0.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "6.59%",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 39.9786)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "0.65vh",
+        "--dk": "0.000",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.675,
+      "sy": 13526,
+      "activeId": "stage",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "0.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "6.59%",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 39.9786)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "-0.58vh",
+        "--dk": "0.119",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.7,
+      "sy": 14027,
+      "activeId": "stage",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "0.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "6.59%",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 39.9786)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "-1.82vh",
+        "--dk": "0.239",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.725,
+      "sy": 14528,
+      "activeId": "stage",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "0.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "6.59%",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 39.9786)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "-3.05vh",
+        "--dk": "0.629",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "",
+        "--rh": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.75,
+      "sy": 15029,
+      "activeId": "stage",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "0.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "6.59%",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 39.9786)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "-4.28vh",
+        "--dk": "0.920",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "0px",
+        "--rh": "196px",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.775,
+      "sy": 15530,
+      "activeId": "stage",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "0.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "6.59%",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 39.9786)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "-4.50vh",
+        "--dk": "0.920",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "0px",
+        "--rh": "196px",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.8,
+      "sy": 16031,
+      "activeId": "hall",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "0.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "6.59%",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 39.9786)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "-4.50vh",
+        "--dk": "0.920",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "196px",
+        "--rh": "87px",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.825,
+      "sy": 16532,
+      "activeId": "hall",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "0.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "6.59%",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 39.9786)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "-4.50vh",
+        "--dk": "0.920",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "283px",
+        "--rh": "87px",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.85,
+      "sy": 17033,
+      "activeId": "hall",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "0.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "6.59%",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 39.9786)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "-4.50vh",
+        "--dk": "0.920",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "283px",
+        "--rh": "87px",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.875,
+      "sy": 17534,
+      "activeId": "hall",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "0.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "6.59%",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 39.9786)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "-4.50vh",
+        "--dk": "0.920",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "261px",
+        "--rh": "196px",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.9,
+      "sy": 18035,
+      "activeId": "hall",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "0.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "6.59%",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 39.9786)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "-4.50vh",
+        "--dk": "0.920",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "261px",
+        "--rh": "196px",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.925,
+      "sy": 18536,
+      "activeId": "tickets",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "0.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "6.59%",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 39.9786)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "-4.50vh",
+        "--dk": "0.920",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "261px",
+        "--rh": "196px",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "sh",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.95,
+      "sy": 19037,
+      "activeId": "tickets",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "0.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "6.59%",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 39.9786)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "-4.50vh",
+        "--dk": "0.920",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "261px",
+        "--rh": "196px",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "sh",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 0.975,
+      "sy": 19538,
+      "activeId": "faq",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "0.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "6.59%",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 39.9786)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "-4.50vh",
+        "--dk": "0.920",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "261px",
+        "--rh": "196px",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "sh",
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    {
+      "pct": 1,
+      "sy": 20039,
+      "activeId": "foot",
+      "litWords": 25,
+      "totalWords": 25,
+      "creedP": {
+        "cls": "on",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "ttLocal": null,
+      "ttLive": {
+        "cls": "rooms",
+        "--tpy": "7.8%",
+        "--tt-op": "",
+        "opacity": "0",
+        "transform": "none"
+      },
+      "turnLocal": null,
+      "turnLive": {
+        "cls": "",
+        "--tin": "1.00",
+        "--tout": "0.00",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "spreadLocal": null,
+      "spreadLive": {
+        "cls": "",
+        "--pp": "6.59%",
+        "opacity": "1",
+        "transform": "matrix(1.2, 0, 0, 1.2, 0, 39.9786)"
+      },
+      "stageLocal": null,
+      "stageLive": {
+        "cls": "",
+        "--py": "-4.50vh",
+        "--dk": "0.920",
+        "--gl": "",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "hallLocal": null,
+      "hallLive": {
+        "cls": "hst",
+        "--ry": "261px",
+        "--rh": "196px",
+        "opacity": "1",
+        "transform": "none"
+      },
+      "foot": {
+        "cls": "sh",
+        "transform": "none",
+        "opacity": "1"
+      }
+    }
+  ],
+  "reverse_check": [
+    {
+      "pct": 1,
+      "sy": 20039,
+      "creedP_on": true,
+      "litWords": 25,
+      "tpy": "7.8%",
+      "stageDk": "0.920",
+      "stagePy": "-4.50vh",
+      "ry": "261px",
+      "footVis": false
+    },
+    {
+      "pct": 0.75,
+      "sy": 15029,
+      "creedP_on": true,
+      "litWords": 25,
+      "tpy": "7.8%",
+      "stageDk": "0.920",
+      "stagePy": "-4.28vh",
+      "ry": "0px",
+      "footVis": false
+    },
+    {
+      "pct": 0.5,
+      "sy": 10020,
+      "creedP_on": true,
+      "litWords": 25,
+      "tpy": "7.8%",
+      "stageDk": "0.920",
+      "stagePy": "-4.28vh",
+      "ry": "0px",
+      "footVis": false
+    },
+    {
+      "pct": 0.25,
+      "sy": 5010,
+      "creedP_on": true,
+      "litWords": 25,
+      "tpy": "7.8%",
+      "stageDk": "0.920",
+      "stagePy": "-4.28vh",
+      "ry": "0px",
+      "footVis": false
+    },
+    {
+      "pct": -0.0,
+      "sy": 0,
+      "creedP_on": true,
+      "litWords": 25,
+      "tpy": "7.8%",
+      "stageDk": "0.920",
+      "stagePy": "-4.28vh",
+      "ry": "0px",
+      "footVis": false
+    }
+  ],
+  "responsive": [
+    {
+      "w": 1920,
+      "h": 1080,
+      "sw": 1920,
+      "iw": 1920,
+      "overflowX": false
+    },
+    {
+      "w": 1916,
+      "h": 1046,
+      "sw": 1916,
+      "iw": 1916,
+      "overflowX": false
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "sw": 1440,
+      "iw": 1440,
+      "overflowX": false
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "sw": 1280,
+      "iw": 1280,
+      "overflowX": false
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "sw": 1024,
+      "iw": 1024,
+      "overflowX": false
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "sw": 768,
+      "iw": 768,
+      "overflowX": false
+    },
+    {
+      "w": 430,
+      "h": 932,
+      "sw": 443,
+      "iw": 430,
+      "overflowX": true
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "sw": 403,
+      "iw": 390,
+      "overflowX": true
+    },
+    {
+      "w": 360,
+      "h": 800,
+      "sw": 373,
+      "iw": 360,
+      "overflowX": true
+    }
+  ],
+  "video_path": "C:\\Users\\sujal\\OneDrive\\Documents\\Craft Anything\\falsesaint-space-3\\app\\docs\\phase-8.4\\comparisons\\video_live\\page@17ba8d3ea8de86a7174af831ce3f3c0f.webm"
+}
