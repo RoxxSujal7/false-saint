@@ -967,21 +967,21 @@ function boot(): void {
     if (crossStage && turnActive) {
       const tp = sectionProgress(turnSec);
       if (turnStick) {
-        // Horizontal crimson curtain reveal: full black on entry -> reveals cross chamber -> closes toward dagger tip
+        // Horizontal crimson curtain reveal: full black on entry -> fully open (0%) across reading plateau -> closes toward dagger tip
         let seamPct = 100;
         if (tp < 0.08) {
           seamPct = 100;
         } else if (tp < 0.42) {
           const u = (tp - 0.08) / 0.34;
           const eased = 1 - Math.pow(1 - u, 3);
-          seamPct = 100 - eased * 86; // 100% -> 14%
-        } else if (tp < 0.72) {
-          seamPct = 14 + ((tp - 0.42) / 0.30) * 10; // 14% -> 24%
+          seamPct = 100 - eased * 100; // 100% -> 0% (upper Cross tip fully visible)
+        } else if (tp < 0.76) {
+          seamPct = 0; // open viewing plateau matching live_turn_62.png (zero black top strip)
         } else {
-          const u = (tp - 0.72) / 0.28;
-          seamPct = 24 + u * u * 44; // 24% -> 68% (bottom dagger tip under seam)
+          const u = (tp - 0.76) / 0.24;
+          seamPct = u * u * 68; // 0% -> 68% (bottom dagger tip under exit seam)
         }
-        const seamOpacity = tp > 0.08 && tp < 0.96 ? '1' : '0';
+        const seamOpacity = tp > 0.08 && tp < 0.96 && seamPct > 0.05 ? Math.min(1, seamPct / 2).toFixed(2) : '0';
         const seamStr = seamPct.toFixed(2);
         if (seamStr !== lastSeamPct) {
           lastSeamPct = seamStr;
@@ -1004,7 +1004,7 @@ function boot(): void {
       const sp = sectionProgress(stageSec);
       const stageStickEl = stageSec?.querySelector<HTMLElement>('.stage-stick');
       if (stageStickEl) {
-        const dk = reducedMotionQuery.matches ? 0 : Math.max(0, Math.min(0.92, ((sp - 0.45) / 0.55) * 0.92));
+        const dk = reducedMotionQuery.matches ? 0 : Math.max(0, Math.min(0.92, ((sp - 0.58) / 0.42) * 0.92));
         const stagePy = reducedMotionQuery.matches ? 0 : 4.5 - sp * 9.0;
         stageStickEl.style.setProperty('--stage-dk', dk.toFixed(3));
         stageStickEl.style.setProperty('--stage-py', `${stagePy.toFixed(2)}vh`);

@@ -1045,9 +1045,9 @@ export class SaintStage {
     const w = window.innerWidth || 1440;
     const isMobile = w <= 760;
     const sway = this.reducedMotion ? 0 : Math.sin(timeSec * 0.42) * 0.10;
-    this.footerCrossGroup.position.set(0, isMobile ? -0.08 : -0.04, 0);
+    this.footerCrossGroup.position.set(0, isMobile ? -0.44 : -0.04, 0);
     this.footerCrossGroup.rotation.set(0.06, -0.32 + sway + this.pointerX * 0.10, 0);
-    this.footerCrossGroup.scale.setScalar((isMobile ? 0.56 : 0.80) + bass * 0.03);
+    this.footerCrossGroup.scale.setScalar((isMobile ? 0.44 : 0.80) + bass * 0.03);
 
     if (this.footerRingGroup) {
       this.footerRingGroup.rotation.y = this.reducedMotion ? 0.45 : -timeSec * 0.26;

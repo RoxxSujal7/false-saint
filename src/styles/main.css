@@ -1503,7 +1503,7 @@ html.rv .creed-seal.in {
   margin-bottom: 110px;
 }
 
-#lineup .col-wrap > div:first-child {
+#lineup .col-wrap>div:first-child {
   margin-bottom: 42px;
 }
 
@@ -2216,7 +2216,7 @@ html.rv .creed-seal.in {
    10. MAIN STAGE (Sticky chamber with #hall curtain slide-over)
    ============================================================================ */
 #stage {
-  height: 200vh;
+  height: 350vh;
   position: relative;
   z-index: 1;
   background: #000;
@@ -3432,14 +3432,6 @@ html.rv #faq .faq-item {
     font-size: 17px;
   }
 
-  .turn-left {
-    max-width: 100%;
-  }
-
-  .turn-head {
-    font-size: 28px;
-  }
-
   .sec-title {
     font-size: 33px;
   }
@@ -3486,13 +3478,58 @@ html.rv #faq .faq-item {
   }
 
   .turn-content {
-    grid-template-columns: 1fr;
-    gap: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 80px var(--pad) 26px;
+  }
+
+  .turn-left {
+    max-width: 100%;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .turn-head {
+    font-size: 26px;
+  }
+
+  .turn-cap {
+    font-size: 13px;
+    line-height: 1.32;
   }
 
   .turn-right {
     text-align: left;
     justify-content: flex-start;
+  }
+
+  .turn-cross {
+    font-size: clamp(24px, 6.2vw, 32px);
+  }
+
+  #foot {
+    padding: 84px var(--pad) 22px;
+  }
+
+  .ftop {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 20px;
+  }
+
+  .fc h3 {
+    margin: 0 0 6px;
+  }
+
+  .fc p,
+  .fc a {
+    font-size: 13px;
+    line-height: 1.34;
+  }
+
+  .fbot {
+    margin-top: 24px;
   }
 
   .spread-grid {
@@ -3519,11 +3556,6 @@ html.rv #faq .faq-item {
 
   .faq-list {
     grid-template-columns: 1fr;
-  }
-
-  .ftop {
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
   }
 
   .fm {

@@ -42,6 +42,7 @@ export class CrossStage {
   private dragBaseYaw = 0;
   private reducedMotionQuery: MediaQueryList;
   private reducedMotion: boolean;
+  private isMobTurn = false;
   private onReducedMotionBound: (e: MediaQueryListEvent) => void;
   private onContextLostBound: (e: Event) => void;
   private onContextRestoredBound: () => void;
@@ -370,7 +371,8 @@ export class CrossStage {
     if (this.renderer && this.camera) {
       this.renderer.setSize(w, h, false);
       this.camera.aspect = w / Math.max(1, h);
-      this.camera.position.z = w < 560 ? 13.4 : w < 760 ? 10.8 : 8.8;
+      this.isMobTurn = w < 560;
+      this.camera.position.z = this.isMobTurn ? 16.2 : w <= 760 ? 11.4 : 8.8;
       this.camera.updateProjectionMatrix();
     }
   }
@@ -395,7 +397,7 @@ export class CrossStage {
     const sway = this.reducedMotion ? 0 : Math.sin(timeSec * 0.48) * 0.08;
     this.group.rotation.y = (p - 0.46) * 1.15 + sway + this.dragYaw;
     this.group.rotation.x = Math.sin(p * Math.PI) * 0.08 - 0.04;
-    this.group.position.y = -0.18 + (0.38 - p) * 0.22;
+    this.group.position.y = (this.isMobTurn ? -0.02 : -0.18) + (0.38 - p) * 0.22;
 
     // Deterministic scroll-driven Saint -> horizontal slice-glitch -> Cross handoff (VF-015: f1410 -> f1440 -> f1470 -> f1500)
     // Morph window: tp in [0.16, 0.50]; seam sweeps downward from +2.55 (crown) to -2.55 (chest base)
