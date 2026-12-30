@@ -307,6 +307,7 @@ body.cidle #cur:not(.big) {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  background: radial-gradient(ellipse 68% 62% at 52% 48%, #420816 0%, #190208 56%, #000 100%);
 }
 
 /* Fixed Background Saint Canvas */
@@ -919,10 +920,14 @@ main, header, footer {
   padding: 126px 0 99px;
 }
 #lineup .col-wrap {
-  max-width: 950.4px;
+  max-width: 980px;
+}
+#lineup .sec-title {
+  font-size: clamp(36px, 4.4vw, 62px);
+  line-height: 0.98;
 }
 .night-block {
-  margin-top: var(--gap-ref);
+  margin-top: 38px;
 }
 .night-head {
   font-family: 'D', 'I', sans-serif;
