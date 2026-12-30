@@ -146,6 +146,7 @@ function renderLineup(container: HTMLElement, onSelect: (a: ArtistEntry) => void
     for (const artist of list) {
       const row = document.createElement('div');
       row.className = 'artist-row';
+      row.style.setProperty('--i', String(wrap.children.length));
 
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -193,6 +194,7 @@ function renderTimetable(panel: HTMLElement, day: 'friday' | 'saturday', onSelec
     for (const slot of room.slots) {
       const li = document.createElement('li');
       li.className = `slot-item ${slot.resident ? 'slot-res' : 'slot-guest'} ${slot.featured ? 'slot-featured' : ''}`;
+      li.style.setProperty('--i', String(ol.children.length));
       if (slot.resident) {
         li.innerHTML = `
           <span class="slot-time">${slot.time}</span>
@@ -252,6 +254,7 @@ function renderFaq(container: HTMLElement): void {
   for (const item of FAQ_ITEMS) {
     const wrap = document.createElement('div');
     wrap.className = 'faq-item';
+    wrap.style.setProperty('--i', String(container.children.length));
 
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -518,7 +521,9 @@ function boot(): void {
     if (e.key === 'Escape' && menuOpen) setMenuOpen(false);
   });
 
-  document.querySelectorAll<HTMLAnchorElement>('.menu-nav a').forEach((link) => {
+  // Menu stagger indices
+  document.querySelectorAll<HTMLAnchorElement>('.menu-nav a').forEach((link, idx) => {
+    link.style.setProperty('--i', String(idx));
     const updatePreview = () => {
       const src = link.dataset.preview;
       if (src && menuPreviewImg) menuPreviewImg.src = src;
@@ -633,6 +638,37 @@ function boot(): void {
       drawWaveform(pwc, audio.getWaveform(prog.artist, 92), prog.progress);
     }
   });
+
+  // Progressive-enhancement scroll reveal observer (live site html.rv parity)
+  let rvIo: IntersectionObserver | null = null;
+  const creedSealEl = document.getElementById('creedSeal');
+  if (!reducedMotionQuery.matches && typeof IntersectionObserver !== 'undefined') {
+    document.documentElement.classList.add('rv');
+    rvIo = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const el = entry.target as HTMLElement;
+          if (el.id === 'creed') {
+            if (entry.isIntersecting) {
+              creedSealEl?.classList.add('in');
+            } else if (entry.boundingClientRect.top > window.innerHeight * 0.92) {
+              creedSealEl?.classList.remove('in');
+            }
+            continue;
+          }
+          if (entry.isIntersecting) {
+            el.classList.add('in');
+          } else if (entry.boundingClientRect.top > window.innerHeight * 0.92) {
+            el.classList.remove('in');
+          }
+        }
+      },
+      { threshold: 0.05, rootMargin: '0px 0px -20px 0px' },
+    );
+    document
+      .querySelectorAll('#creed, #lineup, #nights2, #spread .sp-fig, #tickets .passes, #faq')
+      .forEach((el) => rvIo?.observe(el));
+  }
 
   // Timetable Day Switcher
   const ttPanel = document.getElementById('ttPanel');
@@ -769,6 +805,8 @@ function boot(): void {
   const turnSec = document.getElementById('turn');
   const stageSec = document.getElementById('stage');
   const hallScroll = document.getElementById('hallScroll');
+  const faqSecEl = document.getElementById('faq');
+  const footSecEl = document.getElementById('foot');
 
   const sectionProgress = (el: HTMLElement | null): number => {
     if (!el) return 0;
@@ -917,6 +955,13 @@ function boot(): void {
       }
     }
 
+    if (footSecEl && faqSecEl) {
+      const showFoot = faqSecEl.getBoundingClientRect().top < (window.innerHeight || 900) + 180;
+      if (showFoot !== footSecEl.classList.contains('vis')) {
+        footSecEl.classList.toggle('vis', showFoot);
+      }
+    }
+
     updateRevealWords(wordGroups);
     rafId = requestAnimationFrame(loop);
   };
@@ -1009,6 +1054,7 @@ function boot(): void {
     if (idleTimer !== null) window.clearTimeout(idleTimer);
     ro?.disconnect();
     io?.disconnect();
+    rvIo?.disconnect();
     window.removeEventListener('resize', onResizeFallback);
     document.removeEventListener('visibilitychange', onVisibilityChange);
     if (onCursorMove) window.removeEventListener('pointermove', onCursorMove);
