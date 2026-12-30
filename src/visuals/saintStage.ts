@@ -826,11 +826,11 @@ export class SaintStage {
         this.embers.rotation.y = this.reducedMotion ? 0 : timeSec * 0.028;
       }
 
-      // Hero centered -> Creed high-right silhouette -> Lineup pulls slightly inward/smaller so both crimson wings frame cleanly (f0935)
+      // Hero centered -> Creed high-right silhouette (procedural approximation of proprietary profile turn) -> Lineup pulls inward
       const targetX = easedShift * (isMobile ? 0.55 : 2.80) - lineupEnter * (isMobile ? 0.0 : 0.42);
       const targetY = (isMobile ? 0.42 : 0.08) - easedShift * (isMobile ? 0.16 : 0.44) + lineupEnter * (isMobile ? 0.0 : 0.24);
-      const targetRotY = -easedShift * 0.84 + lineupEnter * (isMobile ? 0.0 : 0.16) + this.pointerX * 0.08 + (this.reducedMotion ? 0 : Math.sin(timeSec * 0.4) * 0.025);
-      const targetRotX = this.pointerY * 0.04 + easedShift * 0.06;
+      const targetRotY = -easedShift * 0.94 + lineupEnter * (isMobile ? 0.0 : 0.24) + this.pointerX * 0.08 + (this.reducedMotion ? 0 : Math.sin(timeSec * 0.4) * 0.025);
+      const targetRotX = this.pointerY * 0.04 + easedShift * 0.08;
 
       this.saintGroup.position.x = targetX;
       this.saintGroup.position.y = targetY;

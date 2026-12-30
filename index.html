@@ -81,6 +81,7 @@
       <div class="menu-preview" aria-hidden="true">
         <img id="menuPreviewImg" src="./assets/img/hall_base4-08b3e4.webp" alt="" />
         <div class="menu-halftone"></div>
+        <div class="mxr" id="menuCrossRig"><div class="mxa" id="mxa"></div></div>
       </div>
     </div>
     <div class="menu-foot">
@@ -215,6 +216,26 @@
         <figure class="sp-fig sp-rule">
           <div class="sp-frame sp-frame-phone">
             <img src="./assets/img/phone3-313b81.webp" width="680" height="680" loading="lazy" alt="A hand holds up a black phone in the red light of the club; a round red sticker with a smiley covers its cameras" />
+            <button type="button" class="smk drawn" id="phoneSticker" aria-label="A red sticker with a smiley, stuck over the camera of the phone. Turn it over" aria-pressed="false" data-cur="Turn">
+              <span class="smr">
+                <span class="smf f1" aria-hidden="true">
+                  <svg viewBox="0 0 120 120" focusable="false">
+                    <circle cx="60" cy="60" r="54" fill="#de122c" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
+                    <circle cx="44" cy="48" r="5" fill="#140205" />
+                    <circle cx="76" cy="48" r="5" fill="#140205" />
+                    <path d="M36 68 Q60 92 84 68" fill="none" stroke="#140205" stroke-width="6" stroke-linecap="round" />
+                  </svg>
+                  <i class="smh"></i>
+                </span>
+                <span class="smf b2" aria-hidden="true">
+                  <span class="sm-back">
+                    <strong>NO PHONES</strong>
+                    <span>Cinder Hall</span>
+                    <span>20/21 Aug</span>
+                  </span>
+                </span>
+              </span>
+            </button>
           </div>
           <figcaption class="mono">THE RULE</figcaption>
           <p class="sp-copy reveal-words" id="ruleCopy">No phones on the dance floor. We cover cameras at the entrance, and our photographer is there both nights.</p>
@@ -234,6 +255,7 @@
       <div class="stage-stick">
         <img class="stage-base-img" src="./assets/img/hall_base4-fc3708.webp" width="2400" height="1339" alt="The Nave from the back: brick walls, a full floor, the DJ booth and the wall of screens in a black truss behind it" />
         <canvas id="stageCanvas" aria-hidden="true"></canvas>
+        <i class="stage-hz" aria-hidden="true"></i>
         <div class="stage-copy">
           <div class="sec-label">Main stage</div>
           <h2 class="stage-title reveal-words" id="stageTitle">One film, both nights. The screens behind the booth play it slowly, moving with the music. No strobes.</h2>

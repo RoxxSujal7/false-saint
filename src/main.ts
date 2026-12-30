@@ -52,7 +52,7 @@ interface WordGroup {
 const STICKY_REVEAL_RANGES: Record<string, { sectionId: string; start: number; end: number }> = {
   creedh: { sectionId: 'creed', start: 0.0, end: 0.78 },
   turnCrossText: { sectionId: 'turn', start: 0.36, end: 0.90 },
-  stageTitle: { sectionId: 'stage', start: 0.0, end: 0.62 },
+  stageTitle: { sectionId: 'stage', start: 0.0, end: 0.42 },
 };
 
 function splitRevealWords(): WordGroup[] {
@@ -521,16 +521,63 @@ function boot(): void {
     if (e.key === 'Escape' && menuOpen) setMenuOpen(false);
   });
 
-  // Menu stagger indices
+  // Menu 3D extruded cross rig (#mxa using CROSS_PATH SVG mask layers — mxs parity)
+  const mxaEl = document.getElementById('mxa');
+  const menuCrossRig = document.getElementById('menuCrossRig');
+  if (mxaEl) {
+    const maskUrl = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='-34 -52 68 104'><path d='${CROSS_PATH}'/></svg>`)}")`;
+    mxaEl.innerHTML = '';
+    for (let z = -16; z <= 0; z += 4) {
+      const layer = document.createElement('i');
+      layer.className = z === 0 ? 'fc' : 'ed';
+      layer.style.transform = `translateZ(${z}px)`;
+      layer.style.setProperty('mask-image', maskUrl);
+      layer.style.setProperty('-webkit-mask-image', maskUrl);
+      mxaEl.appendChild(layer);
+    }
+  }
+
+  // Menu stagger indices + mgl/mgl2 preview clip-path glitch
+  let glitchToggle = false;
   document.querySelectorAll<HTMLAnchorElement>('.menu-nav a').forEach((link, idx) => {
     link.style.setProperty('--i', String(idx));
     const updatePreview = () => {
       const src = link.dataset.preview;
-      if (src && menuPreviewImg) menuPreviewImg.src = src;
+      if (src && menuPreviewImg && menuPreviewImg.getAttribute('src') !== src) {
+        menuPreviewImg.src = src;
+        if (!reducedMotionQuery.matches) {
+          menuPreviewImg.classList.remove('gl1', 'gl2');
+          void menuPreviewImg.offsetWidth;
+          glitchToggle = !glitchToggle;
+          menuPreviewImg.classList.add(glitchToggle ? 'gl1' : 'gl2');
+        }
+      }
+      if (menuCrossRig) {
+        menuCrossRig.style.setProperty('--mr', `${(idx - 2) * 7}deg`);
+      }
     };
     link.addEventListener('pointerenter', updatePreview);
     link.addEventListener('focus', updatePreview);
   });
+
+  // AM-30: Interactive 3D-flippable smiley sticker over phone camera (.smk)
+  const phoneSticker = document.getElementById('phoneSticker') as HTMLButtonElement | null;
+  if (phoneSticker) {
+    let stickerFlipped = false;
+    let flipAltCount = 0;
+    const toggleSticker = () => {
+      stickerFlipped = !stickerFlipped;
+      if (stickerFlipped) flipAltCount += 1;
+      const useAlt = flipAltCount % 2 === 0;
+      phoneSticker.classList.toggle('alt-flip', useAlt);
+      phoneSticker.classList.remove('flip', 'unflip');
+      void phoneSticker.offsetWidth;
+      phoneSticker.classList.add(stickerFlipped ? 'flip' : 'unflip');
+      phoneSticker.setAttribute('aria-pressed', String(stickerFlipped));
+      phoneSticker.dataset.cur = stickerFlipped ? 'Back' : 'Turn';
+    };
+    phoneSticker.addEventListener('click', toggleSticker);
+  }
 
   bindSmoothLinks(() => setMenuOpen(false), reducedMotionQuery);
 
@@ -656,6 +703,13 @@ function boot(): void {
             }
             continue;
           }
+          if (el.classList.contains('spread-grid')) {
+            if (entry.isIntersecting && !el.dataset.ndgDone) {
+              el.dataset.ndgDone = '1';
+              el.classList.add('ndg');
+            }
+            continue;
+          }
           if (entry.isIntersecting) {
             el.classList.add('in');
           } else if (entry.boundingClientRect.top > window.innerHeight * 0.92) {
@@ -666,7 +720,7 @@ function boot(): void {
       { threshold: 0.05, rootMargin: '0px 0px -20px 0px' },
     );
     document
-      .querySelectorAll('#creed, #lineup, #nights2, #spread .sp-fig, #tickets .passes, #faq')
+      .querySelectorAll('#creed, #lineup, #nights2, #spread .spread-grid, #spread .sp-fig, #tickets .passes, #faq')
       .forEach((el) => rvIo?.observe(el));
   }
 
@@ -925,7 +979,13 @@ function boot(): void {
     }
 
     if (stageFilm && stageActive) {
-      stageFilm.render(sectionProgress(stageSec), tSec, bass);
+      const sp = sectionProgress(stageSec);
+      const stageStickEl = stageSec?.querySelector<HTMLElement>('.stage-stick');
+      if (stageStickEl) {
+        const dk = reducedMotionQuery.matches ? 0 : Math.max(0, Math.min(0.84, ((sp - 0.45) / 0.55) * 0.84));
+        stageStickEl.style.setProperty('--stage-dk', dk.toFixed(3));
+      }
+      stageFilm.render(sp, tSec, bass);
     }
 
     if (hallWireframe && hallActive) {
