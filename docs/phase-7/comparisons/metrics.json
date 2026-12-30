@@ -1,0 +1,172 @@
+[
+  {
+    "pix_sim": 89.5,
+    "ssim": 62.7,
+    "color_hist": 93.0,
+    "imgdiff_layout": 51.4,
+    "imgdiff_verdict": "partly",
+    "section": "hero_1440",
+    "ref": "04_hero_settled_10s_f0300.jpg",
+    "loc": "p7-ok-1440-hero.png"
+  },
+  {
+    "pix_sim": 86.1,
+    "ssim": 15.0,
+    "color_hist": 96.3,
+    "imgdiff_layout": 37.0,
+    "imgdiff_verdict": "different",
+    "section": "creed_1440",
+    "ref": "08_creed_full_28s_f0840.jpg",
+    "loc": "p7-ok-1440-creed.png"
+  },
+  {
+    "pix_sim": 88.3,
+    "ssim": 6.0,
+    "color_hist": 88.0,
+    "imgdiff_layout": 21.9,
+    "imgdiff_verdict": "different",
+    "section": "creed_live_1440",
+    "ref": "p7-ref-1440-creed.png",
+    "loc": "p7-ok-1440-creed.png"
+  },
+  {
+    "pix_sim": 94.8,
+    "ssim": 5.8,
+    "color_hist": 97.7,
+    "imgdiff_layout": 24.1,
+    "imgdiff_verdict": "different",
+    "section": "lineup_hover_1440",
+    "ref": "11_lineup_hover_okonek_33s_f0990.jpg",
+    "loc": "p7-ok-1440-lineup-hover.png"
+  },
+  {
+    "pix_sim": 77.5,
+    "ssim": -4.0,
+    "color_hist": 89.7,
+    "imgdiff_layout": 17.8,
+    "imgdiff_verdict": "different",
+    "section": "timetable_hover_1440",
+    "ref": "14_timetable_spray_40s_f1200.jpg",
+    "loc": "p7-ok-1440-timetable-hover.png"
+  },
+  {
+    "pix_sim": 90.1,
+    "ssim": 9.6,
+    "color_hist": 91.4,
+    "imgdiff_layout": 29.2,
+    "imgdiff_verdict": "different",
+    "section": "turn_1440",
+    "ref": "18_turn_cross_sharp_50s_f1500.jpg",
+    "loc": "p7-ok-1440-turn.png"
+  },
+  {
+    "pix_sim": 90.2,
+    "ssim": 0.5,
+    "color_hist": 99.8,
+    "imgdiff_layout": 17.3,
+    "imgdiff_verdict": "different",
+    "section": "spread_1440",
+    "ref": "20_spread_mark_54s_f1620.jpg",
+    "loc": "p7-ok-1440-spread.png"
+  },
+  {
+    "pix_sim": 89.6,
+    "ssim": 22.4,
+    "color_hist": 88.4,
+    "imgdiff_layout": 38.5,
+    "imgdiff_verdict": "different",
+    "section": "stage_cross_1440",
+    "ref": "24_stage_cross_mid_65s_f1950.jpg",
+    "loc": "p7-ok-1440-stage-cross.png"
+  },
+  {
+    "pix_sim": 96.9,
+    "ssim": 15.6,
+    "color_hist": 100.0,
+    "imgdiff_layout": 28.2,
+    "imgdiff_verdict": "different",
+    "section": "hall_1884_1440",
+    "ref": "27_hall_1884_70s_f2100.jpg",
+    "loc": "p7-ok-1440-hall-1884.png"
+  },
+  {
+    "pix_sim": 96.4,
+    "ssim": 13.8,
+    "color_hist": 100.0,
+    "imgdiff_layout": 34.2,
+    "imgdiff_verdict": "different",
+    "section": "hall_now_1440",
+    "ref": "31_hall_now_front_74s_f2220.jpg",
+    "loc": "p7-ok-1440-hall-now.png"
+  },
+  {
+    "pix_sim": 85.9,
+    "ssim": 20.0,
+    "color_hist": 94.9,
+    "imgdiff_layout": 26.0,
+    "imgdiff_verdict": "different",
+    "section": "tickets_1440",
+    "ref": "33_tickets_mid_76s_f2285.jpg",
+    "loc": "p7-ok-1440-tickets.png"
+  },
+  {
+    "pix_sim": 81.2,
+    "ssim": 23.4,
+    "color_hist": 99.3,
+    "imgdiff_layout": 27.0,
+    "imgdiff_verdict": "different",
+    "section": "faq_1440",
+    "ref": "35_faq_78s_f2340.jpg",
+    "loc": "p7-ok-1440-faq.png"
+  },
+  {
+    "pix_sim": 85.1,
+    "ssim": 55.2,
+    "color_hist": 100.0,
+    "imgdiff_layout": 46.0,
+    "imgdiff_verdict": "different",
+    "section": "footer_1440",
+    "ref": "36_footer_80s_f2400.jpg",
+    "loc": "p7-ok-1440-footer.png"
+  },
+  {
+    "pix_sim": 87.5,
+    "ssim": 57.1,
+    "color_hist": 90.8,
+    "imgdiff_layout": 48.5,
+    "imgdiff_verdict": "different",
+    "section": "hero_1024",
+    "ref": "p7-ref-1024-hero.png",
+    "loc": "p7-ok-1024-hero.png"
+  },
+  {
+    "pix_sim": 83.4,
+    "ssim": 15.9,
+    "color_hist": 88.6,
+    "imgdiff_layout": 28.8,
+    "imgdiff_verdict": "different",
+    "section": "hero_768",
+    "ref": "p7-ref-768-hero.png",
+    "loc": "p7-ok-768-hero.png"
+  },
+  {
+    "pix_sim": 76.2,
+    "ssim": 7.3,
+    "color_hist": 80.8,
+    "imgdiff_layout": 25.4,
+    "imgdiff_verdict": "different",
+    "section": "hero_390",
+    "ref": "p7-ref-390-hero.png",
+    "loc": "p7-ok-390-hero.png"
+  },
+  {
+    "pix_sim": 78.2,
+    "ssim": 6.9,
+    "color_hist": 75.5,
+    "imgdiff_layout": 37.8,
+    "imgdiff_verdict": "different",
+    "section": "lineup_390",
+    "ref": "p7-ref-390-lineup.png",
+    "loc": "p7-ok-390-lineup.png"
+  }
+]
