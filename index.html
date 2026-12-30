@@ -162,6 +162,7 @@
     <section id="turn" aria-label="The saint and the cross">
       <div class="turn-stick">
         <div class="turn-bg" id="turnStage" data-cur="Turn"></div>
+        <div class="turn-seam" aria-hidden="true"></div>
         <div class="turn-content">
           <div class="turn-left">
             <h2 class="turn-head">A four-metre plaster saint stands in the middle of the Nave.</h2>
@@ -190,8 +191,8 @@
         </figure>
 
         <figure class="sp-fig sp-mark">
-          <div class="sp-frame sp-frame-mark">
-            <img src="./assets/img/mc-e5e40a.webp" width="600" height="750" loading="lazy" alt="The metallic steel False Saint cross illuminated in crimson edge light" />
+          <div class="sp-frame sp-frame-mark" id="markStage">
+            <img class="mark-fallback" src="./assets/img/mc-e5e40a.webp" width="600" height="750" loading="lazy" alt="The metallic steel False Saint cross illuminated in crimson edge light" />
           </div>
           <figcaption class="mono">THE MARK</figcaption>
           <p class="sp-copy reveal-words" id="markCopy">Six metres of steel above the main entrance. The same mark is on the posters, the signs and the wristbands.</p>

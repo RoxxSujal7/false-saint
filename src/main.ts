@@ -10,6 +10,7 @@ import {
 import { FalseSaintAudioEngine } from './audio/engine';
 import { SaintStage } from './visuals/saintStage';
 import { CrossStage } from './visuals/crossStage';
+import { MarkStage } from './visuals/markStage';
 import { StageFilm } from './visuals/stageFilm';
 import { HallWireframe, type HallArea } from './visuals/hallWireframe';
 import { createSealMarkup, drawSprayOval } from './visuals/sprayMarks';
@@ -372,6 +373,9 @@ function boot(): void {
   const turnHost = document.getElementById('turnStage');
   const crossStage = turnHost ? new CrossStage(turnHost) : null;
 
+  const markHost = document.getElementById('markStage');
+  const markStage = markHost ? new MarkStage(markHost) : null;
+
   const stageCanvas = document.getElementById('stageCanvas') as HTMLCanvasElement | null;
   const stageFilm = stageCanvas ? new StageFilm(stageCanvas) : null;
 
@@ -395,12 +399,13 @@ function boot(): void {
     ro = new ResizeObserver((entries) => {
       for (const entry of entries) {
         if (entry.target.classList.contains('turn-bg')) crossStage?.resize();
+        else if (entry.target.id === 'markStage') markStage?.resize();
         else if (entry.target.classList.contains('stage-stick')) stageFilm?.resize();
         else if (entry.target.classList.contains('hall-visual')) hallWireframe?.resize();
       }
       paintSprays();
     });
-    document.querySelectorAll('.hall-visual, .turn-bg, .stage-stick').forEach((el) => ro?.observe(el));
+    document.querySelectorAll('.hall-visual, .turn-bg, .stage-stick, #markStage').forEach((el) => ro?.observe(el));
   }
 
   // Render barcodes & FAQ & Countdown
@@ -756,8 +761,10 @@ function boot(): void {
     return Math.max(0, Math.min(1, -r.top / total));
   };
 
+  const turnStick = document.querySelector<HTMLElement>('.turn-stick');
   let saintActive = true;
   let turnActive = true;
+  let markActive = true;
   let stageActive = true;
   let hallActive = true;
   let io: IntersectionObserver | null = null;
@@ -766,6 +773,7 @@ function boot(): void {
   if (typeof IntersectionObserver !== 'undefined') {
     saintActive = false;
     turnActive = false;
+    markActive = false;
     stageActive = false;
     hallActive = false;
 
@@ -780,6 +788,8 @@ function boot(): void {
             saintActive = visibleSaintSections.size > 0;
           } else if (id === 'turn') {
             turnActive = entry.isIntersecting;
+          } else if (id === 'spread') {
+            markActive = entry.isIntersecting;
           } else if (id === 'stage') {
             stageActive = entry.isIntersecting;
           } else if (id === 'hallScroll') {
@@ -794,7 +804,7 @@ function boot(): void {
       { rootMargin: '200px 0px' },
     );
 
-    ['hero', 'creed', 'lineup', 'nights2', 'turn', 'stage', 'hallScroll'].forEach((id) => {
+    ['hero', 'creed', 'lineup', 'nights2', 'turn', 'spread', 'stage', 'hallScroll'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) io?.observe(el);
     });
@@ -819,7 +829,31 @@ function boot(): void {
     }
 
     if (crossStage && turnActive) {
-      crossStage.render(sectionProgress(turnSec), tSec, bass);
+      const tp = sectionProgress(turnSec);
+      if (turnStick) {
+        // Horizontal crimson curtain reveal: full black on entry -> reveals cross chamber -> closes toward dagger tip
+        let seamPct = 100;
+        if (tp < 0.08) {
+          seamPct = 100;
+        } else if (tp < 0.42) {
+          const u = (tp - 0.08) / 0.34;
+          const eased = 1 - Math.pow(1 - u, 3);
+          seamPct = 100 - eased * 86; // 100% -> 14%
+        } else if (tp < 0.72) {
+          seamPct = 14 + ((tp - 0.42) / 0.30) * 10; // 14% -> 24%
+        } else {
+          const u = (tp - 0.72) / 0.28;
+          seamPct = 24 + u * u * 44; // 24% -> 68% (bottom dagger tip under seam)
+        }
+        const seamOpacity = tp > 0.08 && tp < 0.96 ? 1 : 0;
+        turnStick.style.setProperty('--turn-seam', `${seamPct.toFixed(2)}%`);
+        turnStick.style.setProperty('--turn-seam-opacity', String(seamOpacity));
+      }
+      crossStage.render(tp, tSec, bass);
+    }
+
+    if (markStage && markActive) {
+      markStage.render(tSec, bass);
     }
 
     if (stageFilm && stageActive) {
@@ -932,6 +966,7 @@ function boot(): void {
     }
     saintStage?.dispose();
     crossStage?.dispose();
+    markStage?.dispose();
     stageFilm?.dispose();
     hallWireframe?.dispose();
     audio.dispose();

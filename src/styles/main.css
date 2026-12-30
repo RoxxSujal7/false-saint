@@ -1182,9 +1182,34 @@ main, header, footer {
 }
 .turn-bg {
   position: absolute;
-  inset: 0 0 32% 0;
-  background: radial-gradient(ellipse at 50% 45%, #5c0d1b 0%, #1c0308 55%, #000 100%);
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 56%, rgba(92, 11, 25, 0.72) 0%, rgba(28, 3, 8, 0.88) 54%, #000 100%);
   overflow: hidden;
+  clip-path: inset(var(--turn-seam, 58%) 0 0 0);
+  will-change: clip-path;
+}
+.turn-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.12;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 0);
+  background-size: 3px 3px;
+}
+.turn-seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--turn-seam, 58%);
+  height: 1px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(222, 18, 44, 0) 0%, rgba(222, 18, 44, 0.72) 18%, rgba(255, 92, 112, 0.92) 50%, rgba(222, 18, 44, 0.72) 82%, rgba(222, 18, 44, 0) 100%);
+  box-shadow: 0 0 18px rgba(222, 18, 44, 0.55);
+  opacity: var(--turn-seam-opacity, 0);
+  will-change: top, opacity;
 }
 .turn-gl {
   position: absolute;
@@ -1210,6 +1235,7 @@ main, header, footer {
   grid-template-columns: 1fr 1fr;
   align-items: stretch;
   padding: 86px var(--pad) 40px;
+  pointer-events: none;
 }
 .turn-left {
   display: flex;
@@ -1227,10 +1253,10 @@ main, header, footer {
 }
 .turn-cap {
   margin: 0;
-  font-family: 'M', ui-monospace, monospace;
-  font-size: 17px;
-  line-height: 1.4;
-  color: var(--meta-dim);
+  font-family: 'I', sans-serif;
+  font-size: 16px;
+  line-height: 1.42;
+  color: rgba(255, 255, 255, 0.78);
   max-width: 340px;
 }
 .turn-right {
@@ -1311,7 +1337,22 @@ main, header, footer {
   grid-column: 9 / 13;
   margin-top: 32px;
 }
-.sp-frame-mark { aspect-ratio: 4 / 5; background: #000; }
+.sp-frame-mark {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: #060103;
+}
+.mark-gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.sp-frame-mark.mark-gl-active img.mark-fallback {
+  opacity: 0;
+  pointer-events: none;
+}
 
 .sp-booth {
   grid-column: 1 / 4;
