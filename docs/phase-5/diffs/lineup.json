@@ -1,0 +1,73 @@
+{
+  "mode": "layout",
+  "original": {
+    "width": 1440,
+    "height": 900
+  },
+  "clone": {
+    "width": 1440,
+    "height": 900
+  },
+  "compared_at": {
+    "width": 480,
+    "height": 300
+  },
+  "height_delta_pct": 0.0,
+  "score": 54.1,
+  "verdict": "partly",
+  "regions": [
+    {
+      "x": 960,
+      "y": 120,
+      "w": 480,
+      "h": 780,
+      "cells": 13,
+      "where": "middle right"
+    },
+    {
+      "x": 0,
+      "y": 720,
+      "w": 360,
+      "h": 180,
+      "cells": 4,
+      "where": "bottom left"
+    },
+    {
+      "x": 600,
+      "y": 840,
+      "w": 360,
+      "h": 60,
+      "cells": 3,
+      "where": "bottom centre"
+    },
+    {
+      "x": 480,
+      "y": 120,
+      "w": 120,
+      "h": 120,
+      "cells": 1,
+      "where": "top centre"
+    },
+    {
+      "x": 600,
+      "y": 480,
+      "w": 120,
+      "h": 120,
+      "cells": 1,
+      "where": "middle centre"
+    },
+    {
+      "x": 480,
+      "y": 600,
+      "w": 120,
+      "h": 120,
+      "cells": 1,
+      "where": "bottom centre"
+    }
+  ],
+  "files": {
+    "original": "docs/phase-1/screenshots/ref/ref-09-lineup.png",
+    "clone": "docs/phase-5/screenshots/p5-lineup.png"
+  },
+  "diff_image": "docs/phase-5/diffs/diff-lineup.png"
+}
