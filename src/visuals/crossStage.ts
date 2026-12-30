@@ -248,8 +248,10 @@ export class CrossStage {
             vec4 tex = texture2D(uMap, sUv);
             if (tex.a < 0.06) discard;
 
-            // Hide lower chest white graffiti inside #turn so silhouette reads pure red-lit plaster (f1410)
-            float lum = max(tex.r * 0.65, tex.g * 0.55 + tex.b * 0.45);
+            // Hide lower chest white graffiti inside #turn so silhouette reads pure red-lit plaster (f1410-f1470)
+            float isChestPaint = smoothstep(0.32, 0.46, min(tex.g, tex.b)) * (1.0 - smoothstep(0.24, 0.30, sUv.y)) * step(0.10, sUv.y);
+            float rawLum = max(tex.r * 0.65, tex.g * 0.55 + tex.b * 0.45);
+            float lum = mix(rawLum, tex.r * 0.48, isChestPaint);
             float shadowFace = smoothstep(0.08, 0.72, lum);
             vec3 crimson = mix(vec3(0.04, 0.002, 0.006), vec3(0.86, 0.04, 0.14) * (1.05 + uBass * 0.22), shadowFace);
             // Hot pink-white slice rim glowing right along the descending morph cut
@@ -262,7 +264,7 @@ export class CrossStage {
         `,
       });
       const saintPlane = new THREE.Mesh(new THREE.PlaneGeometry(4.35, 5.45), saintMat);
-      saintPlane.position.set(0, -0.35, -0.04);
+      saintPlane.position.set(0, -0.22, -0.04);
       saintPlane.renderOrder = 2;
       scene.add(saintPlane);
 
@@ -414,8 +416,8 @@ export class CrossStage {
       this.saintMat.uniforms.uAlpha.value = fadeIn * fadeOut;
       this.saintMat.uniforms.uSliceAmp.value = this.reducedMotion ? 0.0 : Math.sin(morphT * Math.PI);
       this.saintMat.uniforms.uBass.value = Math.max(0, Math.min(1, bass));
-      // Subtle downward poise matching f1410 framing inside aperture
-      this.saintPlane.position.y = -0.35 + (morphT - 0.5) * -0.08;
+      // Subtle downward poise matching f1410/f1440 framing inside aperture
+      this.saintPlane.position.y = -0.22 + (morphT - 0.5) * -0.08;
       this.saintPlane.scale.setScalar(1 + bass * 0.02);
     }
 

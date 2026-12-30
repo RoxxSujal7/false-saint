@@ -795,8 +795,8 @@ export class SaintStage {
     const lineupTop = document.getElementById('lineup')?.offsetTop || heroH * 3;
     const nights2Top = document.getElementById('nights2')?.offsetTop || lineupTop + h * 1.4;
 
-    // 1. Hero -> Creed transition (dark crimson-rimmed profile tucked into lower-right corner behind Creed copy)
-    const shiftT = Math.max(0, Math.min(1, (scrollY - heroH * 0.08) / Math.max(1, creedTop - heroH * 0.08 + h * 0.18)));
+    // 1. Hero -> Creed transition (smooth continuous glide into crimson-rimmed right-side silhouette matching f0878)
+    const shiftT = Math.max(0, Math.min(1, (scrollY - heroH * 0.08) / Math.max(1, creedTop - heroH * 0.08 + h * 0.36)));
     const easedShift = shiftT * shiftT * (3 - 2 * shiftT);
 
     // 2. Creed -> Lineup lingering dark-red silhouette on right (matches f0990 & p7-ref-390-lineup.png),
@@ -826,9 +826,9 @@ export class SaintStage {
         this.embers.rotation.y = this.reducedMotion ? 0 : timeSec * 0.028;
       }
 
-      // Monumental Hero centered (wingtip approaches top edge like f0300/af-live-04) -> Creed deep crimson profile
-      const targetX = easedShift * (isMobile ? 0.55 : 2.85);
-      const targetY = (isMobile ? 0.42 : 0.08) - easedShift * (isMobile ? 0.20 : 0.72);
+      // Monumental Hero centered (wingtip approaches top edge) -> Creed/Lineup wings stay framed high right (f0878/f0935)
+      const targetX = easedShift * (isMobile ? 0.55 : 2.80);
+      const targetY = (isMobile ? 0.42 : 0.08) - easedShift * (isMobile ? 0.16 : 0.44) + lineupEnter * (isMobile ? 0.0 : 0.22);
       const targetRotY = -easedShift * 0.84 + this.pointerX * 0.08 + (this.reducedMotion ? 0 : Math.sin(timeSec * 0.4) * 0.025);
       const targetRotX = this.pointerY * 0.04 + easedShift * 0.06;
 
