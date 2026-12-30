@@ -1,0 +1,43 @@
+{
+  "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "turn_perf": {
+    "frames": 65,
+    "avgMs": 15.98,
+    "fps": 62.6,
+    "p50Ms": 13.4,
+    "p95Ms": 27.3,
+    "avgDraws": 5,
+    "avgTris": 22974
+  },
+  "foot_perf": {
+    "frames": 65,
+    "avgMs": 14.14,
+    "fps": 70.7,
+    "p50Ms": 12.6,
+    "p95Ms": 24.5,
+    "avgDraws": 6,
+    "avgTris": 22978
+  },
+  "stage_dk_ramp": [
+    {
+      "sp": 0.45,
+      "dk": "0.000"
+    },
+    {
+      "sp": 0.58,
+      "dk": "0.000"
+    },
+    {
+      "sp": 0.72,
+      "dk": "0.306"
+    },
+    {
+      "sp": 0.86,
+      "dk": "0.613"
+    },
+    {
+      "sp": 1.0,
+      "dk": "0.920"
+    }
+  ]
+}

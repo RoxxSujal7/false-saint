@@ -1,0 +1,543 @@
+{
+  "audit": {
+    "canvasCount": 8,
+    "glContexts": 5,
+    "renderers": [
+      {
+        "id": "gl",
+        "type": "webgl2",
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      {
+        "id": "anon",
+        "type": "webgl2",
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      {
+        "id": "anon",
+        "type": "webgl2",
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      {
+        "id": "stageCanvas",
+        "type": "webgl2",
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      {
+        "id": "hdc",
+        "type": "webgl2",
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    ],
+    "isSoftware": false,
+    "fontCount": 8,
+    "brokenImgs": 0,
+    "heapMB": 22.34
+  },
+  "geom": {
+    "scrollHeight": 21161,
+    "sections": {
+      "hero": {
+        "top": 0,
+        "h": 1046
+      },
+      "creed": {
+        "top": 1046,
+        "h": 2510
+      },
+      "lineup": {
+        "top": 3556,
+        "h": 1614
+      },
+      "nights2": {
+        "top": 5170,
+        "h": 1086
+      },
+      "turn": {
+        "top": 6256,
+        "h": 3347
+      },
+      "spread": {
+        "top": 9603,
+        "h": 2910
+      },
+      "stage": {
+        "top": 12513,
+        "h": 3661
+      },
+      "hall": {
+        "top": 15128,
+        "h": 3389
+      },
+      "tickets": {
+        "top": 18517,
+        "h": 1211
+      },
+      "faq": {
+        "top": 19728,
+        "h": 310
+      },
+      "foot": {
+        "top": 0,
+        "h": 1046
+      }
+    }
+  },
+  "turn_sweep": [
+    {
+      "tp": 0.48,
+      "seamVar": "0.00%",
+      "seamOpacity": "0",
+      "bgClipPath": "inset(0% 0px 0px)"
+    },
+    {
+      "tp": 0.52,
+      "seamVar": "0.00%",
+      "seamOpacity": "0",
+      "bgClipPath": "inset(0% 0px 0px)"
+    },
+    {
+      "tp": 0.54,
+      "seamVar": "0.00%",
+      "seamOpacity": "0",
+      "bgClipPath": "inset(0% 0px 0px)"
+    },
+    {
+      "tp": 0.56,
+      "seamVar": "0.00%",
+      "seamOpacity": "0",
+      "bgClipPath": "inset(0% 0px 0px)"
+    },
+    {
+      "tp": 0.58,
+      "seamVar": "0.00%",
+      "seamOpacity": "0",
+      "bgClipPath": "inset(0% 0px 0px)"
+    },
+    {
+      "tp": 0.6,
+      "seamVar": "0.00%",
+      "seamOpacity": "0",
+      "bgClipPath": "inset(0% 0px 0px)"
+    },
+    {
+      "tp": 0.65,
+      "seamVar": "0.00%",
+      "seamOpacity": "0",
+      "bgClipPath": "inset(0% 0px 0px)"
+    },
+    {
+      "tp": 0.72,
+      "seamVar": "0.00%",
+      "seamOpacity": "0",
+      "bgClipPath": "inset(0% 0px 0px)"
+    }
+  ],
+  "stage_dwell": {
+    "stageH": 3661,
+    "hallOffsetTop": 15128,
+    "flowGapPx": 2615,
+    "effectiveDwellPx": 2615,
+    "samples": [
+      {
+        "sy": 12513,
+        "stageTop": 0,
+        "stickTop": 0,
+        "hallTop": 2615,
+        "dk": "0.000",
+        "py": "",
+        "pinned": true
+      },
+      {
+        "sy": 13036,
+        "stageTop": -523,
+        "stickTop": 0,
+        "hallTop": 2092,
+        "dk": "0.000",
+        "py": "",
+        "pinned": true
+      },
+      {
+        "sy": 13559,
+        "stageTop": -1046,
+        "stickTop": 0,
+        "hallTop": 1569,
+        "dk": "0.000",
+        "py": "",
+        "pinned": true
+      },
+      {
+        "sy": 13951,
+        "stageTop": -1438,
+        "stickTop": 0,
+        "hallTop": 1177,
+        "dk": "0.167",
+        "py": "",
+        "pinned": true
+      },
+      {
+        "sy": 14343,
+        "stageTop": -1830,
+        "stickTop": 0,
+        "hallTop": 785,
+        "dk": "0.418",
+        "py": "",
+        "pinned": true
+      },
+      {
+        "sy": 14735,
+        "stageTop": -2222,
+        "stickTop": 0,
+        "hallTop": 393,
+        "dk": "0.669",
+        "py": "",
+        "pinned": true
+      },
+      {
+        "sy": 15128,
+        "stageTop": -2615,
+        "stickTop": 0,
+        "hallTop": 0,
+        "dk": "0.920",
+        "py": "",
+        "pinned": true
+      }
+    ]
+  },
+  "gpu_perf": {
+    "turn": {
+      "frames": 50,
+      "avgMs": 28.77,
+      "fps": 34.8,
+      "p50Ms": 30.6,
+      "p95Ms": 45.1,
+      "avgDraws": 5,
+      "avgTris": 22974
+    },
+    "stage": {
+      "frames": 46,
+      "avgMs": 30.48,
+      "fps": 32.8,
+      "p50Ms": 27.5,
+      "p95Ms": 54.5,
+      "avgDraws": 1,
+      "avgTris": 2
+    },
+    "footer": {
+      "frames": 57,
+      "avgMs": 25.32,
+      "fps": 39.5,
+      "p50Ms": 27.7,
+      "p95Ms": 51.8,
+      "avgDraws": 6,
+      "avgTris": 22978
+    }
+  },
+  "lifecycle_heap_5cycles_mb": [
+    17.22,
+    16.77,
+    16.95,
+    17.11,
+    17.28
+  ],
+  "dense_count": 61,
+  "dense_summary": {
+    "tpy_seen": 7,
+    "stage_dk_max": 0.92,
+    "hall_ry_distinct": 7,
+    "foot_vis_end": true
+  },
+  "reverse_check": [
+    {
+      "sy": 20115,
+      "creedP": true,
+      "stageDk": "0.920",
+      "footVis": true
+    },
+    {
+      "sy": 15086,
+      "creedP": true,
+      "stageDk": "0.893",
+      "footVis": false
+    },
+    {
+      "sy": 10057,
+      "creedP": true,
+      "stageDk": "0.000",
+      "footVis": false
+    },
+    {
+      "sy": 5028,
+      "creedP": true,
+      "stageDk": "0.000",
+      "footVis": false
+    },
+    {
+      "sy": 0,
+      "creedP": false,
+      "stageDk": "0.000",
+      "footVis": false
+    }
+  ],
+  "a11y": {
+    "skip": true,
+    "lang": "en",
+    "h1s": 1,
+    "headingCount": 16,
+    "landmarks": {
+      "header": true,
+      "main": true,
+      "footer": true,
+      "nav": true
+    },
+    "imgsMissingAlt": 0,
+    "unnamedButtons": 0,
+    "inputsUnlabeled": 0,
+    "smallTouchCount": 0,
+    "menu_open": {
+      "expanded": "true",
+      "hidden": "false"
+    },
+    "menu_escape_focus": {
+      "expanded": "false",
+      "activeId": "mnb"
+    },
+    "smk_flip": {
+      "pressed": "true",
+      "backText": "NO PHONES\nCINDER HALL\n20/21 AUG"
+    }
+  },
+  "viewports": [
+    {
+      "vp": "1920x1080",
+      "sw": 1920,
+      "iw": 1920,
+      "overflowX": false
+    },
+    {
+      "vp": "1916x1046",
+      "sw": 1916,
+      "iw": 1916,
+      "overflowX": false
+    },
+    {
+      "vp": "1440x900",
+      "sw": 1440,
+      "iw": 1440,
+      "overflowX": false
+    },
+    {
+      "vp": "1280x720",
+      "sw": 1280,
+      "iw": 1280,
+      "overflowX": false
+    },
+    {
+      "vp": "1024x768",
+      "sw": 1024,
+      "iw": 1024,
+      "overflowX": false
+    },
+    {
+      "vp": "768x1024",
+      "sw": 768,
+      "iw": 768,
+      "overflowX": false
+    },
+    {
+      "vp": "430x932",
+      "sw": 430,
+      "iw": 430,
+      "overflowX": false
+    },
+    {
+      "vp": "390x844",
+      "sw": 390,
+      "iw": 390,
+      "overflowX": false
+    },
+    {
+      "vp": "360x800",
+      "sw": 360,
+      "iw": 360,
+      "overflowX": false
+    }
+  ],
+  "mob_turn_boxes": [
+    {
+      "vp": "1024x768",
+      "head": {
+        "top": 86,
+        "bot": 347,
+        "h": 261
+      },
+      "cap": {
+        "top": 683,
+        "bot": 728,
+        "h": 45
+      },
+      "cross": {
+        "top": 592,
+        "bot": 728,
+        "h": 136
+      }
+    },
+    {
+      "vp": "768x1024",
+      "head": {
+        "top": 86,
+        "bot": 243,
+        "h": 157
+      },
+      "cap": {
+        "top": 916,
+        "bot": 984,
+        "h": 68
+      },
+      "cross": {
+        "top": 838,
+        "bot": 984,
+        "h": 146
+      }
+    },
+    {
+      "vp": "430x932",
+      "head": {
+        "top": 80,
+        "bot": 131,
+        "h": 51
+      },
+      "cap": {
+        "top": 139,
+        "bot": 173,
+        "h": 34
+      },
+      "cross": {
+        "top": 795,
+        "bot": 906,
+        "h": 111
+      }
+    },
+    {
+      "vp": "390x844",
+      "head": {
+        "top": 80,
+        "bot": 131,
+        "h": 51
+      },
+      "cap": {
+        "top": 139,
+        "bot": 173,
+        "h": 34
+      },
+      "cross": {
+        "top": 717,
+        "bot": 818,
+        "h": 101
+      }
+    },
+    {
+      "vp": "360x800",
+      "head": {
+        "top": 80,
+        "bot": 156,
+        "h": 76
+      },
+      "cap": {
+        "top": 164,
+        "bot": 199,
+        "h": 34
+      },
+      "cross": {
+        "top": 649,
+        "bot": 774,
+        "h": 125
+      }
+    }
+  ],
+  "foot_boxes": [
+    {
+      "vp": "1920x1080",
+      "ftopBot": 194,
+      "fbotTop": 572,
+      "fmTop": 634
+    },
+    {
+      "vp": "1440x900",
+      "ftopBot": 228,
+      "fbotTop": 502,
+      "fmTop": 563
+    },
+    {
+      "vp": "1024x768",
+      "ftopBot": 260,
+      "fbotTop": 482,
+      "fmTop": 529
+    },
+    {
+      "vp": "768x1024",
+      "ftopBot": 271,
+      "fbotTop": 793,
+      "fmTop": 837
+    },
+    {
+      "vp": "430x932",
+      "ftopBot": 295,
+      "fbotTop": 757,
+      "fmTop": 801
+    },
+    {
+      "vp": "390x844",
+      "ftopBot": 295,
+      "fbotTop": 655,
+      "fmTop": 699
+    },
+    {
+      "vp": "360x800",
+      "ftopBot": 295,
+      "fbotTop": 616,
+      "fmTop": 660
+    }
+  ],
+  "reduced_motion": {
+    "matches": true,
+    "scrollBehavior": "auto",
+    "footPos": "relative"
+  },
+  "metrics": {
+    "turn_tp56_vs_live": {
+      "mae": 22.07,
+      "pixsim_pct": 91.34,
+      "ssim_pct": 55.26,
+      "color_hist_pct": 86.95
+    },
+    "footer_vs_live": {
+      "mae": 26.82,
+      "pixsim_pct": 89.48,
+      "ssim_pct": 54.13,
+      "color_hist_pct": 86.43
+    },
+    "hero_vs_live": {
+      "mae": 22.33,
+      "pixsim_pct": 91.24,
+      "ssim_pct": 61.01,
+      "color_hist_pct": 91.45
+    },
+    "hero_rev_vs_hero": {
+      "mae": 3.79,
+      "pixsim_pct": 98.51,
+      "ssim_pct": 94.66,
+      "color_hist_pct": 99.68
+    }
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "network": []
+  }
+}
