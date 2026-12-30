@@ -1,0 +1,24 @@
+{
+  "url": "http://localhost:4173/",
+  "formFactor": "desktop",
+  "scores": {
+    "performance": 68,
+    "accessibility": 97,
+    "bestPractices": 100,
+    "seo": 92
+  },
+  "metrics": {
+    "FCP": "0.8 s",
+    "LCP": "0.8 s",
+    "SpeedIndex": "0.9 s",
+    "TBT": "6,560 ms",
+    "CLS": "0"
+  },
+  "failedA11y": [
+    {
+      "id": "color-contrast",
+      "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+      "items": 78
+    }
+  ]
+}

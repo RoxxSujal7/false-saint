@@ -1,0 +1,45 @@
+{
+  "target_size_violations": [],
+  "label_content_name_mismatch_violations": [],
+  "other_non_contrast_violations": [],
+  "snd_button": {
+    "text": "Sound on",
+    "ariaLabel": null,
+    "ariaPressed": "true"
+  },
+  "sample_artist_btn": {
+    "text": "22:00 ODILE VARGA CRYPT 112 BPM \u25b6 PLAY",
+    "ariaLabel": null,
+    "ariaPressed": "false"
+  },
+  "brand_mark_rect": {
+    "w": 132,
+    "h": 36
+  },
+  "fc_links_heights": [
+    24,
+    24,
+    24,
+    24,
+    24
+  ],
+  "base_1916x1046": {
+    "canvases": 8,
+    "fonts": 8,
+    "scrollH": 21161,
+    "overflowX": false
+  },
+  "overflow390": false,
+  "errors": {
+    "console": [],
+    "page": [],
+    "net": []
+  },
+  "fc_links_heights_390": [
+    24,
+    24,
+    24,
+    24,
+    24
+  ]
+}

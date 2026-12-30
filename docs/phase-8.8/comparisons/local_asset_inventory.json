@@ -1,0 +1,266 @@
+[
+  {
+    "path": "public\\favicon.svg",
+    "format": "svg",
+    "bytes": 9045,
+    "width": null,
+    "height": null,
+    "mode": null
+  },
+  {
+    "path": "public\\site.webmanifest",
+    "format": "webmanifest",
+    "bytes": 622,
+    "width": null,
+    "height": null,
+    "mode": null
+  },
+  {
+    "path": "public\\assets\\fonts\\AzeretMono-t.woff2",
+    "format": "woff2",
+    "bytes": 22304,
+    "width": null,
+    "height": null,
+    "mode": null
+  },
+  {
+    "path": "public\\assets\\fonts\\FS-A-t.woff2",
+    "format": "woff2",
+    "bytes": 5248,
+    "width": null,
+    "height": null,
+    "mode": null
+  },
+  {
+    "path": "public\\assets\\fonts\\Inter-Medium-t.woff2",
+    "format": "woff2",
+    "bytes": 17324,
+    "width": null,
+    "height": null,
+    "mode": null
+  },
+  {
+    "path": "public\\assets\\fonts\\Inter-Regular-t.woff2",
+    "format": "woff2",
+    "bytes": 16252,
+    "width": null,
+    "height": null,
+    "mode": null
+  },
+  {
+    "path": "public\\assets\\fonts\\InterDisplay-Bold-t.woff2",
+    "format": "woff2",
+    "bytes": 16008,
+    "width": null,
+    "height": null,
+    "mode": null
+  },
+  {
+    "path": "public\\assets\\fonts\\InterDisplay-Medium-t.woff2",
+    "format": "woff2",
+    "bytes": 17128,
+    "width": null,
+    "height": null,
+    "mode": null
+  },
+  {
+    "path": "public\\assets\\fonts\\InterDisplay-SemiBold-t.woff2",
+    "format": "woff2",
+    "bytes": 15964,
+    "width": null,
+    "height": null,
+    "mode": null
+  },
+  {
+    "path": "public\\assets\\fonts\\PirataOne-t.woff2",
+    "format": "woff2",
+    "bytes": 7980,
+    "width": null,
+    "height": null,
+    "mode": null
+  },
+  {
+    "path": "public\\assets\\img\\fs_hands2c-7dc9d8.webp",
+    "format": "webp",
+    "bytes": 43866,
+    "width": 928,
+    "height": 1152,
+    "mode": "RGB"
+  },
+  {
+    "path": "public\\assets\\img\\g_room_crypt-62eb12.jpg",
+    "format": "jpg",
+    "bytes": 28274,
+    "width": 520,
+    "height": 348,
+    "mode": "RGB"
+  },
+  {
+    "path": "public\\assets\\img\\g_room_nave-863da0.jpg",
+    "format": "jpg",
+    "bytes": 32636,
+    "width": 520,
+    "height": 348,
+    "mode": "RGB"
+  },
+  {
+    "path": "public\\assets\\img\\hall_base4-08b3e4.webp",
+    "format": "webp",
+    "bytes": 21178,
+    "width": 520,
+    "height": 290,
+    "mode": "RGB"
+  },
+  {
+    "path": "public\\assets\\img\\hall_base4-7e7593.webp",
+    "format": "webp",
+    "bytes": 106714,
+    "width": 1400,
+    "height": 781,
+    "mode": "RGB"
+  },
+  {
+    "path": "public\\assets\\img\\hall_base4-fc3708.webp",
+    "format": "webp",
+    "bytes": 353574,
+    "width": 2400,
+    "height": 1339,
+    "mode": "RGB"
+  },
+  {
+    "path": "public\\assets\\img\\hall_bm6-d95538.webp",
+    "format": "webp",
+    "bytes": 9216,
+    "width": 760,
+    "height": 455,
+    "mode": "RGB"
+  },
+  {
+    "path": "public\\assets\\img\\hall_fr6-4d4f87.webp",
+    "format": "webp",
+    "bytes": 34798,
+    "width": 1134,
+    "height": 680,
+    "mode": "RGBA"
+  },
+  {
+    "path": "public\\assets\\img\\hall_m6-2d3192.webp",
+    "format": "webp",
+    "bytes": 35588,
+    "width": 760,
+    "height": 455,
+    "mode": "RGBA"
+  },
+  {
+    "path": "public\\assets\\img\\hall_mask-51fe19.webp",
+    "format": "webp",
+    "bytes": 7992,
+    "width": 547,
+    "height": 327,
+    "mode": "RGBA"
+  },
+  {
+    "path": "public\\assets\\img\\mc-e5e40a.webp",
+    "format": "webp",
+    "bytes": 21884,
+    "width": 600,
+    "height": 768,
+    "mode": "RGB"
+  },
+  {
+    "path": "public\\assets\\img\\ph_booth2-46e7a9.webp",
+    "format": "webp",
+    "bytes": 16108,
+    "width": 240,
+    "height": 321,
+    "mode": "RGB"
+  },
+  {
+    "path": "public\\assets\\img\\ph_booth2-7e37dc.webp",
+    "format": "webp",
+    "bytes": 92778,
+    "width": 896,
+    "height": 1200,
+    "mode": "RGB"
+  },
+  {
+    "path": "public\\assets\\img\\ph_crowd2-580203.webp",
+    "format": "webp",
+    "bytes": 70476,
+    "width": 896,
+    "height": 1200,
+    "mode": "RGB"
+  },
+  {
+    "path": "public\\assets\\img\\ph_crowd2-c27bfd.webp",
+    "format": "webp",
+    "bytes": 12182,
+    "width": 240,
+    "height": 321,
+    "mode": "RGB"
+  },
+  {
+    "path": "public\\assets\\img\\ph_wall3-935094.webp",
+    "format": "webp",
+    "bytes": 48170,
+    "width": 896,
+    "height": 1200,
+    "mode": "RGB"
+  },
+  {
+    "path": "public\\assets\\img\\ph_wall3-f8581a.webp",
+    "format": "webp",
+    "bytes": 10420,
+    "width": 240,
+    "height": 321,
+    "mode": "RGB"
+  },
+  {
+    "path": "public\\assets\\img\\phone3-313b81.webp",
+    "format": "webp",
+    "bytes": 31946,
+    "width": 680,
+    "height": 680,
+    "mode": "RGB"
+  },
+  {
+    "path": "public\\assets\\img\\st_front-405d16.webp",
+    "format": "webp",
+    "bytes": 86308,
+    "width": 900,
+    "height": 1088,
+    "mode": "RGBA"
+  },
+  {
+    "path": "public\\assets\\img\\st_front-7fa3ad.webp",
+    "format": "webp",
+    "bytes": 18854,
+    "width": 240,
+    "height": 290,
+    "mode": "RGBA"
+  },
+  {
+    "path": "public\\assets\\img\\stage_cross-b5ca59.webp",
+    "format": "webp",
+    "bytes": 83308,
+    "width": 2560,
+    "height": 896,
+    "mode": "RGB"
+  },
+  {
+    "path": "public\\assets\\img\\stage_face-085e9b.webp",
+    "format": "webp",
+    "bytes": 118204,
+    "width": 1584,
+    "height": 672,
+    "mode": "RGB"
+  },
+  {
+    "path": "public\\assets\\img\\tag-600cac.webp",
+    "format": "webp",
+    "bytes": 33380,
+    "width": 420,
+    "height": 179,
+    "mode": "RGBA"
+  }
+]

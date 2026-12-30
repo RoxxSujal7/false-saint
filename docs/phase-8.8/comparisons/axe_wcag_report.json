@@ -1,0 +1,2234 @@
+{
+  "states": [
+    {
+      "state": "gate_open",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 78,
+          "targets": [
+            {
+              "target": [
+                ".gate-note"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 12.0pt (16px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".bar-tix"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 11.3pt (15px), font weight: normal). E"
+            },
+            {
+              "target": [
+                "#creedh > .rw:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.93 (foreground color: #3d3d3d, background color: #000000, font size: 45.4pt (60.48px), font weight: bold). "
+            },
+            {
+              "target": [
+                "#creedh > .rw:nth-child(2)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.93 (foreground color: #3d3d3d, background color: #000000, font size: 45.4pt (60.48px), font weight: bold). "
+            },
+            {
+              "target": [
+                "#creedh > .rw:nth-child(3)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.93 (foreground color: #3d3d3d, background color: #000000, font size: 45.4pt (60.48px), font weight: bold). "
+            },
+            {
+              "target": [
+                "#creedh > .rw:nth-child(4)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.93 (foreground color: #3d3d3d, background color: #000000, font size: 45.4pt (60.48px), font weight: bold). "
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 52,
+          "targets": [
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(2)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                "#gateBadge > .ci-hall.on.cycle-item"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                "#headerBadge > .ci-hall.on.cycle-item"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                "#sndLabel"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": [
+                "#mnbLabel"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            }
+          ]
+        }
+      ],
+      "passes": 46
+    },
+    {
+      "state": "hero_menu_closed",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 79,
+          "targets": [
+            {
+              "target": [
+                "#headerBadge > .ci-date.on.cycle-item"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.77 (foreground color: #de122c, background color: #121212, font size: 15.0pt (20px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".bar-tix"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 11.3pt (15px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".hb-cta > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 12.0pt (16px), font weight: normal). E"
+            },
+            {
+              "target": [
+                "#creedh > .rw:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.93 (foreground color: #3d3d3d, background color: #000000, font size: 45.4pt (60.48px), font weight: bold). "
+            },
+            {
+              "target": [
+                "#creedh > .rw:nth-child(2)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.93 (foreground color: #3d3d3d, background color: #000000, font size: 45.4pt (60.48px), font weight: bold). "
+            },
+            {
+              "target": [
+                "#creedh > .rw:nth-child(3)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.93 (foreground color: #3d3d3d, background color: #000000, font size: 45.4pt (60.48px), font weight: bold). "
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 55,
+          "targets": [
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(2)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                "#sndLabel"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": [
+                "#mnbLabel"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": [
+                ".hb-date"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": [
+                ".hb-venue"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            }
+          ]
+        }
+      ],
+      "passes": 45
+    },
+    {
+      "state": "menu_open",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 78,
+          "targets": [
+            {
+              "target": [
+                ".bar-tix"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 11.3pt (15px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".hb-cta > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 12.0pt (16px), font weight: normal). E"
+            },
+            {
+              "target": [
+                "#creedh > .rw:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.93 (foreground color: #3d3d3d, background color: #000000, font size: 45.4pt (60.48px), font weight: bold). "
+            },
+            {
+              "target": [
+                "#creedh > .rw:nth-child(2)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.93 (foreground color: #3d3d3d, background color: #000000, font size: 45.4pt (60.48px), font weight: bold). "
+            },
+            {
+              "target": [
+                "#creedh > .rw:nth-child(3)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.93 (foreground color: #3d3d3d, background color: #000000, font size: 45.4pt (60.48px), font weight: bold). "
+            },
+            {
+              "target": [
+                "#creedh > .rw:nth-child(4)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.93 (foreground color: #3d3d3d, background color: #000000, font size: 45.4pt (60.48px), font weight: bold). "
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 53,
+          "targets": [
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(2)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                ".hb-date"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": [
+                ".hb-venue"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": [
+                ".hb-price"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": [
+                ".hb-price > strong"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            }
+          ]
+        }
+      ],
+      "passes": 46
+    },
+    {
+      "state": "creed",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 55,
+          "targets": [
+            {
+              "target": [
+                ".skip-link"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 12.8pt (17px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".bar-tix"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 11.3pt (15px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".hb-cta > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 12.0pt (16px), font weight: normal). E"
+            },
+            {
+              "target": [
+                "#turnCrossText > .rw:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.66 (foreground color: #4a2a2e, background color: #000000, font size: 34.6pt (46.08px), font weight: bold). "
+            },
+            {
+              "target": [
+                "#turnCrossText > .rw:nth-child(2)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.66 (foreground color: #4a2a2e, background color: #000000, font size: 34.6pt (46.08px), font weight: bold). "
+            },
+            {
+              "target": [
+                "#turnCrossText > .rw:nth-child(3)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.66 (foreground color: #4a2a2e, background color: #000000, font size: 34.6pt (46.08px), font weight: bold). "
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "tags": [
+            "cat.sensory-and-visual-cues",
+            "wcag22aa",
+            "wcag258"
+          ],
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 1,
+          "targets": [
+            {
+              "target": [
+                ".brand-mark"
+              ],
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 132px by 0.7px, should be at least 24px by 24px)\n  Target has insuffici"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 81,
+          "targets": [
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(2)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "#sndLabel"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": [
+                "#mnbLabel"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": [
+                ".hb-date"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                ".hb-venue"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        }
+      ],
+      "passes": 44
+    },
+    {
+      "state": "lineup",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 55,
+          "targets": [
+            {
+              "target": [
+                ".skip-link"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 12.8pt (17px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".bar-tix"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 11.3pt (15px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".hb-cta > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 12.0pt (16px), font weight: normal). E"
+            },
+            {
+              "target": [
+                "#turnCrossText > .rw:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.66 (foreground color: #4a2a2e, background color: #000000, font size: 34.6pt (46.08px), font weight: bold). "
+            },
+            {
+              "target": [
+                "#turnCrossText > .rw:nth-child(2)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.66 (foreground color: #4a2a2e, background color: #000000, font size: 34.6pt (46.08px), font weight: bold). "
+            },
+            {
+              "target": [
+                "#turnCrossText > .rw:nth-child(3)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.66 (foreground color: #4a2a2e, background color: #000000, font size: 34.6pt (46.08px), font weight: bold). "
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "tags": [
+            "cat.sensory-and-visual-cues",
+            "wcag22aa",
+            "wcag258"
+          ],
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 1,
+          "targets": [
+            {
+              "target": [
+                ".brand-mark"
+              ],
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 132px by 0.7px, should be at least 24px by 24px)\n  Target has insuffici"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 112,
+          "targets": [
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(2)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "#sndLabel"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": [
+                "#mnbLabel"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": [
+                ".hb-date"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                ".hb-venue"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        }
+      ],
+      "passes": 44
+    },
+    {
+      "state": "timetable",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 57,
+          "targets": [
+            {
+              "target": [
+                ".skip-link"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 12.8pt (17px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".bar-tix"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 11.3pt (15px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".hb-cta > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 12.0pt (16px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".artist-row:nth-child(6) > .artist-btn[data-cur=\"Play\"][type=\"button\"] > .artist-name > .artist-live"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.09 (foreground color: #de122c, background color: #120104, font size: 9.0pt (12px), font weight: bold). Expe"
+            },
+            {
+              "target": [
+                ".artist-row:nth-child(3) > .artist-btn[data-cur=\"Play\"][type=\"button\"] > .artist-name > .artist-live"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.09 (foreground color: #de122c, background color: #120104, font size: 9.0pt (12px), font weight: bold). Expe"
+            },
+            {
+              "target": [
+                "#turnCrossText > .rw:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.66 (foreground color: #4a2a2e, background color: #000000, font size: 34.6pt (46.08px), font weight: bold). "
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "tags": [
+            "cat.sensory-and-visual-cues",
+            "wcag22aa",
+            "wcag258"
+          ],
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 1,
+          "targets": [
+            {
+              "target": [
+                ".brand-mark"
+              ],
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 132px by 0.7px, should be at least 24px by 24px)\n  Target has insuffici"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 67,
+          "targets": [
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(2)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "#headerBadge > .ci-hall.on.cycle-item"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                "#sndLabel"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": [
+                "#mnbLabel"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": [
+                ".hb-date"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        }
+      ],
+      "passes": 44
+    },
+    {
+      "state": "turn",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 36,
+          "targets": [
+            {
+              "target": [
+                ".skip-link"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 12.8pt (17px), font weight: normal). E"
+            },
+            {
+              "target": [
+                "#headerBadge > .ci-date.cycle-item"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.77 (foreground color: #de122c, background color: #121212, font size: 15.0pt (20px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".bar-tix"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 11.3pt (15px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".hb-cta > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 12.0pt (16px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".artist-row:nth-child(6) > .artist-btn[data-cur=\"Play\"][type=\"button\"] > .artist-name > .artist-live"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.09 (foreground color: #de122c, background color: #120104, font size: 9.0pt (12px), font weight: bold). Expe"
+            },
+            {
+              "target": [
+                ".artist-row:nth-child(3) > .artist-btn[data-cur=\"Play\"][type=\"button\"] > .artist-name > .artist-live"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.09 (foreground color: #de122c, background color: #120104, font size: 9.0pt (12px), font weight: bold). Expe"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "tags": [
+            "cat.sensory-and-visual-cues",
+            "wcag22aa",
+            "wcag258"
+          ],
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 1,
+          "targets": [
+            {
+              "target": [
+                ".brand-mark"
+              ],
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 132px by 0.7px, should be at least 24px by 24px)\n  Target has insuffici"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 75,
+          "targets": [
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(2)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "#sndLabel"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": [
+                "#mnbLabel"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": [
+                ".hb-date"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                ".hb-venue"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        }
+      ],
+      "passes": 44
+    },
+    {
+      "state": "spread",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 21,
+          "targets": [
+            {
+              "target": [
+                ".skip-link"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 12.8pt (17px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".bar-tix"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 11.3pt (15px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".hb-cta > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 12.0pt (16px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".artist-row:nth-child(6) > .artist-btn[data-cur=\"Play\"][type=\"button\"] > .artist-name > .artist-live"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.09 (foreground color: #de122c, background color: #120104, font size: 9.0pt (12px), font weight: bold). Expe"
+            },
+            {
+              "target": [
+                ".artist-row:nth-child(3) > .artist-btn[data-cur=\"Play\"][type=\"button\"] > .artist-name > .artist-live"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.09 (foreground color: #de122c, background color: #120104, font size: 9.0pt (12px), font weight: bold). Expe"
+            },
+            {
+              "target": [
+                "#tixLead > .rw:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.93 (foreground color: #3d3d3d, background color: #000000, font size: 36.7pt (48.96px), font weight: normal)"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "tags": [
+            "cat.sensory-and-visual-cues",
+            "wcag22aa",
+            "wcag258"
+          ],
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 1,
+          "targets": [
+            {
+              "target": [
+                ".brand-mark"
+              ],
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 132px by 0.7px, should be at least 24px by 24px)\n  Target has insuffici"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 71,
+          "targets": [
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(2)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".hb-date"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                ".hb-venue"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                ".hb-price"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                ".hb-price > strong"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        }
+      ],
+      "passes": 44
+    },
+    {
+      "state": "stage",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 21,
+          "targets": [
+            {
+              "target": [
+                ".skip-link"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 12.8pt (17px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".bar-tix"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 11.3pt (15px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".hb-cta > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 12.0pt (16px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".artist-row:nth-child(6) > .artist-btn[data-cur=\"Play\"][type=\"button\"] > .artist-name > .artist-live"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.09 (foreground color: #de122c, background color: #120104, font size: 9.0pt (12px), font weight: bold). Expe"
+            },
+            {
+              "target": [
+                ".artist-row:nth-child(3) > .artist-btn[data-cur=\"Play\"][type=\"button\"] > .artist-name > .artist-live"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.09 (foreground color: #de122c, background color: #120104, font size: 9.0pt (12px), font weight: bold). Expe"
+            },
+            {
+              "target": [
+                "#tixLead > .rw:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.93 (foreground color: #3d3d3d, background color: #000000, font size: 36.7pt (48.96px), font weight: normal)"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "tags": [
+            "cat.sensory-and-visual-cues",
+            "wcag22aa",
+            "wcag258"
+          ],
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 1,
+          "targets": [
+            {
+              "target": [
+                ".brand-mark"
+              ],
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 132px by 0.7px, should be at least 24px by 24px)\n  Target has insuffici"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 51,
+          "targets": [
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(2)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "#sndLabel"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": [
+                "#mnbLabel"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": [
+                ".hb-date"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                ".hb-venue"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        }
+      ],
+      "passes": 44
+    },
+    {
+      "state": "hall",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 21,
+          "targets": [
+            {
+              "target": [
+                ".skip-link"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 12.8pt (17px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".bar-tix"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 11.3pt (15px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".hb-cta > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 12.0pt (16px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".artist-row:nth-child(6) > .artist-btn[data-cur=\"Play\"][type=\"button\"] > .artist-name > .artist-live"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.09 (foreground color: #de122c, background color: #120104, font size: 9.0pt (12px), font weight: bold). Expe"
+            },
+            {
+              "target": [
+                ".artist-row:nth-child(3) > .artist-btn[data-cur=\"Play\"][type=\"button\"] > .artist-name > .artist-live"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.09 (foreground color: #de122c, background color: #120104, font size: 9.0pt (12px), font weight: bold). Expe"
+            },
+            {
+              "target": [
+                "#tixLead > .rw:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.93 (foreground color: #3d3d3d, background color: #000000, font size: 36.7pt (48.96px), font weight: normal)"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "tags": [
+            "cat.sensory-and-visual-cues",
+            "wcag22aa",
+            "wcag258"
+          ],
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 1,
+          "targets": [
+            {
+              "target": [
+                ".brand-mark"
+              ],
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 132px by 0.7px, should be at least 24px by 24px)\n  Target has insuffici"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 49,
+          "targets": [
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(2)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".hb-date"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                ".hb-venue"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                ".hb-price"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                ".hb-price > strong"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        }
+      ],
+      "passes": 44
+    },
+    {
+      "state": "tickets",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 22,
+          "targets": [
+            {
+              "target": [
+                ".skip-link"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 12.8pt (17px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".bar-tix"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 11.3pt (15px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".hb-cta > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 12.0pt (16px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".artist-row:nth-child(6) > .artist-btn[data-cur=\"Play\"][type=\"button\"] > .artist-name > .artist-live"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.09 (foreground color: #de122c, background color: #120104, font size: 9.0pt (12px), font weight: bold). Expe"
+            },
+            {
+              "target": [
+                ".artist-row:nth-child(3) > .artist-btn[data-cur=\"Play\"][type=\"button\"] > .artist-name > .artist-live"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.09 (foreground color: #de122c, background color: #120104, font size: 9.0pt (12px), font weight: bold). Expe"
+            },
+            {
+              "target": [
+                ".strike-text"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.57 (foreground color: #555555, background color: #0f0f0f, font size: 67.0pt (89.28px), font weight: normal)"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "tags": [
+            "cat.sensory-and-visual-cues",
+            "wcag22aa",
+            "wcag258"
+          ],
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 1,
+          "targets": [
+            {
+              "target": [
+                ".brand-mark"
+              ],
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 132px by 0.7px, should be at least 24px by 24px)\n  Target has insuffici"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 68,
+          "targets": [
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(2)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".hb-date"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                ".hb-venue"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                ".hb-price"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                ".hb-price > strong"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        }
+      ],
+      "passes": 44
+    },
+    {
+      "state": "faq_closed",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 10,
+          "targets": [
+            {
+              "target": [
+                ".skip-link"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 12.8pt (17px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".bar-tix"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 11.3pt (15px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".hb-cta > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 12.0pt (16px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".artist-row:nth-child(6) > .artist-btn[data-cur=\"Play\"][type=\"button\"] > .artist-name > .artist-live"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.09 (foreground color: #de122c, background color: #120104, font size: 9.0pt (12px), font weight: bold). Expe"
+            },
+            {
+              "target": [
+                ".artist-row:nth-child(3) > .artist-btn[data-cur=\"Play\"][type=\"button\"] > .artist-name > .artist-live"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.09 (foreground color: #de122c, background color: #120104, font size: 9.0pt (12px), font weight: bold). Expe"
+            },
+            {
+              "target": [
+                ".pass-sold > .pass-body > .pass-desc"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.45 (foreground color: #6b6b6b, background color: #141414, font size: 12.0pt (16px), font weight: normal). E"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "tags": [
+            "cat.sensory-and-visual-cues",
+            "wcag22aa",
+            "wcag258"
+          ],
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 3,
+          "targets": [
+            {
+              "target": [
+                ".brand-mark"
+              ],
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 132px by 0.7px, should be at least 24px by 24px)\n  Target has insuffici"
+            },
+            {
+              "target": [
+                ".fc-links > a[href$=\"#tickets\"][data-go=\"tickets\"]"
+              ],
+              "summary": "Fix any of the following:\n  Target has insufficient size (326.8px by 22.5px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickab"
+            },
+            {
+              "target": [
+                ".fc-links > a[href$=\"#faq\"][data-go=\"faq\"]"
+              ],
+              "summary": "Fix any of the following:\n  Target has insufficient size (326.8px by 22.5px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickab"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "tags": [
+            "cat.aria",
+            "wcag2a",
+            "wcag412",
+            "EN-301-549",
+            "EN-9.4.1.2"
+          ],
+          "help": "Elements must only use permitted ARIA attributes",
+          "nodes": 1,
+          "targets": [
+            {
+              "target": [
+                ".fm"
+              ],
+              "summary": "Fix all of the following:\n  aria-label attribute is not well supported on a div with no valid role attribute."
+            }
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 86,
+          "targets": [
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(2)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "#headerBadge > .ci-hall.on.cycle-item"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                ".hb-date"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                ".hb-venue"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                ".hb-price"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        }
+      ],
+      "passes": 46
+    },
+    {
+      "state": "footer",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 10,
+          "targets": [
+            {
+              "target": [
+                ".skip-link"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 12.8pt (17px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".bar-tix"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 11.3pt (15px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".hb-cta > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 12.0pt (16px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".artist-row:nth-child(6) > .artist-btn[data-cur=\"Play\"][type=\"button\"] > .artist-name > .artist-live"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.09 (foreground color: #de122c, background color: #120104, font size: 9.0pt (12px), font weight: bold). Expe"
+            },
+            {
+              "target": [
+                ".artist-row:nth-child(3) > .artist-btn[data-cur=\"Play\"][type=\"button\"] > .artist-name > .artist-live"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.09 (foreground color: #de122c, background color: #120104, font size: 9.0pt (12px), font weight: bold). Expe"
+            },
+            {
+              "target": [
+                ".pass-sold > .pass-body > .pass-desc"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.45 (foreground color: #6b6b6b, background color: #141414, font size: 12.0pt (16px), font weight: normal). E"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "tags": [
+            "cat.sensory-and-visual-cues",
+            "wcag22aa",
+            "wcag258"
+          ],
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 1,
+          "targets": [
+            {
+              "target": [
+                ".brand-mark"
+              ],
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 132px by 0.7px, should be at least 24px by 24px)\n  Target has insuffici"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "tags": [
+            "cat.aria",
+            "wcag2a",
+            "wcag412",
+            "EN-301-549",
+            "EN-9.4.1.2"
+          ],
+          "help": "Elements must only use permitted ARIA attributes",
+          "nodes": 1,
+          "targets": [
+            {
+              "target": [
+                ".fm"
+              ],
+              "summary": "Fix all of the following:\n  aria-label attribute is not well supported on a div with no valid role attribute."
+            }
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 88,
+          "targets": [
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(2)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "#headerBadge > .ci-hall.on.cycle-item"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                "#sndLabel"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": [
+                "#mnbLabel"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": [
+                ".hb-date"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        }
+      ],
+      "passes": 46
+    },
+    {
+      "state": "faq_expanded",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 10,
+          "targets": [
+            {
+              "target": [
+                "#headerBadge > .ci-date.on.cycle-item"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.77 (foreground color: #de122c, background color: #121212, font size: 15.0pt (20px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".bar-tix"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 11.3pt (15px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".hb-cta > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 12.0pt (16px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".artist-row:nth-child(6) > .artist-btn[data-cur=\"Play\"][type=\"button\"] > .artist-name > .artist-live"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.09 (foreground color: #de122c, background color: #120104, font size: 9.0pt (12px), font weight: bold). Expe"
+            },
+            {
+              "target": [
+                ".artist-row:nth-child(3) > .artist-btn[data-cur=\"Play\"][type=\"button\"] > .artist-name > .artist-live"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.09 (foreground color: #de122c, background color: #120104, font size: 9.0pt (12px), font weight: bold). Expe"
+            },
+            {
+              "target": [
+                ".pass-sold > .pass-body > .pass-desc"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.45 (foreground color: #6b6b6b, background color: #141414, font size: 12.0pt (16px), font weight: normal). E"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "tags": [
+            "cat.aria",
+            "wcag2a",
+            "wcag412",
+            "EN-301-549",
+            "EN-9.4.1.2"
+          ],
+          "help": "Elements must only use permitted ARIA attributes",
+          "nodes": 1,
+          "targets": [
+            {
+              "target": [
+                ".fm"
+              ],
+              "summary": "Fix all of the following:\n  aria-label attribute is not well supported on a div with no valid role attribute."
+            }
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 86,
+          "targets": [
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(2)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".hb-date"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                ".hb-venue"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                ".hb-price"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                ".hb-price > strong"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        }
+      ],
+      "passes": 47
+    },
+    {
+      "state": "sticker_back_face",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 40,
+          "targets": [
+            {
+              "target": [
+                "#headerBadge > .ci-date.cycle-item"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.77 (foreground color: #de122c, background color: #121212, font size: 15.0pt (20px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".bar-tix"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 11.3pt (15px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".hb-cta > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 12.0pt (16px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".artist-row:nth-child(6) > .artist-btn[data-cur=\"Play\"][type=\"button\"] > .artist-name > .artist-live"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.09 (foreground color: #de122c, background color: #120104, font size: 9.0pt (12px), font weight: bold). Expe"
+            },
+            {
+              "target": [
+                ".artist-row:nth-child(3) > .artist-btn[data-cur=\"Play\"][type=\"button\"] > .artist-name > .artist-live"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.09 (foreground color: #de122c, background color: #120104, font size: 9.0pt (12px), font weight: bold). Expe"
+            },
+            {
+              "target": [
+                "#ruleCopy > .rw:nth-child(6)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.93 (foreground color: #3d3d3d, background color: #000000, font size: 21.0pt (28px), font weight: normal). E"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 71,
+          "targets": [
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(2)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".hb-date"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                ".hb-venue"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                ".hb-price"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                ".hb-price > strong"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        }
+      ],
+      "passes": 45
+    },
+    {
+      "state": "reduced_motion",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 13,
+          "targets": [
+            {
+              "target": [
+                ".bar-tix"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 11.3pt (15px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".hb-cta > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.22 (foreground color: #000000, background color: #de122c, font size: 12.0pt (16px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".artist-row:nth-child(6) > .artist-btn[data-cur=\"Play\"][type=\"button\"] > .artist-name > .artist-live"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.09 (foreground color: #de122c, background color: #120104, font size: 9.0pt (12px), font weight: bold). Expe"
+            },
+            {
+              "target": [
+                ".artist-row:nth-child(3) > .artist-btn[data-cur=\"Play\"][type=\"button\"] > .artist-name > .artist-live"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.09 (foreground color: #de122c, background color: #120104, font size: 9.0pt (12px), font weight: bold). Expe"
+            },
+            {
+              "target": [
+                ".pass-sold > .pass-body > .pass-desc"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.45 (foreground color: #6b6b6b, background color: #141414, font size: 12.0pt (16px), font weight: normal). E"
+            },
+            {
+              "target": [
+                ".pass-sold > .pass-body > .pass-action > .pass-plq"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.75 (foreground color: #111111, background color: #6f6f6f, font size: 10.5pt (14px), font weight: normal). E"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "tags": [
+            "cat.aria",
+            "wcag2a",
+            "wcag412",
+            "EN-301-549",
+            "EN-9.4.1.2"
+          ],
+          "help": "Elements must only use permitted ARIA attributes",
+          "nodes": 1,
+          "targets": [
+            {
+              "target": [
+                ".fm"
+              ],
+              "summary": "Fix all of the following:\n  aria-label attribute is not well supported on a div with no valid role attribute."
+            }
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 94,
+          "targets": [
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                ".hero-wordmark > span:nth-child(2)"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                "#sndLabel"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": [
+                "#mnbLabel"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": [
+                ".hb-date"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": [
+                ".hb-venue"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            }
+          ]
+        }
+      ],
+      "passes": 47
+    }
+  ],
+  "axtree_summary": {
+    "totalNodes": 1347,
+    "landmarks": {
+      "banner": 1,
+      "navigation": 0,
+      "main": 1,
+      "contentinfo": 0,
+      "region": 10,
+      "dialog": 0,
+      "heading": 12,
+      "button": 29,
+      "link": 4,
+      "image": 9,
+      "textbox": 1
+    }
+  },
+  "keyboard": {
+    "menu_escape_focus": "mnb",
+    "skip_link_visible": true,
+    "faq_expanded": "true",
+    "smk_pressed": "true"
+  },
+  "viewports": [
+    {
+      "vp": "1920x1080",
+      "sw": 1920,
+      "iw": 1920,
+      "overflowX": false
+    },
+    {
+      "vp": "1916x1046",
+      "sw": 1916,
+      "iw": 1916,
+      "overflowX": false
+    },
+    {
+      "vp": "1440x900",
+      "sw": 1440,
+      "iw": 1440,
+      "overflowX": false
+    },
+    {
+      "vp": "1280x720",
+      "sw": 1280,
+      "iw": 1280,
+      "overflowX": false
+    },
+    {
+      "vp": "1024x768",
+      "sw": 1024,
+      "iw": 1024,
+      "overflowX": false
+    },
+    {
+      "vp": "768x1024",
+      "sw": 768,
+      "iw": 768,
+      "overflowX": false
+    },
+    {
+      "vp": "430x932",
+      "sw": 430,
+      "iw": 430,
+      "overflowX": false
+    },
+    {
+      "vp": "390x844",
+      "sw": 390,
+      "iw": 390,
+      "overflowX": false
+    },
+    {
+      "vp": "360x800",
+      "sw": 360,
+      "iw": 360,
+      "overflowX": false
+    }
+  ],
+  "errors": {
+    "console": [],
+    "page": [],
+    "net": []
+  },
+  "reduced_motion": {
+    "matches": true,
+    "scrollBehavior": "auto",
+    "footPos": "relative"
+  }
+}
