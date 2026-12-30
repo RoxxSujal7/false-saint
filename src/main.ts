@@ -943,6 +943,7 @@ function boot(): void {
   // Custom desktop cursor (composited translate3d + label pill + idle breathe)
   let idleTimer: number | null = null;
   let onCursorMove: ((e: PointerEvent) => void) | null = null;
+  let onCursorScroll: (() => void) | null = null;
   let hideCursor: (() => void) | null = null;
   if (curEl && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     document.body.classList.add('cc');
@@ -956,14 +957,7 @@ function boot(): void {
         ? `translate3d(${curX + ox}px, ${curY + oy}px, 0)`
         : `translate3d(${curX}px, ${curY}px, 0) translate(-50%, -50%)`;
     };
-    onCursorMove = (e: PointerEvent) => {
-      curX = e.clientX;
-      curY = e.clientY;
-      document.body.classList.remove('cidle');
-      if (idleTimer !== null) window.clearTimeout(idleTimer);
-      idleTimer = window.setTimeout(() => document.body.classList.add('cidle'), 1200);
-
-      const target = e.target as HTMLElement | null;
+    const syncCursorFromTarget = (target: Element | null) => {
       const onGateSound = Boolean(target?.closest('#gs') && gate && !gate.classList.contains('gone') && !gate.classList.contains('closing'));
       if (onGateSound) document.body.dataset.gh = 's';
       else delete document.body.dataset.gh;
@@ -979,6 +973,18 @@ function boot(): void {
       }
       applyCursorPos();
     };
+    onCursorMove = (e: PointerEvent) => {
+      curX = e.clientX;
+      curY = e.clientY;
+      document.body.classList.remove('cidle');
+      if (idleTimer !== null) window.clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(() => document.body.classList.add('cidle'), 1200);
+      syncCursorFromTarget(e.target as Element | null);
+    };
+    onCursorScroll = () => {
+      if (curX < 0 || curY < 0) return;
+      syncCursorFromTarget(document.elementFromPoint(curX, curY));
+    };
     hideCursor = () => {
       clearCursorState();
       curX = -99;
@@ -988,7 +994,7 @@ function boot(): void {
     window.addEventListener('pointermove', onCursorMove);
     document.documentElement.addEventListener('mouseleave', hideCursor);
     window.addEventListener('blur', hideCursor);
-    window.addEventListener('scroll', clearCursorState, { passive: true });
+    window.addEventListener('scroll', onCursorScroll, { passive: true });
   }
 
   window.addEventListener('pagehide', (e) => {
@@ -1009,8 +1015,8 @@ function boot(): void {
     if (hideCursor) {
       document.documentElement.removeEventListener('mouseleave', hideCursor);
       window.removeEventListener('blur', hideCursor);
-      window.removeEventListener('scroll', clearCursorState);
     }
+    if (onCursorScroll) window.removeEventListener('scroll', onCursorScroll);
     saintStage?.dispose();
     crossStage?.dispose();
     markStage?.dispose();

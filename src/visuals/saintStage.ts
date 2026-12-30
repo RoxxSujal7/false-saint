@@ -748,6 +748,7 @@ export class SaintStage {
   }
 
   public startHeroIntro(): void {
+    if (this.heroIntroStart !== null) return;
     this.heroIntroStart = performance.now() / 1000;
   }
 

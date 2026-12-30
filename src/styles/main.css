@@ -923,6 +923,7 @@ footer {
 
 body.gate-lock .hero-bottom {
   opacity: 0;
+  transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1432,7 +1433,7 @@ body.gate-lock .hero-bottom {
    8. THE TURN — 3D CROSS CENTERPIECE
    ============================================================================ */
 #turn {
-  height: 280vh;
+  height: 320vh;
   position: relative;
   background: #000;
 }
