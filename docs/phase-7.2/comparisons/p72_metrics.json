@@ -1,0 +1,37 @@
+[
+  {
+    "pix_sim": 91.2,
+    "ssim": 17.5,
+    "color_hist": 92.2,
+    "pair": "turn_matched_morph_f1440",
+    "imgdiff_layout": 26.2
+  },
+  {
+    "pix_sim": 90.5,
+    "ssim": 18.7,
+    "color_hist": 89.1,
+    "pair": "turn_matched_emerge_f1470",
+    "imgdiff_layout": 36.5
+  },
+  {
+    "pix_sim": 92.8,
+    "ssim": 10.4,
+    "color_hist": 99.5,
+    "pair": "turn_matched_saint_f1410",
+    "imgdiff_layout": 32.1
+  },
+  {
+    "pix_sim": 88.1,
+    "ssim": 10.2,
+    "color_hist": 96.5,
+    "pair": "creed_exit_f0878",
+    "imgdiff_layout": 45.9
+  },
+  {
+    "pix_sim": 95.0,
+    "ssim": 28.8,
+    "color_hist": 98.1,
+    "pair": "lineup_idle_f0935",
+    "imgdiff_layout": 31.0
+  }
+]
