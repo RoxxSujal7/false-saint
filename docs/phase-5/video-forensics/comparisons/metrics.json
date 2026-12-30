@@ -1,0 +1,83 @@
+[
+  {
+    "section": "hero",
+    "ref": "04_hero_settled_10s_f0300.jpg",
+    "local": "p5v-final-hero.png",
+    "pix_sim": 88.6,
+    "ssim": 58.9,
+    "color_hist": 95.4,
+    "imgdiff": null
+  },
+  {
+    "section": "timetable",
+    "ref": "14_timetable_spray_40s_f1200.jpg",
+    "local": "p5v-final-timetable.png",
+    "pix_sim": 78.5,
+    "ssim": 0.1,
+    "color_hist": 91.0,
+    "imgdiff": null
+  },
+  {
+    "section": "turn",
+    "ref": "18_turn_cross_sharp_50s_f1500.jpg",
+    "local": "p5v-final-turn.png",
+    "pix_sim": 89.9,
+    "ssim": 24.6,
+    "color_hist": 93.5,
+    "imgdiff": null
+  },
+  {
+    "section": "stage_face",
+    "ref": "23_stage_face_lit_62s_f1860.jpg",
+    "local": "p5v-after-stage-face.png",
+    "pix_sim": 88.1,
+    "ssim": 31.2,
+    "color_hist": 96.9,
+    "imgdiff": null
+  },
+  {
+    "section": "stage_cross",
+    "ref": "24_stage_cross_mid_65s_f1950.jpg",
+    "local": "p5v-final-stage-cross.png",
+    "pix_sim": 89.4,
+    "ssim": 31.7,
+    "color_hist": 98.2,
+    "imgdiff": null
+  },
+  {
+    "section": "hall_now",
+    "ref": "31_hall_now_front_74s_f2220.jpg",
+    "local": "p5v-after-hall-now-clicked.png",
+    "pix_sim": 96.3,
+    "ssim": 24.3,
+    "color_hist": 100.0,
+    "imgdiff": null
+  },
+  {
+    "section": "tickets",
+    "ref": "33_tickets_mid_76s_f2285.jpg",
+    "local": "p5v-after-tickets.png",
+    "pix_sim": 85.5,
+    "ssim": 18.1,
+    "color_hist": 94.4,
+    "imgdiff": null
+  },
+  {
+    "section": "faq",
+    "ref": "34_tickets_spray_77s_f2310.jpg",
+    "local": "p5v-after-faq.png",
+    "pix_sim": 78.2,
+    "ssim": -8.0,
+    "color_hist": 94.6,
+    "imgdiff": null
+  },
+  {
+    "section": "menu",
+    "ref": "38_menu_timetable_85s_f2550.jpg",
+    "local": "p5v-after-menu.png",
+    "pix_sim": 93.8,
+    "ssim": 35.2,
+    "color_hist": 99.9,
+    "imgdiff": null
+  }
+]
