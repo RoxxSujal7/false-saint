@@ -125,16 +125,16 @@ export class SaintStage {
       const ambient = new THREE.AmbientLight(0x090004, 0.14);
       scene.add(ambient);
 
-      const keyLight = new THREE.DirectionalLight(0xe8003f, 2.2);
-      keyLight.position.set(6.2, 1.5, 1.1);
+      const keyLight = new THREE.DirectionalLight(0xf01850, 1.5);
+      keyLight.position.set(6.0, 2.4, 0.9);
       scene.add(keyLight);
 
-      // Cool magenta-rose edge rim highlighting right wing & collarbone
-      const wingWhiteLight = new THREE.DirectionalLight(0xff5c90, 0.62);
-      wingWhiteLight.position.set(5.6, 3.2, 0.8);
+      // Cool magenta-rose edge rim highlighting crown, hair part & right wing
+      const wingWhiteLight = new THREE.DirectionalLight(0xff7aa8, 0.85);
+      wingWhiteLight.position.set(3.2, 4.6, 1.2);
       scene.add(wingWhiteLight);
 
-      const rimLight = new THREE.PointLight(0xf2084d, 19, 18, 1.4);
+      const rimLight = new THREE.PointLight(0xf2084d, 16, 18, 1.4);
       rimLight.position.set(2.5, 1.4, 1.8);
       scene.add(rimLight);
 
@@ -142,9 +142,14 @@ export class SaintStage {
       backLight.position.set(1.8, 1.9, -2.4);
       scene.add(backLight);
 
-      const coolFill = new THREE.DirectionalLight(0x120007, 0.16);
+      const coolFill = new THREE.DirectionalLight(0x120007, 0.14);
       coolFill.position.set(-4.2, -0.4, 2.0);
       scene.add(coolFill);
+
+      // Tight short-range rose-white rim light on viewer-left collarbone/shoulder (preserves velvety dark left cheek)
+      const leftShoulderRim = new THREE.PointLight(0xff7ca8, 9.5, 3.8, 2.0);
+      leftShoulderRim.position.set(-1.55, -1.25, 1.15);
+      scene.add(leftShoulderRim);
 
       // Soft radial halo sits on #hero CSS background (behind white wordmark) so #gl never dims "False Saint"
       const haloMat = null;
@@ -184,14 +189,14 @@ export class SaintStage {
             float core = exp(-dot((p - vec2(-0.10, 0.12)) * vec2(2.1, 2.7), (p - vec2(-0.10, 0.12)) * vec2(2.1, 2.7)));
             float scanPhase = uReduced > 0.5 ? 0.0 : uTime * 1.4;
             float scan = 0.90 + 0.10 * sin(p.y * 120.0 + scanPhase);
-            // Subtle crimson halftone dot patch behind right wordmark / wing (matches f0300, af-live-04)
-            vec2 htCell = fract(vUv * vec2(58.0, 44.0)) - 0.5;
-            float htDot = 1.0 - smoothstep(0.16, 0.30, length(htCell));
-            float htZone = exp(-dot((p - vec2(0.18, -0.02)) * vec2(2.4, 2.1), (p - vec2(0.18, -0.02)) * vec2(2.4, 2.1)));
-            float htGlow = htDot * htZone * 0.24 * (0.75 + 0.25 * sin(uTime * 0.7));
+            // Subtle crimson halftone dot patch tucked tightly behind S/a of "Saint" (matches p83/p84 live)
+            vec2 htCell = fract(vUv * vec2(74.0, 56.0)) - 0.5;
+            float htDot = 1.0 - smoothstep(0.14, 0.28, length(htCell));
+            float htZone = exp(-dot((p - vec2(0.06, -0.06)) * vec2(4.0, 3.6), (p - vec2(0.06, -0.06)) * vec2(4.0, 3.6)));
+            float htGlow = htDot * htZone * 0.18 * (0.78 + 0.22 * sin(uTime * 0.7));
             float shimmer = 0.90 + 0.10 * sin(p.y * 12.0 + uTime * 0.55);
-            float glow = ((outer * 0.48 + core * 0.56) * shimmer * scan + htGlow) * (0.56 + uEnergy * 0.40) * uAlpha;
-            vec3 col = mix(vec3(0.92, 0.02, 0.26), vec3(1.0, 0.34, 0.62), clamp(core * 0.72, 0.0, 1.0));
+            float glow = ((outer * 0.44 + core * 0.46) * shimmer * scan + htGlow) * (0.52 + uEnergy * 0.36) * uAlpha;
+            vec3 col = mix(vec3(0.92, 0.08, 0.32), vec3(1.0, 0.42, 0.68), clamp(core * 0.72, 0.0, 1.0));
             gl_FragColor = vec4(col * glow, clamp(glow, 0.0, 1.0));
           }
         `,
@@ -665,8 +670,8 @@ export class SaintStage {
           float lead = mix(0.34, 0.75, uReveal);
           float mask = 1.0 - smoothstep(lead - 0.025, lead + 0.008, vUv.x);
           float tip = exp(-pow((vUv.x - lead) * 42.0, 2.0)) * smoothstep(0.01, 0.08, uReveal) * (1.0 - smoothstep(0.94, 1.0, uReveal));
-          vec3 col = mix(vec3(0.94, 0.86, 0.90), vec3(1.0, 0.92, 0.96), clamp(tip * 1.4, 0.0, 1.0));
-          float a = g.a * mask * uOpacity * 0.90;
+          vec3 col = mix(vec3(0.96, 0.90, 0.94), vec3(1.0, 0.95, 0.98), clamp(tip * 1.4, 0.0, 1.0));
+          float a = g.a * mask * uOpacity * 0.96;
           if (a < 0.02) discard;
           gl_FragColor = vec4(col * (0.98 + tip * 0.58), a);
         }
@@ -730,8 +735,8 @@ export class SaintStage {
         }
       `,
     });
-    const glowMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.45, 0.78), glowMat);
-    glowMesh.position.set(0.18, -1.28, 0.82);
+    const glowMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.35, 0.72), glowMat);
+    glowMesh.position.set(0.14, -1.16, 0.82);
     glowMesh.renderOrder = 4;
     parent.add(glowMesh);
     this.graffitiGlowMesh = glowMesh;
@@ -827,9 +832,12 @@ export class SaintStage {
         this.embers.rotation.y = this.reducedMotion ? 0 : timeSec * 0.028;
       }
 
-      // Hero centered -> Creed high-right silhouette (procedural approximation of proprietary profile turn) -> Lineup pulls inward
+      // Hero centered (subtle higher/larger Hero-only lift matching live cy=372) -> Creed high-right silhouette -> Lineup pulls inward
+      const isTabletPortrait = w <= 820 && !isMobile;
+      const heroLift = (1 - easedShift) * (isMobile ? 0.22 : isTabletPortrait ? 0.62 : 0.24);
+      const heroScaleBoost = (1 - easedShift) * (isMobile ? 0.0 : isTabletPortrait ? -0.10 : 0.07);
       const targetX = easedShift * (isMobile ? 0.55 : 2.80) - lineupEnter * (isMobile ? 0.0 : 0.42);
-      const targetY = (isMobile ? 0.42 : 0.08) - easedShift * (isMobile ? 0.16 : 0.44) + lineupEnter * (isMobile ? 0.0 : 0.24);
+      const targetY = (isMobile ? 0.42 : 0.08) + heroLift - easedShift * (isMobile ? 0.16 : 0.44) + lineupEnter * (isMobile ? 0.0 : 0.24);
       const targetRotY = -0.05 - easedShift * 0.89 + lineupEnter * (isMobile ? 0.0 : 0.24) + this.pointerX * 0.08 + (this.reducedMotion ? 0 : Math.sin(timeSec * 0.4) * 0.025);
       const targetRotX = 0.045 + this.pointerY * 0.04 + easedShift * 0.04;
 
@@ -837,19 +845,19 @@ export class SaintStage {
       this.saintGroup.position.y = targetY;
       this.saintGroup.rotation.y = targetRotY;
       this.saintGroup.rotation.x = targetRotX;
-      this.saintGroup.scale.setScalar((isMobile ? 0.86 : 1.03) + easedShift * 0.20 - lineupEnter * (isMobile ? 0.0 : 0.24) + energy * 0.03);
+      this.saintGroup.scale.setScalar((isMobile ? 0.86 : 1.03) + heroScaleBoost + easedShift * 0.20 - lineupEnter * (isMobile ? 0.0 : 0.24) + energy * 0.03);
 
       // Dramatic Hero chiaroscuro -> deep velvety black + crimson-magenta rim profile in Creed -> subtle red glow behind Lineup
       const creedDark = Math.max(0.03, 1 - easedShift * 0.96);
       const lineupDim = 1 - lineupEnter * 0.36;
       if (this.keyLight) {
-        this.keyLight.intensity = (1.55 + energy * 2.6 + breath * 0.18) * creedDark * lineupDim * alpha;
+        this.keyLight.intensity = (1.08 + energy * 2.1 + breath * 0.16) * creedDark * lineupDim * alpha;
       }
       if (this.wingWhiteLight) {
-        this.wingWhiteLight.intensity = (0.62 + energy * 0.48) * Math.max(0, 1 - easedShift * 1.25) * alpha;
+        this.wingWhiteLight.intensity = (0.85 + energy * 0.48) * Math.max(0, 1 - easedShift * 1.25) * alpha;
       }
       if (this.rimLight) {
-        this.rimLight.intensity = (16 + energy * 22) * (0.24 + 0.76 * creedDark) * lineupDim * alpha;
+        this.rimLight.intensity = (13.5 + energy * 20) * (0.24 + 0.76 * creedDark) * lineupDim * alpha;
         this.rimLight.position.x = 2.4 + Math.sin(timeSec * 0.75) * 0.38;
       }
       if (this.backLight) {
@@ -878,7 +886,7 @@ export class SaintStage {
         this.graffitiOverlayMat.uniforms.uOpacity.value = grafAlpha;
       }
       if (this.graffitiGlowMesh && this.graffitiGlowMesh.material instanceof THREE.ShaderMaterial) {
-        this.graffitiGlowMesh.material.uniforms.uOpacity.value = (0.48 + energy * 0.24) * grafAlpha;
+        this.graffitiGlowMesh.material.uniforms.uOpacity.value = (0.62 + energy * 0.24) * grafAlpha;
         this.graffitiGlowMesh.material.uniforms.uReveal.value = paintReveal;
       }
 

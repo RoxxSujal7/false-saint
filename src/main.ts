@@ -52,7 +52,7 @@ interface WordGroup {
 const STICKY_REVEAL_RANGES: Record<string, { sectionId: string; start: number; end: number }> = {
   creedh: { sectionId: 'creed', start: 0.0, end: 0.78 },
   turnCrossText: { sectionId: 'turn', start: 0.36, end: 0.90 },
-  stageTitle: { sectionId: 'stage', start: 0.0, end: 0.42 },
+  stageTitle: { sectionId: 'stage', start: -0.25, end: 0.05 },
 };
 
 function splitRevealWords(): WordGroup[] {
@@ -997,8 +997,8 @@ function boot(): void {
       const sp = sectionProgress(stageSec);
       const stageStickEl = stageSec?.querySelector<HTMLElement>('.stage-stick');
       if (stageStickEl) {
-        const dk = reducedMotionQuery.matches ? 0 : Math.max(0, Math.min(0.88, ((sp - 0.45) / 0.55) * 0.88));
-        const stagePy = reducedMotionQuery.matches ? 0 : 4.0 - sp * 8.5;
+        const dk = reducedMotionQuery.matches ? 0 : Math.max(0, Math.min(0.92, ((sp - 0.45) / 0.55) * 0.92));
+        const stagePy = reducedMotionQuery.matches ? 0 : 4.5 - sp * 9.0;
         stageStickEl.style.setProperty('--stage-dk', dk.toFixed(3));
         stageStickEl.style.setProperty('--stage-py', `${stagePy.toFixed(2)}vh`);
       }
@@ -1020,9 +1020,10 @@ function boot(): void {
         ttPanelEl.style.setProperty('--tt-op', '1');
       } else {
         const nr = nights2Sec.getBoundingClientRect();
-        const exitT = Math.max(0, Math.min(1, (-nr.top) / Math.max(1, nr.height)));
-        ttPanelEl.style.setProperty('--tpy', `${(-exitT * 2.4).toFixed(2)}%`);
-        ttPanelEl.style.setProperty('--tt-op', (exitT > 0.55 ? Math.max(0.18, 1 - (exitT - 0.55) / 0.45) : 1).toFixed(2));
+        const ttNorm = Math.max(-1, Math.min(1, -nr.top / Math.max(1, nr.height * 0.78)));
+        const ttExit = Math.max(0, Math.min(1, (-nr.top - nr.height * 0.28) / Math.max(1, nr.height * 0.50)));
+        ttPanelEl.style.setProperty('--tpy', `${(ttNorm * 7.8).toFixed(2)}%`);
+        ttPanelEl.style.setProperty('--tt-op', (1 - ttExit).toFixed(2));
       }
     }
 
@@ -1032,7 +1033,7 @@ function boot(): void {
         const r = imgEl.getBoundingClientRect();
         if (r.bottom < -100 || r.top > vh + 100) continue;
         const norm = (r.top + r.height * 0.5 - vh * 0.5) / vh;
-        const pp = Math.max(-4.5, Math.min(4.5, norm * 4.5));
+        const pp = Math.max(-6.6, Math.min(6.6, -norm * 9.0));
         imgEl.style.setProperty('--pp', `${pp.toFixed(2)}%`);
       }
     }
