@@ -1,0 +1,793 @@
+{
+  "live": {
+    "name": "live",
+    "geom": {
+      "scrollHeight": 21085,
+      "sections": {
+        "hero": {
+          "docTop": 0,
+          "offsetTop": 0,
+          "offsetHeight": 1046,
+          "rectH": 1046,
+          "height": "1046px",
+          "minHeight": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "position": "relative",
+          "overflow": "hidden",
+          "zIndex": "auto"
+        },
+        "creed": {
+          "docTop": 1046,
+          "offsetTop": 1046,
+          "offsetHeight": 2510,
+          "rectH": 2510,
+          "height": "2510.39px",
+          "minHeight": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "position": "relative",
+          "overflow": "visible",
+          "zIndex": "auto"
+        },
+        "lineup": {
+          "docTop": 3556,
+          "offsetTop": 3556,
+          "offsetHeight": 1615,
+          "rectH": 1615,
+          "height": "1614.72px",
+          "minHeight": "0px",
+          "paddingTop": "146.44px",
+          "paddingBottom": "107.08px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "position": "relative",
+          "overflow": "visible",
+          "zIndex": "auto"
+        },
+        "nights2": {
+          "docTop": 5171,
+          "offsetTop": 5171,
+          "offsetHeight": 1092,
+          "rectH": 1092,
+          "height": "1092.31px",
+          "minHeight": "0px",
+          "paddingTop": "20.92px",
+          "paddingBottom": "104.6px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "position": "relative",
+          "overflow": "visible",
+          "zIndex": "auto"
+        },
+        "turn": {
+          "docTop": 6263,
+          "offsetTop": 6263,
+          "offsetHeight": 3347,
+          "rectH": 3347,
+          "height": "3347.19px",
+          "minHeight": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "position": "relative",
+          "overflow": "visible",
+          "zIndex": "auto"
+        },
+        "spread": {
+          "docTop": 9611,
+          "offsetTop": 9611,
+          "offsetHeight": 2893,
+          "rectH": 2893,
+          "height": "2893.36px",
+          "minHeight": "0px",
+          "paddingTop": "104.6px",
+          "paddingBottom": "96px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "position": "relative",
+          "overflow": "visible",
+          "zIndex": "auto"
+        },
+        "stage": {
+          "docTop": 12504,
+          "offsetTop": 0,
+          "offsetHeight": 1046,
+          "rectH": 1046,
+          "height": "1046px",
+          "minHeight": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "position": "sticky",
+          "overflow": "hidden",
+          "zIndex": "1"
+        },
+        "hall": {
+          "docTop": 15119,
+          "offsetTop": 15119,
+          "offsetHeight": 3401,
+          "rectH": 3401,
+          "height": "3401.41px",
+          "minHeight": "0px",
+          "paddingTop": "146.44px",
+          "paddingBottom": "41.84px",
+          "marginTop": "-1046px",
+          "marginBottom": "0px",
+          "position": "relative",
+          "overflow": "visible",
+          "zIndex": "2"
+        },
+        "tickets": {
+          "docTop": 18520,
+          "offsetTop": 18520,
+          "offsetHeight": 1221,
+          "rectH": 1221,
+          "height": "1221.28px",
+          "minHeight": "0px",
+          "paddingTop": "104.6px",
+          "paddingBottom": "95px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "position": "relative",
+          "overflow": "visible",
+          "zIndex": "auto"
+        },
+        "faq": {
+          "docTop": 19742,
+          "offsetTop": 19742,
+          "offsetHeight": 298,
+          "rectH": 298,
+          "height": "297.516px",
+          "minHeight": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "125.52px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "position": "relative",
+          "overflow": "visible",
+          "zIndex": "auto"
+        },
+        "foot": {
+          "docTop": 0,
+          "offsetTop": 0,
+          "offsetHeight": 1046,
+          "rectH": 1046,
+          "height": "1046px",
+          "minHeight": "0px",
+          "paddingTop": "118px",
+          "paddingBottom": "26px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "position": "sticky",
+          "overflow": "hidden",
+          "zIndex": "0"
+        }
+      },
+      "extra": {
+        "lineupRow": {
+          "h": 85,
+          "pt": "0px",
+          "pb": "0px",
+          "mb": "0px",
+          "cls": "row"
+        },
+        "lineupH2": {
+          "fs": "54px",
+          "h": 55,
+          "mb": "0px"
+        },
+        "lineupNight": {
+          "mt": "0px",
+          "mb": "110px",
+          "h": 473,
+          "cls": "night"
+        },
+        "hallChildren": [
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "shd",
+            "h": 147,
+            "mt": "0px",
+            "pt": "0px",
+            "pb": "0px"
+          },
+          {
+            "tag": "DIV",
+            "id": "hlw",
+            "cls": "hlw",
+            "h": 3010,
+            "mt": "0px",
+            "pt": "0px",
+            "pb": "0px"
+          }
+        ],
+        "spreadChildren": [
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "shd",
+            "h": 202,
+            "gap": "normal"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "cols",
+            "h": 2435,
+            "gap": "96px 22px"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "pcn",
+            "h": 0,
+            "gap": "normal"
+          }
+        ],
+        "ticketsChildren": [
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "shd",
+            "h": 202,
+            "pt": "0px",
+            "pb": "0px"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "passes",
+            "h": 764,
+            "pt": "0px",
+            "pb": "0px"
+          }
+        ],
+        "footChildren": [
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "ftop",
+            "h": 100,
+            "pos": "static"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "fbot",
+            "h": 802,
+            "pos": "static"
+          }
+        ]
+      }
+    },
+    "foot_probe": {
+      "footBg": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+      "footImg": [],
+      "svgs": [],
+      "canvases": [
+        {
+          "id": "gl",
+          "cls": "",
+          "x": 0,
+          "y": 0,
+          "w": 1916,
+          "h": 1046,
+          "z": "0",
+          "op": "1",
+          "vis": "visible",
+          "pos": "fixed"
+        },
+        {
+          "id": "",
+          "cls": "",
+          "x": 1490,
+          "y": 265,
+          "w": 400,
+          "h": 500,
+          "z": "auto",
+          "op": "1",
+          "vis": "hidden",
+          "pos": "static"
+        },
+        {
+          "id": "wallc",
+          "cls": "",
+          "x": 518,
+          "y": -4574,
+          "w": 884,
+          "h": 530,
+          "z": "auto",
+          "op": "1",
+          "vis": "visible",
+          "pos": "absolute"
+        },
+        {
+          "id": "wallc2",
+          "cls": "",
+          "x": 518,
+          "y": -4574,
+          "w": 884,
+          "h": 530,
+          "z": "auto",
+          "op": "1",
+          "vis": "visible",
+          "pos": "absolute"
+        },
+        {
+          "id": "hdc",
+          "cls": "",
+          "x": 26,
+          "y": -2374,
+          "w": 1085,
+          "h": 814,
+          "z": "auto",
+          "op": "1",
+          "vis": "visible",
+          "pos": "absolute"
+        },
+        {
+          "id": "",
+          "cls": "spr spr-ring",
+          "x": 0,
+          "y": -1156,
+          "w": 300,
+          "h": 150,
+          "z": "3",
+          "op": "1",
+          "vis": "visible",
+          "pos": "absolute"
+        },
+        {
+          "id": "pwc",
+          "cls": "",
+          "x": 487,
+          "y": 1061,
+          "w": 1280,
+          "h": 40,
+          "z": "auto",
+          "op": "1",
+          "vis": "hidden",
+          "pos": "static"
+        }
+      ],
+      "elsAtCenter": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "cls": "fbot"
+        },
+        {
+          "tag": "FOOTER",
+          "id": "foot",
+          "cls": "sh"
+        },
+        {
+          "tag": "CANVAS",
+          "id": "gl",
+          "cls": ""
+        },
+        {
+          "tag": "BODY",
+          "id": "",
+          "cls": "gxt gfy ty-a hero-a gate-split gx-gs rdy in"
+        },
+        {
+          "tag": "HTML",
+          "id": "",
+          "cls": "rv fsp"
+        }
+      ],
+      "fmRect": {
+        "x": 26,
+        "y": 619.3125,
+        "width": 1864,
+        "height": 312.6875,
+        "top": 619.3125,
+        "right": 1890,
+        "bottom": 932,
+        "left": 26
+      }
+    }
+  },
+  "local": {
+    "name": "local",
+    "geom": {
+      "scrollHeight": 18380,
+      "sections": {
+        "hero": {
+          "docTop": 0,
+          "offsetTop": 0,
+          "offsetHeight": 1046,
+          "rectH": 1046,
+          "height": "1046px",
+          "minHeight": "620px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "position": "relative",
+          "overflow": "hidden",
+          "zIndex": "auto"
+        },
+        "creed": {
+          "docTop": 1046,
+          "offsetTop": 1046,
+          "offsetHeight": 2510,
+          "rectH": 2510,
+          "height": "2510.39px",
+          "minHeight": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "position": "relative",
+          "overflow": "visible",
+          "zIndex": "auto"
+        },
+        "lineup": {
+          "docTop": 3556,
+          "offsetTop": 3556,
+          "offsetHeight": 1280,
+          "rectH": 1280,
+          "height": "1279.5px",
+          "minHeight": "0px",
+          "paddingTop": "126px",
+          "paddingBottom": "99px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "position": "relative",
+          "overflow": "visible",
+          "zIndex": "auto"
+        },
+        "nights2": {
+          "docTop": 4836,
+          "offsetTop": 4836,
+          "offsetHeight": 1068,
+          "rectH": 1068,
+          "height": "1067.75px",
+          "minHeight": "0px",
+          "paddingTop": "18px",
+          "paddingBottom": "90px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "position": "relative",
+          "overflow": "visible",
+          "zIndex": "auto"
+        },
+        "turn": {
+          "docTop": 5904,
+          "offsetTop": 5904,
+          "offsetHeight": 3347,
+          "rectH": 3347,
+          "height": "3347.19px",
+          "minHeight": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "position": "relative",
+          "overflow": "visible",
+          "zIndex": "auto"
+        },
+        "spread": {
+          "docTop": 9251,
+          "offsetTop": 9251,
+          "offsetHeight": 3177,
+          "rectH": 3177,
+          "height": "3176.73px",
+          "minHeight": "0px",
+          "paddingTop": "90px",
+          "paddingBottom": "86px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "position": "relative",
+          "overflow": "clip visible",
+          "zIndex": "auto"
+        },
+        "stage": {
+          "docTop": 12428,
+          "offsetTop": 12428,
+          "offsetHeight": 2092,
+          "rectH": 2092,
+          "height": "2092px",
+          "minHeight": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "position": "relative",
+          "overflow": "visible",
+          "zIndex": "1"
+        },
+        "hall": {
+          "docTop": 13474,
+          "offsetTop": 13474,
+          "offsetHeight": 2368,
+          "rectH": 2368,
+          "height": "2367.62px",
+          "minHeight": "0px",
+          "paddingTop": "120px",
+          "paddingBottom": "72px",
+          "marginTop": "-1046px",
+          "marginBottom": "0px",
+          "position": "relative",
+          "overflow": "clip visible",
+          "zIndex": "2"
+        },
+        "tickets": {
+          "docTop": 15841,
+          "offsetTop": 15841,
+          "offsetHeight": 1090,
+          "rectH": 1090,
+          "height": "1090.22px",
+          "minHeight": "0px",
+          "paddingTop": "96px",
+          "paddingBottom": "96px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "position": "relative",
+          "overflow": "visible",
+          "zIndex": "2"
+        },
+        "faq": {
+          "docTop": 16931,
+          "offsetTop": 16931,
+          "offsetHeight": 352,
+          "rectH": 352,
+          "height": "352.391px",
+          "minHeight": "0px",
+          "paddingTop": "84px",
+          "paddingBottom": "84px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "position": "relative",
+          "overflow": "visible",
+          "zIndex": "2"
+        },
+        "foot": {
+          "docTop": 0,
+          "offsetTop": 0,
+          "offsetHeight": 1046,
+          "rectH": 1046,
+          "height": "1046px",
+          "minHeight": "1046px",
+          "paddingTop": "108px",
+          "paddingBottom": "24px",
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "position": "sticky",
+          "overflow": "visible",
+          "zIndex": "0"
+        }
+      },
+      "extra": {
+        "lineupRow": {
+          "h": 73,
+          "pt": "0px",
+          "pb": "0px",
+          "mb": "0px",
+          "cls": "artist-row"
+        },
+        "lineupH2": {
+          "fs": "62px",
+          "h": 61,
+          "mb": "0px"
+        },
+        "lineupNight": {
+          "mt": "38px",
+          "mb": "0px",
+          "h": 420,
+          "cls": "night-block"
+        },
+        "hallChildren": [
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "sec-hd-wide hall-hd",
+            "h": 140,
+            "mt": "0px",
+            "pt": "0px",
+            "pb": "0px"
+          },
+          {
+            "tag": "DIV",
+            "id": "hallScroll",
+            "cls": "hall-scroll",
+            "h": 1987,
+            "mt": "0px",
+            "pt": "0px",
+            "pb": "0px"
+          }
+        ],
+        "spreadChildren": [
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "sec-hd-wide spread-hd",
+            "h": 191,
+            "gap": "normal"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "spread-grid",
+            "h": 2752,
+            "gap": "56px 24px"
+          }
+        ],
+        "ticketsChildren": [
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "sec-hd-wide tix-hd",
+            "h": 191,
+            "pt": "0px",
+            "pb": "0px"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "passes",
+            "h": 659,
+            "pt": "0px",
+            "pb": "0px"
+          }
+        ],
+        "footChildren": [
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "ftop",
+            "h": 152,
+            "pos": "static"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "fbot",
+            "h": 341,
+            "pos": "static"
+          }
+        ]
+      }
+    },
+    "foot_probe": {
+      "footBg": "rgb(0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+      "footImg": [],
+      "svgs": [],
+      "canvases": [
+        {
+          "id": "gl",
+          "cls": "",
+          "x": 0,
+          "y": 0,
+          "w": 1916,
+          "h": 1046,
+          "z": "1",
+          "op": "1",
+          "vis": "visible",
+          "pos": "fixed"
+        },
+        {
+          "id": "",
+          "cls": "slot-spray",
+          "x": 978,
+          "y": -11666,
+          "w": 856,
+          "h": 105,
+          "z": "auto",
+          "op": "1",
+          "vis": "visible",
+          "pos": "absolute"
+        },
+        {
+          "id": "",
+          "cls": "turn-gl",
+          "x": 0,
+          "y": -9129,
+          "w": 1916,
+          "h": 1046,
+          "z": "auto",
+          "op": "1",
+          "vis": "visible",
+          "pos": "absolute"
+        },
+        {
+          "id": "",
+          "cls": "mark-gl",
+          "x": 1290,
+          "y": -7677,
+          "w": 598,
+          "h": 747,
+          "z": "auto",
+          "op": "1",
+          "vis": "visible",
+          "pos": "absolute"
+        },
+        {
+          "id": "stageCanvas",
+          "cls": "",
+          "x": -96,
+          "y": -3913,
+          "w": 2108,
+          "h": 1151,
+          "z": "1",
+          "op": "1",
+          "vis": "visible",
+          "pos": "absolute"
+        },
+        {
+          "id": "hdc",
+          "cls": "",
+          "x": 26,
+          "y": -2303,
+          "w": 1030,
+          "h": 520,
+          "z": "auto",
+          "op": "1",
+          "vis": "visible",
+          "pos": "static"
+        },
+        {
+          "id": "tixSpray",
+          "cls": "spray-ring",
+          "x": 656,
+          "y": -1060,
+          "w": 604,
+          "h": 207,
+          "z": "2",
+          "op": "1",
+          "vis": "visible",
+          "pos": "absolute"
+        },
+        {
+          "id": "pwc",
+          "cls": "",
+          "x": 392,
+          "y": 1064,
+          "w": 1342,
+          "h": 40,
+          "z": "auto",
+          "op": "1",
+          "vis": "visible",
+          "pos": "static"
+        }
+      ],
+      "elsAtCenter": [
+        {
+          "tag": "FOOTER",
+          "id": "foot",
+          "cls": "vis"
+        },
+        {
+          "tag": "BODY",
+          "id": "",
+          "cls": "cc"
+        },
+        {
+          "tag": "HTML",
+          "id": "",
+          "cls": "rv gl-ready"
+        }
+      ],
+      "fmRect": {
+        "x": 26,
+        "y": 691.703125,
+        "width": 1864,
+        "height": 241.796875,
+        "top": 691.703125,
+        "right": 1890,
+        "bottom": 933.5,
+        "left": 26
+      }
+    }
+  }
+}
