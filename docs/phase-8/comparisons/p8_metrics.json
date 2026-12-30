@@ -1,0 +1,44 @@
+[
+  {
+    "pix_sim": 88.0,
+    "ssim": 45.5,
+    "color_hist": 94.0,
+    "pair": "hero_1916",
+    "imgdiff_layout": 45.9
+  },
+  {
+    "pix_sim": 88.1,
+    "ssim": 10.2,
+    "color_hist": 96.5,
+    "pair": "creed_1916",
+    "imgdiff_layout": 45.8
+  },
+  {
+    "pix_sim": 94.9,
+    "ssim": 28.4,
+    "color_hist": 98.0,
+    "pair": "lineup_1916",
+    "imgdiff_layout": 31.0
+  },
+  {
+    "pix_sim": 91.3,
+    "ssim": 17.4,
+    "color_hist": 92.2,
+    "pair": "turn_morph_1916",
+    "imgdiff_layout": 29.6
+  },
+  {
+    "pix_sim": 90.6,
+    "ssim": 19.2,
+    "color_hist": 89.1,
+    "pair": "turn_emerge_1916",
+    "imgdiff_layout": 38.3
+  },
+  {
+    "pix_sim": 91.0,
+    "ssim": 12.3,
+    "color_hist": 91.3,
+    "pair": "turn_settled_1916",
+    "imgdiff_layout": 37.3
+  }
+]

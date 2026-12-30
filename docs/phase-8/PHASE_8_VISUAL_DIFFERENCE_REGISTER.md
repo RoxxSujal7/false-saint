@@ -1,0 +1,10 @@
+# Phase 8 — Visual Difference Register (Gate A)
+
+| ID | Section | Observed Difference vs Reference | Root Cause | Action Taken | Status |
+|---|---|---|---|---|---|
+| `P8-01` | `#turn` Cross lighting | Cross diamond bevels looked slate-grey with muted red rim pop vs blazing crimson rims in `f1470`/`f1500` | `rimRight` (`26`) / `rimLeft` (`22`) too dim against cool specular sweep | Boosted `rimRight: 0xff0c26 / 38` & `rimLeft: 0xff1430 / 32` in `src/visuals/crossStage.ts` | **FIXED** (`p8-turn-62-settled.png`) |
+| `P8-02` | `#turn` Word reveal timing | `"The cross hangs"` lit white prematurely at `tp = 0.24` (vs `#4a2a2e` unlit in `f1440`/`f1470`) | `STICKY_REVEAL_RANGES.turnCrossText.start` was `0.12` | Shifted `start: 0.12 → 0.36`, `end: 0.88 → 0.90` in `src/main.ts` | **FIXED** (`p8-turn-24-morph.png`, `p8-turn-36-emerge.png`) |
+| `P8-03` | `#turn` Saint chest | Faint dark etched `"pray louder"` outline remained visible in `f1470` comparison | Both `tex.r*0.48` (P7.2) and dark red shadow baked into `st_front-405d16.webp` edges around letters | Replaced `lum` on `isChestPaint` with flat smooth crimson `chestTone = 0.56 + 0.08*sin(x*12)` (`crossStage.ts`); subtle baked shadow ring remains honestly documented | **MITIGATED** |
+| `P8-04` | `#lineup` Wing framing | Right wing clipped off right viewport edge vs `10_lineup_idle_31s_f0935.jpg` showing both wings | Desktop `targetX: 2.80` & `scale: 1.23` pushed bust too far right/large | Added smooth inward pull (`- lineupEnter * 0.42`), slight scale down (`- lineupEnter * 0.24`), slight yaw (`+ lineupEnter * 0.16`) in `src/visuals/saintStage.ts` | **FIXED** (`p8-lineup-1916.png`) |
+| `P8-05` | `#creed` 3D side profile | True side-profile silhouette differs from rotated frontal relief (`3W-06 / VF-014`) | Proprietary 3D mesh embedded inline inside live `app-c98d89.js` (not extracted) | Preserved ethical procedural mitigation | **BLOCKED** |
+| `P8-06` | `#hero` Wordmark glitch | Sporadic 2-frame ambient horizontal text slice (`3W-07 / VF-016`) | Ambient 2-frame pulse only | Preserved deferred for legibility & vestibular comfort | **DEFERRED** |
