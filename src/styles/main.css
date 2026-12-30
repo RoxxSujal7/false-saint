@@ -914,6 +914,11 @@ header {
   pointer-events: auto;
 }
 
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+}
+
 .bar-right {
   display: flex;
   align-items: center;
@@ -3011,6 +3016,12 @@ html.rv #faq .faq-item {
   display: flex;
   flex-direction: column;
   gap: 2px;
+}
+
+.fc-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
 }
 
 @media (hover: hover) and (pointer: fine) {

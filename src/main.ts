@@ -153,7 +153,6 @@ function renderLineup(container: HTMLElement, onSelect: (a: ArtistEntry) => void
       btn.className = 'artist-btn';
       btn.dataset.cur = 'Play';
       btn.setAttribute('aria-pressed', 'false');
-      btn.setAttribute('aria-label', `Play ${artist.name}, ${artist.room}, ${artist.dayShort} ${artist.time}`);
       btn.innerHTML = `
         <span class="artist-time">${artist.time}</span>
         <span class="artist-name">${artist.name}${artist.live ? '<span class="artist-live">LIVE</span>' : ''}</span>
