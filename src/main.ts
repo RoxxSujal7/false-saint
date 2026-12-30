@@ -13,7 +13,7 @@ import { CrossStage } from './visuals/crossStage';
 import { MarkStage } from './visuals/markStage';
 import { StageFilm } from './visuals/stageFilm';
 import { HallWireframe, type HallArea } from './visuals/hallWireframe';
-import { createSealMarkup, drawSprayOval } from './visuals/sprayMarks';
+import { createSealMarkup, createSprayArc, drawSprayOval } from './visuals/sprayMarks';
 
 /* ----------------------------------------------------------------------------
    1. Cycling Brand Badge (gate + header)
@@ -382,10 +382,11 @@ function boot(): void {
   const hallCanvas = document.getElementById('hdc') as HTMLCanvasElement | null;
   const hallWireframe = hallCanvas ? new HallWireframe(hallCanvas) : null;
 
-  // Spray ring on Release 02
+  // Spray ring on Release 02 (scroll-driven clockwise chalk arc, matches f2280->f2285->f2310)
   const tixSpray = document.getElementById('tixSpray') as HTMLCanvasElement | null;
+  const tixArc = tixSpray ? createSprayArc(tixSpray, 7) : null;
   const paintSprays = () => {
-    if (tixSpray) drawSprayOval(tixSpray, 7, true);
+    tixArc?.resize();
     document.querySelectorAll<HTMLCanvasElement>('.slot-spray').forEach((c, i) => {
       drawSprayOval(c, 11 + i * 12, false);
     });
@@ -778,6 +779,7 @@ function boot(): void {
   let markActive = true;
   let stageActive = true;
   let hallActive = true;
+  let ticketsActive = true;
   let io: IntersectionObserver | null = null;
   const visibleSaintSections = new Set<Element>();
 
@@ -787,6 +789,7 @@ function boot(): void {
     markActive = false;
     stageActive = false;
     hallActive = false;
+    ticketsActive = false;
 
     const saintIds = new Set(['hero', 'creed', 'lineup', 'nights2']);
     io = new IntersectionObserver(
@@ -809,13 +812,15 @@ function boot(): void {
               releaseManualOverride();
             }
             hallActive = entry.isIntersecting;
+          } else if (id === 'tickets') {
+            ticketsActive = entry.isIntersecting;
           }
         }
       },
       { rootMargin: '200px 0px' },
     );
 
-    ['hero', 'creed', 'lineup', 'nights2', 'turn', 'spread', 'stage', 'hallScroll'].forEach((id) => {
+    ['hero', 'creed', 'lineup', 'nights2', 'turn', 'spread', 'stage', 'hallScroll', 'tickets'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) io?.observe(el);
     });
@@ -893,6 +898,17 @@ function boot(): void {
         }
       }
       hallWireframe.setPulse(bass);
+    }
+
+    if (tixArc && ticketsActive && tixSpray) {
+      if (reducedMotionQuery.matches) {
+        tixArc.render(1);
+      } else {
+        const sr = tixSpray.getBoundingClientRect();
+        const vh = window.innerHeight || 900;
+        const arcP = Math.max(0, Math.min(1, (vh * 0.88 - sr.top) / (vh * 0.62)));
+        tixArc.render(arcP);
+      }
     }
 
     updateRevealWords(wordGroups);

@@ -1,8 +1,87 @@
-export function drawSprayOval(canvas: HTMLCanvasElement, seed = 7, _drips = false): void {
-  const rect = canvas.getBoundingClientRect();
-  const w = Math.max(120, Math.round(rect.width || canvas.clientWidth || 320));
-  const h = Math.max(60, Math.round(rect.height || canvas.clientHeight || 120));
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+export interface SprayArcController {
+  resize: () => void;
+  render: (progress: number) => void;
+}
+
+/**
+ * Deterministic, scroll-driven clockwise brushed chalk-spray arc controller.
+ * Pre-renders the organic spray texture ONCE onto an offscreen canvas (and on resize)
+ * so scroll updates perform zero noise generation and zero re-allocation.
+ */
+export function createSprayArc(canvas: HTMLCanvasElement, seed = 7): SprayArcController {
+  const buffer = document.createElement('canvas');
+  let w = 320;
+  let h = 140;
+  let dpr = 1;
+  let lastQ = -1;
+
+  const rebuild = () => {
+    const rect = canvas.getBoundingClientRect();
+    w = Math.max(120, Math.round(rect.width || canvas.clientWidth || 320));
+    h = Math.max(60, Math.round(rect.height || canvas.clientHeight || 120));
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    buffer.width = canvas.width;
+    buffer.height = canvas.height;
+    drawSprayOval(buffer, seed, false, { w, h, dpr });
+    lastQ = -1;
+  };
+
+  const render = (progress: number) => {
+    const clamped = Math.max(0, Math.min(1, progress));
+    const q = Math.round(clamped * 200) / 200;
+    if (q === lastQ) return;
+    lastQ = q;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (q <= 0.005) return;
+    if (q >= 0.995) {
+      ctx.drawImage(buffer, 0, 0);
+      return;
+    }
+
+    // Sweep clockwise from ~9:45 o'clock (matches f2280 -> f2285 -> f2310 reference arc)
+    const cx = canvas.width * 0.5;
+    const cy = canvas.height * 0.5;
+    const radius = Math.hypot(cx, cy) + 8 * dpr;
+    const startAngle = Math.PI * 1.06;
+    const endAngle = startAngle + q * Math.PI * 2.08;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, radius, startAngle, endAngle, false);
+    ctx.closePath();
+    ctx.clip();
+    ctx.drawImage(buffer, 0, 0);
+    ctx.restore();
+  };
+
+  rebuild();
+  return {
+    resize: () => {
+      const prev = lastQ < 0 ? 1 : lastQ;
+      rebuild();
+      render(prev);
+    },
+    render,
+  };
+}
+
+export function drawSprayOval(
+  canvas: HTMLCanvasElement,
+  seed = 7,
+  _drips = false,
+  explicitSize?: { w: number; h: number; dpr?: number },
+): void {
+  const rect = explicitSize ? null : canvas.getBoundingClientRect();
+  const w = explicitSize ? explicitSize.w : Math.max(120, Math.round(rect!.width || canvas.clientWidth || 320));
+  const h = explicitSize ? explicitSize.h : Math.max(60, Math.round(rect!.height || canvas.clientHeight || 120));
+  const dpr = explicitSize?.dpr ?? Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = Math.round(w * dpr);
   canvas.height = Math.round(h * dpr);
   const ctx = canvas.getContext('2d');
