@@ -1,0 +1,82 @@
+{
+  "triples": [
+    {
+      "pair": "hero_settled_1916",
+      "vs_mp4": {
+        "pix_sim": 87.9,
+        "ssim": 49.1,
+        "color_hist": 94.5
+      },
+      "vs_live": {
+        "pix_sim": 86.4,
+        "ssim": 42.1,
+        "color_hist": 93.8
+      },
+      "imgdiff_vs_live": 51.3
+    },
+    {
+      "pair": "hero_mid_write_1916",
+      "vs_mp4": {
+        "pix_sim": 88.8,
+        "ssim": 53.4,
+        "color_hist": 95.3
+      },
+      "vs_live": {
+        "pix_sim": 86.2,
+        "ssim": 40.9,
+        "color_hist": 94.3
+      },
+      "imgdiff_vs_live": 48.7
+    },
+    {
+      "pair": "hero_1440",
+      "vs_mp4": {
+        "pix_sim": 90.4,
+        "ssim": 69.9,
+        "color_hist": 95.2
+      },
+      "vs_live": {
+        "pix_sim": 88.8,
+        "ssim": 61.7,
+        "color_hist": 93.9
+      },
+      "imgdiff_vs_live": 43.2
+    },
+    {
+      "pair": "turn_mid_1916",
+      "vs_mp4": {
+        "pix_sim": 90.6,
+        "ssim": 25.5,
+        "color_hist": 86.8
+      },
+      "vs_live": {
+        "pix_sim": 91.2,
+        "ssim": 27.7,
+        "color_hist": 85.3
+      },
+      "imgdiff_vs_live": 27.3
+    }
+  ],
+  "hero_before_after": {
+    "before_vs_mp4": {
+      "pix_sim": 87.5,
+      "ssim": 35.9,
+      "color_hist": 93.0
+    },
+    "after_vs_mp4": {
+      "pix_sim": 87.9,
+      "ssim": 49.1,
+      "color_hist": 94.5
+    },
+    "before_vs_live": {
+      "pix_sim": 87.1,
+      "ssim": 36.8,
+      "color_hist": 93.8
+    },
+    "after_vs_live": {
+      "pix_sim": 86.4,
+      "ssim": 42.1,
+      "color_hist": 93.8
+    }
+  }
+}

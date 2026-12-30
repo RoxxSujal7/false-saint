@@ -1,0 +1,7 @@
+# Animation Correction Roadmap
+
+| Step | IDs | Priority | Target Files | Change | Regression Risk | Verification |
+|---|---|---|---|---|---|---|
+| **M1** | `3W-01`, `3W-02`, `3W-03`, `3W-05` | **P0/P1** | `src/visuals/saintStage.ts` | Separate bare-chest base texture + `uReveal` left-to-right `pray louder` paint shader (`triggerGateEntered()` timer!), saturate crimson lighting, scale Saint `1.05`, add right-wing halftone dot aura + horizontal wing scanline shear + tiny pixel-block dash accents (zero new WebGL contexts, reduced-motion gated!) | Medium (Hero visual centerpiece) | Re-capture `1916×1046` at `t=0.3s, 1.2s, 2.7s, 4.7s` + `1440×900` + `768×1024` + `390×844` + reverse scroll |
+| **M2** | `3W-02`, `3W-04`, `3W-08`, `3W-09` | **P1/P3** | `src/styles/main.css`, `src/main.ts` | Scale `.hero-wordmark` `clamp(92px, 19.5vw, 355px)`, add post-gate `.hero-bottom` fade-in, align `#creed` `240vh` & `#turn` `280vh`, wire `saintStage.startHeroIntro()` on gate click, clear cursor pill on passive `scroll`, center `768×1024` `.passes` | Low | Verify `8/8` viewports `overflowX: false`, `#hallScroll` sync, `VF-015` morph, Tickets arc |
+| **M3** | Final 3-Way QA | — | `docs/animation-forensics/` | Rebuild (`tsc --noEmit && npm run build`), capture `local-after/`, generate 3-way side-by-side comparisons (`MP4 | Live | Local`), write `ANIMATION_FIDELITY_SCORECARD.md`, `IMPLEMENTATION_CHANGELOG.md`, `FINAL_THREE_WAY_COMPARISON.md`, `FINAL_VERIFICATION_REPORT.md`, commit & push | — | Verified remote HEAD + zero console errors |
