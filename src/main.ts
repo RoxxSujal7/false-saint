@@ -952,9 +952,16 @@ function boot(): void {
     const sy = window.scrollY || 0;
     const bass = audio.getBassLevel();
 
-    if (saintStage && saintActive) {
-      saintStage.setBassLevel(bass);
-      saintStage.render(sy, tSec);
+    const footVis = Boolean(footSecEl?.classList.contains('vis'));
+    if (saintStage) {
+      if (saintActive) {
+        saintStage.setBassLevel(bass);
+        saintStage.render(sy, tSec);
+      } else if (footVis) {
+        saintStage.renderFooterCross(tSec, bass, true);
+      } else {
+        saintStage.renderFooterCross(tSec, bass, false);
+      }
     }
 
     if (crossStage && turnActive) {

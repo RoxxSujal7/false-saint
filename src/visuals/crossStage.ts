@@ -4,6 +4,8 @@ import {
   createCrossEnvironment,
   createGunmetalCrossMaterial,
   createOrbitalRing,
+  setOrbitalRingClipping,
+  setOrbitalRingOpacity,
 } from './crossGeometry';
 
 export class CrossStage {
@@ -14,7 +16,6 @@ export class CrossStage {
   private camera: THREE.PerspectiveCamera | null = null;
   private group: THREE.Group | null = null;
   private ringGroup: THREE.Group | null = null;
-  private ringMat: THREE.MeshBasicMaterial | null = null;
   private saintPlane: THREE.Mesh | null = null;
   private saintMat: THREE.ShaderMaterial | null = null;
   private crossClipPlane: THREE.Plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 10);
@@ -183,17 +184,16 @@ export class CrossStage {
       crossMesh.scale.setScalar(1.12);
       group.add(crossMesh);
 
-      // Etched hollow crimson-silver "FALSE SAINT" orbital text ring around upper crossbar (verified in f1485-f1545)
-      const { group: ringGroup, ringMesh } = createOrbitalRing(
+      // Chunky extruded glossy crimson "FALSE ✦ SAINT" orbital text ring (SC-46)
+      const { group: ringGroup } = createOrbitalRing(
         this.ownedTextures,
         () => this.disposed || this.initGen !== gen,
         () => this.render(this.lastProgress, this.lastTimeSec, this.lastBass),
       );
       ringGroup.scale.setScalar(1.06);
       ringGroup.position.y = 0.24;
-      const ringMat = ringMesh.material as THREE.MeshBasicMaterial;
-      ringMat.opacity = 0;
-      ringMat.clippingPlanes = [this.crossClipPlane];
+      setOrbitalRingOpacity(ringGroup, 0);
+      setOrbitalRingClipping(ringGroup, [this.crossClipPlane]);
       group.add(ringGroup);
 
       // Deterministic scroll-driven Saint bust inside #turn aperture (VF-015: f1410 -> f1440 -> f1470 -> f1500)
@@ -335,7 +335,6 @@ export class CrossStage {
       this.camera = camera;
       this.group = group;
       this.ringGroup = ringGroup;
-      this.ringMat = ringMat;
       this.saintPlane = saintPlane;
       this.saintMat = saintMat;
       this.glitchPlane = glitchPlane;
@@ -422,10 +421,11 @@ export class CrossStage {
       this.saintPlane.scale.setScalar(1 + bass * 0.02);
     }
 
-    // Orbital "FALSE SAINT" ring fades in cleanly after upper crossbar emerges (f1485-f1545)
-    if (this.ringGroup && this.ringMat) {
+    // Orbital "FALSE ✦ SAINT" extruded ring fades in cleanly after upper crossbar emerges
+    if (this.ringGroup) {
       const ringAlpha = Math.max(0, Math.min(1, (p - 0.36) / 0.18));
-      this.ringMat.opacity = ringAlpha * 0.88;
+      this.ringGroup.visible = ringAlpha > 0.02;
+      setOrbitalRingOpacity(this.ringGroup, ringAlpha * 0.96);
       this.ringGroup.rotation.y = this.reducedMotion ? 0.22 : -timeSec * 0.34 - p * 1.4;
     }
 
@@ -485,7 +485,6 @@ export class CrossStage {
     this.camera = null;
     this.group = null;
     this.ringGroup = null;
-    this.ringMat = null;
     this.saintPlane = null;
     this.saintMat = null;
     this.glitchPlane = null;

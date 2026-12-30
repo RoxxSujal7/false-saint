@@ -406,9 +406,44 @@ export function createCrossEnvironment(renderer: THREE.WebGLRenderer): THREE.Web
 }
 
 /**
- * Creates the delicate etched metallic outlined "FALSE SAINT" orbital text ring
- * matching ref-12-spread.png (re-painted cleanly once document.fonts.ready resolves).
+ * Creates the chunky 3D-extruded glossy crimson metallic "FALSE ✦ SAINT" orbital
+ * text ring matching Live SC-46 (p85-live-turn-ring-crop.png).
+ * Uses 10 tightly-stacked concentric curved cylinder shells with MeshPhysicalMaterial
+ * driven by the scene's studio PMREM environment — zero external font downloads.
  */
+export function setOrbitalRingOpacity(group: THREE.Group, opacity: number): void {
+  group.traverse((obj) => {
+    if (obj instanceof THREE.Mesh) {
+      const m = obj.material;
+      if (m instanceof THREE.MeshPhysicalMaterial || m instanceof THREE.MeshBasicMaterial) {
+        m.opacity = opacity;
+      }
+    }
+  });
+}
+
+export function setOrbitalRingClipping(group: THREE.Group, planes: THREE.Plane[]): void {
+  group.traverse((obj) => {
+    if (obj instanceof THREE.Mesh) {
+      const m = obj.material;
+      if (m instanceof THREE.MeshPhysicalMaterial || m instanceof THREE.MeshBasicMaterial) {
+        m.clippingPlanes = planes;
+      }
+    }
+  });
+}
+
+function drawFourPointStar(ctx: CanvasRenderingContext2D, cx: number, cy: number, rx: number, ry: number): void {
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - ry);
+  ctx.quadraticCurveTo(cx + rx * 0.14, cy - ry * 0.14, cx + rx, cy);
+  ctx.quadraticCurveTo(cx + rx * 0.14, cy + ry * 0.14, cx, cy + ry);
+  ctx.quadraticCurveTo(cx - rx * 0.14, cy + ry * 0.14, cx - rx, cy);
+  ctx.quadraticCurveTo(cx - rx * 0.14, cy - ry * 0.14, cx, cy - ry);
+  ctx.closePath();
+  ctx.fill();
+}
+
 export function createOrbitalRing(
   ownedTextures: THREE.Texture[],
   isDisposed: () => boolean,
@@ -423,38 +458,35 @@ export function createOrbitalRing(
     if (!ctx) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Subtle ultra-fine brushed band ticks above/below lettering
-    ctx.strokeStyle = 'rgba(222, 18, 44, 0.24)';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(0, 48);
-    ctx.lineTo(canvas.width, 48);
-    ctx.moveTo(0, 208);
-    ctx.lineTo(canvas.width, 208);
-    ctx.stroke();
-
-    ctx.font = '700 132px "D", "I", sans-serif';
+    // Solid bold uppercase typography for real 3D metallic extrusion (alphaTest cutout)
+    ctx.font = '800 156px "D", "I", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#ffffff';
 
-    // Etched hollow silver-crimson outline matching ref-12-spread.png
-    const label = 'FALSE SAINT   FALSE SAINT';
-    ctx.fillStyle = 'rgba(18, 4, 8, 0.22)';
-    ctx.fillText(label, 1024, 130);
-
-    // Outer crimson bevel glow stroke
-    ctx.lineWidth = 6;
-    ctx.strokeStyle = 'rgba(222, 18, 44, 0.55)';
-    ctx.strokeText(label, 1024, 130);
-
-    // Inner razor silver-rose etched edge
-    ctx.lineWidth = 2.2;
-    const grad = ctx.createLinearGradient(0, 56, 0, 202);
-    grad.addColorStop(0, 'rgba(255, 224, 228, 0.92)');
-    grad.addColorStop(0.52, 'rgba(186, 174, 182, 0.78)');
-    grad.addColorStop(1, 'rgba(222, 18, 44, 0.85)');
-    ctx.strokeStyle = grad;
-    ctx.strokeText(label, 1024, 130);
+    const letters: Array<{ x: number; ch: string }> = [
+      { x: 102, ch: 'F' },
+      { x: 222, ch: 'A' },
+      { x: 342, ch: 'L' },
+      { x: 458, ch: 'S' },
+      { x: 574, ch: 'E' },
+      { x: 816, ch: 'S' },
+      { x: 938, ch: 'A' },
+      { x: 1034, ch: 'I' },
+      { x: 1138, ch: 'N' },
+      { x: 1262, ch: 'T' },
+      { x: 1474, ch: 'F' },
+      { x: 1594, ch: 'A' },
+      { x: 1712, ch: 'L' },
+      { x: 1824, ch: 'S' },
+      { x: 1940, ch: 'E' },
+    ];
+    for (const item of letters) {
+      ctx.fillText(item.ch, item.x, 132);
+    }
+    // Signature 4-point cross-star spacers between words (matches live orbital ring)
+    drawFourPointStar(ctx, 696, 128, 42, 68);
+    drawFourPointStar(ctx, 1368, 128, 42, 68);
   };
 
   paintRing();
@@ -477,20 +509,47 @@ export function createOrbitalRing(
       });
   }
 
-  const ringGeo = new THREE.CylinderGeometry(1.42, 1.42, 0.30, 84, 1, true);
-  const ringMat = new THREE.MeshBasicMaterial({
-    map: tex,
-    transparent: true,
-    opacity: 0.86,
-    side: THREE.DoubleSide,
-    depthWrite: false,
-  });
-
   const group = new THREE.Group();
-  const ringMesh = new THREE.Mesh(ringGeo, ringMat);
-  ringMesh.position.y = 0.42;
+  const layers = 10;
+  const innerR = 1.375;
+  const outerR = 1.448;
+  const height = 0.34;
+  let outerMesh: THREE.Mesh | null = null;
+
+  for (let i = 0; i < layers; i++) {
+    const t = i / (layers - 1);
+    const r = innerR + (outerR - innerR) * t;
+    const geo = new THREE.CylinderGeometry(r, r, height, 96, 1, true);
+    // Deep ruby extruded side stack transitioning to high-gloss crimson-chrome outer face
+    const col = new THREE.Color().lerpColors(
+      new THREE.Color(0x3a020b),
+      new THREE.Color(t > 0.88 ? 0xf21636 : 0xa60920),
+      Math.pow(t, 0.8),
+    );
+    const mat = new THREE.MeshPhysicalMaterial({
+      color: col,
+      emissive: new THREE.Color(t > 0.85 ? 0x6e0414 : 0x240107),
+      emissiveIntensity: t > 0.85 ? 0.55 : 0.25,
+      map: tex,
+      alphaMap: tex,
+      alphaTest: 0.42,
+      metalness: t > 0.85 ? 0.94 : 0.88,
+      roughness: t > 0.85 ? 0.14 : 0.30,
+      clearcoat: t > 0.85 ? 0.78 : 0.35,
+      clearcoatRoughness: 0.12,
+      envMapIntensity: t > 0.85 ? 2.45 : 1.35,
+      transparent: true,
+      opacity: 1,
+      side: THREE.DoubleSide,
+      depthWrite: true,
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.y = 0.42;
+    group.add(mesh);
+    if (i === layers - 1) outerMesh = mesh;
+  }
+
   group.rotation.z = -0.07;
   group.rotation.x = 0.14;
-  group.add(ringMesh);
-  return { group, ringMesh };
+  return { group, ringMesh: outerMesh! };
 }

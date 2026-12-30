@@ -1,4 +1,11 @@
 import * as THREE from 'three';
+import {
+  buildFacetedCrossGeometry,
+  createCrossEnvironment,
+  createGunmetalCrossMaterial,
+  createOrbitalRing,
+  setOrbitalRingOpacity,
+} from './crossGeometry';
 
 export class SaintStage {
   private canvas: HTMLCanvasElement;
@@ -10,6 +17,12 @@ export class SaintStage {
   private wingWhiteLight: THREE.DirectionalLight | null = null;
   private rimLight: THREE.PointLight | null = null;
   private backLight: THREE.PointLight | null = null;
+  private leftShoulderRim: THREE.PointLight | null = null;
+  private footerCrossGroup: THREE.Group | null = null;
+  private footerRingGroup: THREE.Group | null = null;
+  private footerGlowMat: THREE.ShaderMaterial | null = null;
+  private footerEnvRT: THREE.WebGLRenderTarget | null = null;
+  private footerMode = false;
   private haloMat: THREE.ShaderMaterial | null = null;
   private streakMat: THREE.ShaderMaterial | null = null;
   private grainMat: THREE.ShaderMaterial | null = null;
@@ -88,6 +101,12 @@ export class SaintStage {
     this.wingWhiteLight = null;
     this.rimLight = null;
     this.backLight = null;
+    this.leftShoulderRim = null;
+    this.footerCrossGroup = null;
+    this.footerRingGroup = null;
+    this.footerGlowMat = null;
+    this.footerEnvRT = null;
+    this.footerMode = false;
     this.haloMat = null;
     this.streakMat = null;
     this.grainMat = null;
@@ -125,13 +144,13 @@ export class SaintStage {
       const ambient = new THREE.AmbientLight(0x090004, 0.14);
       scene.add(ambient);
 
-      const keyLight = new THREE.DirectionalLight(0xf01850, 1.5);
+      const keyLight = new THREE.DirectionalLight(0xf01850, 1.25);
       keyLight.position.set(6.0, 2.4, 0.9);
       scene.add(keyLight);
 
       // Cool magenta-rose edge rim highlighting crown, hair part & right wing
-      const wingWhiteLight = new THREE.DirectionalLight(0xff7aa8, 0.85);
-      wingWhiteLight.position.set(3.2, 4.6, 1.2);
+      const wingWhiteLight = new THREE.DirectionalLight(0xff84b0, 1.25);
+      wingWhiteLight.position.set(1.5, 5.2, 1.8);
       scene.add(wingWhiteLight);
 
       const rimLight = new THREE.PointLight(0xf2084d, 16, 18, 1.4);
@@ -331,10 +350,74 @@ export class SaintStage {
       this.wingWhiteLight = wingWhiteLight;
       this.rimLight = rimLight;
       this.backLight = backLight;
+      this.leftShoulderRim = leftShoulderRim;
       this.haloMat = haloMat;
       this.streakMat = streakMat;
       this.grainMat = grainMat;
       this.embers = embers;
+
+      // SC-45: Reused Footer 3D gunmetal Cross + extruded orbital ring inside existing #gl WebGL context (ZERO extra renderers/canvases)
+      const footerEnvRT = createCrossEnvironment(renderer);
+      this.footerEnvRT = footerEnvRT;
+      const footerCrossGroup = new THREE.Group();
+      footerCrossGroup.visible = false;
+      const fCrossMesh = new THREE.Mesh(
+        buildFacetedCrossGeometry(),
+        createGunmetalCrossMaterial(this.ownedTextures),
+      );
+      fCrossMesh.scale.setScalar(1.06);
+      footerCrossGroup.add(fCrossMesh);
+
+      const { group: footerRingGroup } = createOrbitalRing(
+        this.ownedTextures,
+        () => this.disposed || this.renderer !== renderer,
+        () => { /* live loop redraws automatically */ },
+      );
+      footerRingGroup.scale.setScalar(1.05);
+      footerRingGroup.position.y = 0.28;
+      footerRingGroup.rotation.z = 0.24;
+      footerRingGroup.rotation.x = 0.16;
+      setOrbitalRingOpacity(footerRingGroup, 0.95);
+      footerCrossGroup.add(footerRingGroup);
+
+      // Smoky ruby-magenta ambient glow plane behind Footer Cross (matches Live p85-live-footer-settled.png)
+      const footerGlowMat = new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        uniforms: {
+          uTime: { value: 0 },
+          uAlpha: { value: 0 },
+        },
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime;
+          uniform float uAlpha;
+          varying vec2 vUv;
+          void main() {
+            vec2 p = (vUv - vec2(0.5)) * 2.0;
+            float radial = exp(-dot(p * vec2(0.85, 1.05), p * vec2(0.85, 1.05)) * 2.3);
+            float wisps = 0.78 + 0.22 * sin(p.x * 5.0 + uTime * 0.45) * cos(p.y * 4.0 - uTime * 0.35);
+            float glow = radial * wisps * 0.92 * uAlpha;
+            vec3 col = mix(vec3(0.55, 0.05, 0.22), vec3(0.95, 0.10, 0.30), radial);
+            gl_FragColor = vec4(col * glow, clamp(glow, 0.0, 0.85));
+          }
+        `,
+      });
+      const footerGlowPlane = new THREE.Mesh(new THREE.PlaneGeometry(11.5, 6.8), footerGlowMat);
+      footerGlowPlane.position.set(0, -0.1, -1.6);
+      footerCrossGroup.add(footerGlowPlane);
+
+      scene.add(footerCrossGroup);
+      this.footerCrossGroup = footerCrossGroup;
+      this.footerRingGroup = footerRingGroup;
+      this.footerGlowMat = footerGlowMat;
 
       this.resize();
     } catch (err) {
@@ -671,7 +754,7 @@ export class SaintStage {
           float mask = 1.0 - smoothstep(lead - 0.025, lead + 0.008, vUv.x);
           float tip = exp(-pow((vUv.x - lead) * 42.0, 2.0)) * smoothstep(0.01, 0.08, uReveal) * (1.0 - smoothstep(0.94, 1.0, uReveal));
           vec3 col = mix(vec3(0.96, 0.90, 0.94), vec3(1.0, 0.95, 0.98), clamp(tip * 1.4, 0.0, 1.0));
-          float a = g.a * mask * uOpacity * 0.96;
+          float a = g.a * mask * uOpacity * 0.90;
           if (a < 0.02) discard;
           gl_FragColor = vec4(col * (0.98 + tip * 0.58), a);
         }
@@ -824,6 +907,13 @@ export class SaintStage {
         this.renderer.clear();
         return;
       }
+      if (this.footerCrossGroup) this.footerCrossGroup.visible = false;
+      if (this.footerMode && this.scene) {
+        this.scene.environment = null;
+        this.keyLight?.color.setHex(0xf01850);
+        this.wingWhiteLight?.color.setHex(0xff84b0);
+        this.footerMode = false;
+      }
       this.saintGroup.visible = true;
       this.updateDissolveMask(dissolve);
 
@@ -851,10 +941,13 @@ export class SaintStage {
       const creedDark = Math.max(0.03, 1 - easedShift * 0.96);
       const lineupDim = 1 - lineupEnter * 0.36;
       if (this.keyLight) {
-        this.keyLight.intensity = (1.08 + energy * 2.1 + breath * 0.16) * creedDark * lineupDim * alpha;
+        this.keyLight.intensity = (0.90 + energy * 1.9 + breath * 0.14) * creedDark * lineupDim * alpha;
       }
       if (this.wingWhiteLight) {
-        this.wingWhiteLight.intensity = (0.85 + energy * 0.48) * Math.max(0, 1 - easedShift * 1.25) * alpha;
+        this.wingWhiteLight.intensity = (1.25 + energy * 0.45) * Math.max(0, 1 - easedShift * 1.25) * alpha;
+      }
+      if (this.leftShoulderRim) {
+        this.leftShoulderRim.intensity = (9.5 + energy * 4.0) * Math.max(0, 1 - easedShift * 1.35) * alpha;
       }
       if (this.rimLight) {
         this.rimLight.intensity = (13.5 + energy * 20) * (0.24 + 0.76 * creedDark) * lineupDim * alpha;
@@ -886,7 +979,7 @@ export class SaintStage {
         this.graffitiOverlayMat.uniforms.uOpacity.value = grafAlpha;
       }
       if (this.graffitiGlowMesh && this.graffitiGlowMesh.material instanceof THREE.ShaderMaterial) {
-        this.graffitiGlowMesh.material.uniforms.uOpacity.value = (0.62 + energy * 0.24) * grafAlpha;
+        this.graffitiGlowMesh.material.uniforms.uOpacity.value = (0.36 + energy * 0.18) * grafAlpha;
         this.graffitiGlowMesh.material.uniforms.uReveal.value = paintReveal;
       }
 
@@ -926,6 +1019,59 @@ export class SaintStage {
     }
   }
 
+  /**
+   * SC-45: Renders the crimson gunmetal 3D Cross + orbital ring behind #foot
+   * inside the existing #gl WebGL context (ZERO extra renderers or canvases).
+   */
+  public renderFooterCross(timeSec: number, bass: number, active: boolean): void {
+    if (this.disposed || !this.renderer || !this.scene || !this.camera || !this.footerCrossGroup) return;
+    if (!active) {
+      if (this.footerCrossGroup.visible) {
+        this.footerCrossGroup.visible = false;
+        this.scene.environment = null;
+        this.footerMode = false;
+        this.renderer.clear();
+      }
+      return;
+    }
+
+    if (!this.footerMode) {
+      this.scene.environment = this.footerEnvRT?.texture ?? null;
+      this.footerMode = true;
+    }
+    if (this.saintGroup) this.saintGroup.visible = false;
+    if (this.embers) this.embers.visible = false;
+    this.footerCrossGroup.visible = true;
+
+    const w = window.innerWidth || 1440;
+    const isMobile = w <= 760;
+    const sway = this.reducedMotion ? 0 : Math.sin(timeSec * 0.42) * 0.10;
+    this.footerCrossGroup.position.set(0, isMobile ? 0.18 : -0.42, 0);
+    this.footerCrossGroup.rotation.set(0.06, -0.32 + sway + this.pointerX * 0.10, 0);
+    this.footerCrossGroup.scale.setScalar((isMobile ? 0.68 : 0.80) + bass * 0.03);
+
+    if (this.footerRingGroup) {
+      this.footerRingGroup.rotation.y = this.reducedMotion ? 0.45 : -timeSec * 0.26;
+    }
+    if (this.footerGlowMat) {
+      this.footerGlowMat.uniforms.uTime.value = timeSec;
+      this.footerGlowMat.uniforms.uAlpha.value = 1.0;
+    }
+    if (this.keyLight) {
+      this.keyLight.intensity = 2.6 + bass * 1.1;
+      this.keyLight.color.setHex(0xf4f7fc);
+    }
+    if (this.wingWhiteLight) {
+      this.wingWhiteLight.intensity = 1.4;
+      this.wingWhiteLight.color.setHex(0xe8eef6);
+    }
+    if (this.rimLight) this.rimLight.intensity = 26 + bass * 18;
+    if (this.backLight) this.backLight.intensity = 22 + bass * 14;
+    if (this.leftShoulderRim) this.leftShoulderRim.intensity = 0;
+
+    this.renderer.render(this.scene, this.camera);
+  }
+
   private disposeSceneResources(): void {
     this.scene?.traverse((obj) => {
       if (obj instanceof THREE.Mesh || obj instanceof THREE.Points) {
@@ -936,6 +1082,8 @@ export class SaintStage {
     });
     this.ownedTextures.forEach((t) => t.dispose());
     this.ownedTextures = [];
+    this.footerEnvRT?.dispose();
+    this.footerEnvRT = null;
   }
 
   public dispose(): void {
