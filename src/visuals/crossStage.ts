@@ -184,14 +184,15 @@ export class CrossStage {
       crossMesh.scale.setScalar(1.12);
       group.add(crossMesh);
 
-      // Chunky extruded glossy crimson "FALSE ✦ SAINT" orbital text ring (SC-46)
+      // True 3D extruded glossy crimson-chrome "FALSE ✦ SAINT" orbital text ring (SC-46)
       const { group: ringGroup } = createOrbitalRing(
         this.ownedTextures,
         () => this.disposed || this.initGen !== gen,
         () => this.render(this.lastProgress, this.lastTimeSec, this.lastBass),
       );
       ringGroup.scale.setScalar(1.06);
-      ringGroup.position.y = 0.24;
+      ringGroup.position.y = 0.80;
+      ringGroup.rotation.set(0.14, 0, -0.05);
       setOrbitalRingOpacity(ringGroup, 0);
       setOrbitalRingClipping(ringGroup, [this.crossClipPlane]);
       group.add(ringGroup);

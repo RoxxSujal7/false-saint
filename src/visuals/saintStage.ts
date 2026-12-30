@@ -373,11 +373,10 @@ export class SaintStage {
         () => this.disposed || this.renderer !== renderer,
         () => { /* live loop redraws automatically */ },
       );
-      footerRingGroup.scale.setScalar(1.05);
-      footerRingGroup.position.y = 0.28;
-      footerRingGroup.rotation.z = 0.24;
-      footerRingGroup.rotation.x = 0.16;
-      setOrbitalRingOpacity(footerRingGroup, 0.95);
+      footerRingGroup.scale.setScalar(0.98);
+      footerRingGroup.position.y = 0.72;
+      footerRingGroup.rotation.set(0.20, 0, -0.26);
+      setOrbitalRingOpacity(footerRingGroup, 0.98);
       footerCrossGroup.add(footerRingGroup);
 
       // Smoky ruby-magenta ambient glow plane behind Footer Cross (matches Live p85-live-footer-settled.png)
@@ -404,7 +403,7 @@ export class SaintStage {
             vec2 p = (vUv - vec2(0.5)) * 2.0;
             float radial = exp(-dot(p * vec2(0.85, 1.05), p * vec2(0.85, 1.05)) * 2.3);
             float wisps = 0.78 + 0.22 * sin(p.x * 5.0 + uTime * 0.45) * cos(p.y * 4.0 - uTime * 0.35);
-            float glow = radial * wisps * 0.92 * uAlpha;
+            float glow = radial * wisps * 0.78 * uAlpha;
             vec3 col = mix(vec3(0.55, 0.05, 0.22), vec3(0.95, 0.10, 0.30), radial);
             gl_FragColor = vec4(col * glow, clamp(glow, 0.0, 0.85));
           }
@@ -1046,9 +1045,9 @@ export class SaintStage {
     const w = window.innerWidth || 1440;
     const isMobile = w <= 760;
     const sway = this.reducedMotion ? 0 : Math.sin(timeSec * 0.42) * 0.10;
-    this.footerCrossGroup.position.set(0, isMobile ? 0.18 : -0.42, 0);
+    this.footerCrossGroup.position.set(0, isMobile ? -0.08 : -0.04, 0);
     this.footerCrossGroup.rotation.set(0.06, -0.32 + sway + this.pointerX * 0.10, 0);
-    this.footerCrossGroup.scale.setScalar((isMobile ? 0.68 : 0.80) + bass * 0.03);
+    this.footerCrossGroup.scale.setScalar((isMobile ? 0.56 : 0.80) + bass * 0.03);
 
     if (this.footerRingGroup) {
       this.footerRingGroup.rotation.y = this.reducedMotion ? 0.45 : -timeSec * 0.26;

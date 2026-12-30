@@ -197,6 +197,8 @@ export class MarkStage {
         () => this.render(this.lastTimeSec, this.lastBass),
       );
       ringGroup.scale.setScalar(0.92);
+      ringGroup.position.y = 0.62;
+      ringGroup.rotation.set(0.16, 0, -0.10);
       crossGroup.add(ringGroup);
 
       this.camera = camera;

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { CROSS_PATH } from '../data/festival';
+import { ORBITAL_GLYPHS } from './orbitalGlyphData';
 
 const HUB_Y = 18.6;
 const SCALE = 0.042;
@@ -383,7 +384,7 @@ export function createCrossEnvironment(renderer: THREE.WebGLRenderer): THREE.Web
   makeStrip(14, 1.8, 0xffffff, -5.2, 3.0, 3.2);
   makeStrip(10, 1.1, 0xe8edf5, -2.8, 5.2, 2.0);
   makeStrip(8, 0.9, 0xd8dee8, 2.2, 2.8, 4.4);
-  makeStrip(18, 2.4, 0x3b404c, 0, 0.6, 5.5); // subtle dark steel ambient wrap
+  makeStrip(18, 2.8, 0x9aa2b4, 0, 0.8, 5.5); // crisp front silver wrap for extruded orbital glyphs
 
   // Crimson rim strips positioned strictly at rear/side bevel angles
   makeStrip(12, 3.2, 0xff1e38, 6.2, -0.4, -1.0);
@@ -406,150 +407,285 @@ export function createCrossEnvironment(renderer: THREE.WebGLRenderer): THREE.Web
 }
 
 /**
- * Creates the chunky 3D-extruded glossy crimson metallic "FALSE ✦ SAINT" orbital
- * text ring matching Live SC-46 (p85-live-turn-ring-crop.png).
- * Uses 10 tightly-stacked concentric curved cylinder shells with MeshPhysicalMaterial
- * driven by the scene's studio PMREM environment — zero external font downloads.
+ * Creates the genuine 3D-extruded glossy crimson-chrome "FALSE ✦ SAINT" orbital
+ * text ring matching Live SC-46 (live_turn_62.png / live_footer_settled.png).
+ * Built from real vector outlines extracted from locally owned
+ * `public/assets/fonts/InterDisplay-Bold-t.woff2` (`ORBITAL_GLYPHS`), plus a
+ * hand-authored concave 4-point cross-star `✦`. Each glyph is extruded with
+ * crisp bevels, bent analytically onto radius R = 1.48 with rotated normals,
+ * and merged into ONE BufferGeometry with two material groups ([frontMat, sideMat])
+ * — zero runtime CanvasTexture, zero font-ready race, zero extra draw calls.
  */
-export function setOrbitalRingOpacity(group: THREE.Group, opacity: number): void {
+function forEachRingMaterial(
+  group: THREE.Group,
+  fn: (m: THREE.MeshPhysicalMaterial | THREE.MeshBasicMaterial) => void,
+): void {
   group.traverse((obj) => {
     if (obj instanceof THREE.Mesh) {
-      const m = obj.material;
-      if (m instanceof THREE.MeshPhysicalMaterial || m instanceof THREE.MeshBasicMaterial) {
-        m.opacity = opacity;
+      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+      for (const m of mats) {
+        if (m instanceof THREE.MeshPhysicalMaterial || m instanceof THREE.MeshBasicMaterial) {
+          fn(m);
+        }
       }
     }
+  });
+}
+
+export function setOrbitalRingOpacity(group: THREE.Group, opacity: number): void {
+  const clamped = Math.max(0, Math.min(1, opacity));
+  const useTransparent = clamped < 0.995;
+  forEachRingMaterial(group, (m) => {
+    if (m.transparent !== useTransparent) {
+      m.transparent = useTransparent;
+      m.needsUpdate = true;
+    }
+    m.depthWrite = clamped >= 0.25;
+    m.opacity = clamped;
   });
 }
 
 export function setOrbitalRingClipping(group: THREE.Group, planes: THREE.Plane[]): void {
-  group.traverse((obj) => {
-    if (obj instanceof THREE.Mesh) {
-      const m = obj.material;
-      if (m instanceof THREE.MeshPhysicalMaterial || m instanceof THREE.MeshBasicMaterial) {
-        m.clippingPlanes = planes;
-      }
-    }
+  forEachRingMaterial(group, (m) => {
+    m.clippingPlanes = planes;
   });
 }
 
-function drawFourPointStar(ctx: CanvasRenderingContext2D, cx: number, cy: number, rx: number, ry: number): void {
-  ctx.beginPath();
-  ctx.moveTo(cx, cy - ry);
-  ctx.quadraticCurveTo(cx + rx * 0.14, cy - ry * 0.14, cx + rx, cy);
-  ctx.quadraticCurveTo(cx + rx * 0.14, cy + ry * 0.14, cx, cy + ry);
-  ctx.quadraticCurveTo(cx - rx * 0.14, cy + ry * 0.14, cx - rx, cy);
-  ctx.quadraticCurveTo(cx - rx * 0.14, cy - ry * 0.14, cx, cy - ry);
-  ctx.closePath();
-  ctx.fill();
+function subdividePolygon(
+  pts: ReadonlyArray<readonly [number, number]>,
+  maxStep: number,
+): [number, number][] {
+  const out: [number, number][] = [];
+  const n = pts.length;
+  for (let i = 0; i < n; i++) {
+    const a = pts[i];
+    const b = pts[(i + 1) % n];
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const len = Math.hypot(dx, dy);
+    const segs = Math.max(1, Math.ceil(len / maxStep));
+    for (let s = 0; s < segs; s++) {
+      const t = s / segs;
+      out.push([a[0] + dx * t, a[1] + dy * t]);
+    }
+  }
+  return out;
+}
+
+function buildStarShape(rx: number, ry: number): THREE.Shape {
+  const s = new THREE.Shape();
+  s.moveTo(0, ry);
+  s.quadraticCurveTo(rx * 0.14, ry * 0.14, rx, 0);
+  s.quadraticCurveTo(rx * 0.14, -ry * 0.14, 0, -ry);
+  s.quadraticCurveTo(-rx * 0.14, -ry * 0.14, -rx, 0);
+  s.quadraticCurveTo(-rx * 0.14, ry * 0.14, 0, ry);
+  return s;
+}
+
+function buildGlyphShapes(token: string, capH: number): { shapes: THREE.Shape[]; width: number } {
+  if (token === '✦') {
+    const w = capH * 0.64;
+    return { shapes: [buildStarShape(w * 0.5, capH * 0.54)], width: w };
+  }
+  const g = ORBITAL_GLYPHS[token];
+  if (!g) return { shapes: [], width: 0 };
+
+  const shapes: THREE.Shape[] = [];
+  const maxStep = 0.085; // ensures straight bars bend smoothly around the cylinder
+  for (const outer of g.outers) {
+    const sub = subdividePolygon(outer, maxStep);
+    const shape = new THREE.Shape();
+    sub.forEach(([x, y], idx) => {
+      if (idx === 0) shape.moveTo(x * capH, y * capH);
+      else shape.lineTo(x * capH, y * capH);
+    });
+    shape.closePath();
+    for (const hole of g.holes) {
+      const hSub = subdividePolygon(hole, maxStep);
+      const path = new THREE.Path();
+      hSub.forEach(([x, y], idx) => {
+        if (idx === 0) path.moveTo(x * capH, y * capH);
+        else path.lineTo(x * capH, y * capH);
+      });
+      path.closePath();
+      shape.holes.push(path);
+    }
+    shapes.push(shape);
+  }
+  return { shapes, width: g.width * capH };
+}
+
+/**
+ * Analytically bends a centered planar ExtrudeGeometry around the Y axis onto
+ * cylinder radius `R`, transforming both positions and normals without losing
+ * sharp bevel crease reflections.
+ */
+function bendGlyphOntoCylinder(
+  geo: THREE.BufferGeometry,
+  angleCenter: number,
+  radius: number,
+): THREE.BufferGeometry {
+  const work = geo.index ? geo.toNonIndexed() : geo.clone();
+  const pos = work.attributes.position as THREE.BufferAttribute;
+  const norm = work.attributes.normal as THREE.BufferAttribute;
+  for (let i = 0; i < pos.count; i++) {
+    const lx = pos.getX(i);
+    const ly = pos.getY(i);
+    const lz = pos.getZ(i);
+    const theta = angleCenter + lx / radius;
+    const sinT = Math.sin(theta);
+    const cosT = Math.cos(theta);
+    const r = radius + lz;
+    pos.setXYZ(i, r * sinT, ly, r * cosT);
+
+    const nx = norm.getX(i);
+    const ny = norm.getY(i);
+    const nz = norm.getZ(i);
+    // Rotate normal by cylinder tangent frame: X -> (cosT,0,-sinT), Y -> (0,1,0), Z -> (sinT,0,cosT)
+    const rnx = nx * cosT + nz * sinT;
+    const rny = ny;
+    const rnz = -nx * sinT + nz * cosT;
+    const len = Math.hypot(rnx, rny, rnz) || 1;
+    norm.setXYZ(i, rnx / len, rny / len, rnz / len);
+  }
+  pos.needsUpdate = true;
+  norm.needsUpdate = true;
+  return work;
+}
+
+function mergeMultiMaterialGeometries(parts: THREE.BufferGeometry[]): THREE.BufferGeometry {
+  const g0Pos: number[] = [];
+  const g0Norm: number[] = [];
+  const g1Pos: number[] = [];
+  const g1Norm: number[] = [];
+
+  for (const part of parts) {
+    const p = part.attributes.position as THREE.BufferAttribute;
+    const n = part.attributes.normal as THREE.BufferAttribute;
+    const groups = part.groups.length > 0
+      ? part.groups
+      : [{ start: 0, count: p.count, materialIndex: 0 }];
+    for (const grp of groups) {
+      const targetPos = grp.materialIndex === 1 ? g1Pos : g0Pos;
+      const targetNorm = grp.materialIndex === 1 ? g1Norm : g0Norm;
+      const end = grp.start + grp.count;
+      for (let i = grp.start; i < end; i++) {
+        targetPos.push(p.getX(i), p.getY(i), p.getZ(i));
+        targetNorm.push(n.getX(i), n.getY(i), n.getZ(i));
+      }
+    }
+  }
+
+  const g0Count = g0Pos.length / 3;
+  const g1Count = g1Pos.length / 3;
+  const totalPos = new Float32Array(g0Pos.length + g1Pos.length);
+  const totalNorm = new Float32Array(g0Norm.length + g1Norm.length);
+  totalPos.set(g0Pos, 0);
+  totalPos.set(g1Pos, g0Pos.length);
+  totalNorm.set(g0Norm, 0);
+  totalNorm.set(g1Norm, g0Norm.length);
+
+  const merged = new THREE.BufferGeometry();
+  merged.setAttribute('position', new THREE.BufferAttribute(totalPos, 3));
+  merged.setAttribute('normal', new THREE.BufferAttribute(totalNorm, 3));
+  merged.addGroup(0, g0Count, 0);
+  merged.addGroup(g0Count, g1Count, 1);
+  merged.computeBoundingSphere();
+  merged.computeBoundingBox();
+  return merged;
 }
 
 export function createOrbitalRing(
-  ownedTextures: THREE.Texture[],
-  isDisposed: () => boolean,
-  onRedraw: () => void,
+  _ownedTextures: THREE.Texture[],
+  _isDisposed: () => boolean,
+  _onRedraw: () => void,
 ): { group: THREE.Group; ringMesh: THREE.Mesh } {
-  const canvas = document.createElement('canvas');
-  canvas.width = 2048;
-  canvas.height = 256;
-
-  const paintRing = () => {
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    // Solid bold uppercase typography for real 3D metallic extrusion (alphaTest cutout)
-    ctx.font = '800 156px "D", "I", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#ffffff';
-
-    const letters: Array<{ x: number; ch: string }> = [
-      { x: 102, ch: 'F' },
-      { x: 222, ch: 'A' },
-      { x: 342, ch: 'L' },
-      { x: 458, ch: 'S' },
-      { x: 574, ch: 'E' },
-      { x: 816, ch: 'S' },
-      { x: 938, ch: 'A' },
-      { x: 1034, ch: 'I' },
-      { x: 1138, ch: 'N' },
-      { x: 1262, ch: 'T' },
-      { x: 1474, ch: 'F' },
-      { x: 1594, ch: 'A' },
-      { x: 1712, ch: 'L' },
-      { x: 1824, ch: 'S' },
-      { x: 1940, ch: 'E' },
-    ];
-    for (const item of letters) {
-      ctx.fillText(item.ch, item.x, 132);
-    }
-    // Signature 4-point cross-star spacers between words (matches live orbital ring)
-    drawFourPointStar(ctx, 696, 128, 42, 68);
-    drawFourPointStar(ctx, 1368, 128, 42, 68);
+  const radius = 1.48;
+  const capH = 0.28;
+  const depth = 0.048;
+  const extrudeOpts: THREE.ExtrudeGeometryOptions = {
+    depth,
+    bevelEnabled: true,
+    bevelThickness: 0.007,
+    bevelSize: 0.005,
+    bevelSegments: 2,
+    curveSegments: 8,
   };
 
-  paintRing();
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.anisotropy = 4;
-  ownedTextures.push(tex);
+  // Exact live loop around 360°: FALSE ✦ SAINT ✦ FALSE ✦ SAINT ✦
+  const sequence = [
+    'F', 'A', 'L', 'S', 'E', '✦',
+    'S', 'A', 'I', 'N', 'T', '✦',
+    'F', 'A', 'L', 'S', 'E', '✦',
+    'S', 'A', 'I', 'N', 'T', '✦',
+  ];
 
-  if (typeof document !== 'undefined' && document.fonts?.ready) {
-    void document.fonts.ready
-      .then(() => {
-        if (isDisposed()) return;
-        paintRing();
-        tex.needsUpdate = true;
-        onRedraw();
-      })
-      .catch((err) => {
-        console.warn('[crossGeometry] document.fonts.ready rejected:', err);
-      });
+  const built = sequence.map((token) => buildGlyphShapes(token, capH));
+  const totalGlyphW = built.reduce((sum, b) => sum + b.width, 0);
+  const circumference = 2 * Math.PI * radius;
+  // Slightly wider breathing room around 4-point star spacers
+  const gapWeights = sequence.map((tok, i) => {
+    const next = sequence[(i + 1) % sequence.length];
+    return tok === '✦' || next === '✦' ? 1.45 : 1.0;
+  });
+  const totalWeight = gapWeights.reduce((a, b) => a + b, 0);
+  const unitGap = Math.max(0.05, (circumference - totalGlyphW) / totalWeight);
+
+  const parts: THREE.BufferGeometry[] = [];
+  let arcCursor = 0;
+  for (let i = 0; i < sequence.length; i++) {
+    const { shapes, width } = built[i];
+    const centerArc = arcCursor + width * 0.5;
+    // Rotate starting phase so front-facing view reads "SAINT ✦ FALSE" immediately
+    const angle = centerArc / radius - Math.PI * 0.58;
+    if (shapes.length > 0) {
+      const raw = new THREE.ExtrudeGeometry(shapes, extrudeOpts);
+      raw.translate(0, 0, -depth * 0.5);
+      const bent = bendGlyphOntoCylinder(raw, angle, radius);
+      raw.dispose();
+      parts.push(bent);
+    }
+    arcCursor += width + gapWeights[i] * unitGap;
   }
 
+  const mergedGeo = mergeMultiMaterialGeometries(parts);
+  parts.forEach((p) => p.dispose());
+
+  // Glossy crimson-chrome front/back faces catching crisp silver studio highlights
+  const frontMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color(0xe61c3a),
+    emissive: new THREE.Color(0x3b040e),
+    emissiveIntensity: 0.48,
+    metalness: 0.96,
+    roughness: 0.18,
+    clearcoat: 0.92,
+    clearcoatRoughness: 0.08,
+    envMapIntensity: 3.1,
+    transparent: false,
+    opacity: 1,
+    side: THREE.FrontSide,
+    depthWrite: true,
+  });
+
+  // Deep ruby-chrome extruded bevels & side walls
+  const sideMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color(0x9c0a20),
+    emissive: new THREE.Color(0x240208),
+    emissiveIntensity: 0.40,
+    metalness: 0.94,
+    roughness: 0.24,
+    clearcoat: 0.65,
+    clearcoatRoughness: 0.14,
+    envMapIntensity: 2.45,
+    transparent: false,
+    opacity: 1,
+    side: THREE.FrontSide,
+    depthWrite: true,
+  });
+
+  const ringMesh = new THREE.Mesh(mergedGeo, [frontMat, sideMat]);
+  ringMesh.name = 'orbitalRingExtruded';
   const group = new THREE.Group();
-  const layers = 10;
-  const innerR = 1.375;
-  const outerR = 1.448;
-  const height = 0.34;
-  let outerMesh: THREE.Mesh | null = null;
-
-  for (let i = 0; i < layers; i++) {
-    const t = i / (layers - 1);
-    const r = innerR + (outerR - innerR) * t;
-    const geo = new THREE.CylinderGeometry(r, r, height, 96, 1, true);
-    // Deep ruby extruded side stack transitioning to high-gloss crimson-chrome outer face
-    const col = new THREE.Color().lerpColors(
-      new THREE.Color(0x3a020b),
-      new THREE.Color(t > 0.88 ? 0xf21636 : 0xa60920),
-      Math.pow(t, 0.8),
-    );
-    const mat = new THREE.MeshPhysicalMaterial({
-      color: col,
-      emissive: new THREE.Color(t > 0.85 ? 0x6e0414 : 0x240107),
-      emissiveIntensity: t > 0.85 ? 0.55 : 0.25,
-      map: tex,
-      alphaMap: tex,
-      alphaTest: 0.42,
-      metalness: t > 0.85 ? 0.94 : 0.88,
-      roughness: t > 0.85 ? 0.14 : 0.30,
-      clearcoat: t > 0.85 ? 0.78 : 0.35,
-      clearcoatRoughness: 0.12,
-      envMapIntensity: t > 0.85 ? 2.45 : 1.35,
-      transparent: true,
-      opacity: 1,
-      side: THREE.DoubleSide,
-      depthWrite: true,
-    });
-    const mesh = new THREE.Mesh(geo, mat);
-    mesh.position.y = 0.42;
-    group.add(mesh);
-    if (i === layers - 1) outerMesh = mesh;
-  }
-
-  group.rotation.z = -0.07;
-  group.rotation.x = 0.14;
-  return { group, ringMesh: outerMesh! };
+  group.add(ringMesh);
+  return { group, ringMesh };
 }
