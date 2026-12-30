@@ -120,13 +120,13 @@ export class SaintStage {
       const ambient = new THREE.AmbientLight(0x160206, 0.55);
       scene.add(ambient);
 
-      const keyLight = new THREE.DirectionalLight(0xff2a46, 3.1);
-      keyLight.position.set(4.0, 2.4, 3.8);
+      const keyLight = new THREE.DirectionalLight(0xff1a36, 2.85);
+      keyLight.position.set(4.6, 2.0, 3.1);
       scene.add(keyLight);
 
-      // White-pink edge light reproducing the bright studio highlight on the upper-right wing feathers
-      const wingWhiteLight = new THREE.DirectionalLight(0xffe6ec, 2.35);
-      wingWhiteLight.position.set(3.4, 3.8, 2.8);
+      // Restrained upper-right pink-white wing rim (softened so nose bridge stays velvety crimson, not peach)
+      const wingWhiteLight = new THREE.DirectionalLight(0xffdce6, 1.05);
+      wingWhiteLight.position.set(4.8, 3.4, 1.6);
       scene.add(wingWhiteLight);
 
       const rimLight = new THREE.PointLight(0xde122c, 16, 18, 1.4);
@@ -634,10 +634,10 @@ export class SaintStage {
       // Dramatic Hero illumination vs dark moody crimson-rimmed Creed side profile
       const creedDark = Math.max(0.08, 1 - easedShift * 0.90);
       if (this.keyLight) {
-        this.keyLight.intensity = (2.1 + energy * 3.8 + breath * 0.25) * creedDark * alpha;
+        this.keyLight.intensity = (1.95 + energy * 3.4 + breath * 0.22) * creedDark * alpha;
       }
       if (this.wingWhiteLight) {
-        this.wingWhiteLight.intensity = (2.35 + energy * 1.4) * Math.max(0, 1 - easedShift * 1.15) * alpha;
+        this.wingWhiteLight.intensity = (1.05 + energy * 0.95) * Math.max(0, 1 - easedShift * 1.15) * alpha;
       }
       if (this.rimLight) {
         this.rimLight.intensity = (12 + energy * 20) * (0.30 + 0.70 * creedDark) * alpha;

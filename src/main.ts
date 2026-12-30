@@ -505,6 +505,11 @@ function boot(): void {
     if (mnbLabel) mnbLabel.textContent = open ? 'Close' : 'Menu';
     document.documentElement.classList.toggle('menu-open', open);
     document.body.classList.toggle('menu-open', open);
+    if (open) {
+      menu?.querySelector<HTMLAnchorElement>('.menu-nav a')?.focus({ preventScroll: true });
+    } else if (document.activeElement && menu?.contains(document.activeElement)) {
+      mnb?.focus({ preventScroll: true });
+    }
   };
 
   mnb?.addEventListener('click', () => setMenuOpen(!menuOpen));

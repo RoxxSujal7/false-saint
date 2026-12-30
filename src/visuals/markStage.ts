@@ -67,7 +67,7 @@ export class MarkStage {
       });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.15;
+      renderer.toneMappingExposure = 1.28;
       renderer.setClearColor(0x060103, 1);
       renderer.domElement.className = 'mark-gl';
       renderer.domElement.setAttribute('aria-hidden', 'true');
@@ -161,18 +161,22 @@ export class MarkStage {
       smokeQuad.renderOrder = -10;
       scene.add(smokeQuad);
 
-      // Lighting tailored to match ref-12-spread.png (dark gunmetal face + crisp red bevel outline)
-      scene.add(new THREE.AmbientLight(0x160408, 0.5));
+      // Lighting tailored to match 19_spread_wall_52s_f1560.jpg (bright brushed silver-gunmetal face + crisp red bevel outline)
+      scene.add(new THREE.AmbientLight(0x1f0a10, 0.65));
 
-      const key = new THREE.DirectionalLight(0xf2f4f8, 2.8);
-      key.position.set(-3.4, 3.6, 4.2);
+      const key = new THREE.DirectionalLight(0xf6f8fc, 4.4);
+      key.position.set(-3.2, 3.4, 4.6);
       scene.add(key);
 
-      const rimL = new THREE.PointLight(0xff1e38, 22, 12);
+      const frontFill = new THREE.DirectionalLight(0xd6dce8, 2.1);
+      frontFill.position.set(1.6, 1.2, 4.8);
+      scene.add(frontFill);
+
+      const rimL = new THREE.PointLight(0xff1e38, 24, 12);
       rimL.position.set(-3.0, -0.6, -0.6);
       scene.add(rimL);
 
-      const rimR = new THREE.PointLight(0xde122c, 26, 12);
+      const rimR = new THREE.PointLight(0xde122c, 28, 12);
       rimR.position.set(3.1, -0.4, -0.5);
       scene.add(rimR);
 
@@ -181,6 +185,8 @@ export class MarkStage {
 
       const crossGeo = buildFacetedCrossGeometry();
       const crossMat = createGunmetalCrossMaterial(this.ownedTextures);
+      crossMat.envMapIntensity = 2.65;
+      crossMat.color.setHex(0xe2e6ee);
       const crossMesh = new THREE.Mesh(crossGeo, crossMat);
       crossMesh.scale.setScalar(0.86);
       crossGroup.add(crossMesh);

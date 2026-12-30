@@ -637,13 +637,13 @@ main, header, footer {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.18s var(--e), visibility 0s linear 0.18s;
+  transition: opacity 0.14s ease, visibility 0s linear 0.14s;
 }
 #menu.open {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition: opacity 0.18s var(--e), visibility 0s linear 0s;
+  transition: opacity 0.08s ease, visibility 0s linear 0s;
 }
 .menu-inner {
   display: grid;
