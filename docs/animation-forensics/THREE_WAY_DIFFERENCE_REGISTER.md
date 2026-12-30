@@ -14,3 +14,24 @@
 | `3W-10` | Hall `NOW` | Solid front-gable occlusion & transom doors | `74.0s` | `f2220` | Solid black front gable w/ crimson cross, 5 windows & glowing transom | Matches | Verified fixed in Phase 7 (`ea0a031`, `PixSim 96.4%`, `ColorHist 100.0%`) | `.htag` pills kept intentionally for A11y | — | — | Preserve intact | `src/visuals/hallWireframe.ts` | — | High | **Fixed** |
 | `3W-11` | Turn | `VF-015` Saint→Cross handoff | `47–50s` | `f1410–f1500` | Continuous slice morph into gunmetal cross & ring | Matches | Verified fixed in Phase 6 (`46f0f7b`) | — | Pacing improved by `3W-04` (`280vh`) | — | Preserve intact | `src/visuals/crossStage.ts` | — | High | **Fixed** |
 | `3W-12` | Lineup / Timetable | Hover states & lingering crimson Saint | `33–40s` | `f0990–f1200` | Full-row `#fff` + `NAVE` white `▶` + lingering red Saint | Matches | Verified fixed in Phase 7 (`ea0a031`, `PixSim 94.8%`) | — | — | — | Preserve intact | `src/styles/main.css` | — | High | **Fixed** |
+
+---
+
+## Phase 7.1 Status Reconciliation Addendum (2026-12-30)
+
+Historical rows above are preserved verbatim as pre-fix forensic snapshots. Current authoritative implementation statuses after commits `44db657`, `9450bcc`, and Phase 7.1:
+
+| ID | Pre-Fix Status (Above) | **Authoritative Post-Phase-7.1 Status** | Verified Evidence |
+|---|---|---|---|
+| `3W-01` | Open | **Fixed** | Bare-chest base texture + `uReveal` left-to-right shader (`0.55–4.55s` from gate click `t = 0`), one-shot guarded (`44db657` + Phase 7.1) |
+| `3W-02` | Open | **Fixed** | `.hero-wordmark` `clamp(92px,19.5vw,355px)`, Saint desktop scale `1.03` (`44db657`) |
+| `3W-03` | Open | **Fixed** | Halftone dot aura + horizontal scanlines + reduced-motion-gated pixel dashes (`44db657`) |
+| `3W-04` | Open | **Fixed** | `.hero-bottom` locked `opacity: 0; transition: none` pre-gate, `#creed` **`240vh`**, `#turn` **`320vh`** (exact live match at `1916×1046` & `1440×900`!) |
+| `3W-05` | Open | **Fixed** | Saturated crimson lighting (`keyLight 0xff0a24/3.25`, `wingWhiteLight 0xff3858/0.48`, `exposure 1.12`) (`44db657`) |
+| `3W-06` | Blocked | **Blocked** *(preserved)* | Upstream `st_side-1.webp` non-existent; proprietary 3D mesh embedded in `app-c98d89.js` (never extracted) |
+| `3W-07` | Deferred | **Deferred** *(preserved)* | Sporadic 2-frame wordmark glitch deferred for readability & vestibular comfort |
+| `3W-08` | Open | **Fixed** | Passive `scroll` listener runs `syncCursorFromTarget(document.elementFromPoint(curX, curY))` + `applyCursorPos()`; verified cleared on scroll to empty `#spread` |
+| `3W-09` | Open | **Fixed** | Tablet `768×1024` & mobile `.passes` centered (`9450bcc`, verified in `af-fin-768-tickets.png`) |
+| `3W-10` | Fixed | **Fixed** *(no regression)* | Hall `NOW` solid black gable occlusion + crimson cross & transom (`ea0a031`) |
+| `3W-11` | Fixed | **Fixed** *(no regression)* | `VF-015` Saint→Cross morph verified across `320vh` forward & reverse (`p71-turn-30-mid.png` / `p71-turn-30-rev.png`) |
+| `3W-12` | Fixed | **Fixed** *(no regression)* | Lineup & Timetable hover states preserved (`ea0a031`) |

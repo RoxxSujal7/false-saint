@@ -1,0 +1,82 @@
+[
+  {
+    "pair": "hero_settled_1916",
+    "mp4_crop": "0,48,1916,1046 (1916x998)",
+    "vs_mp4_norm_y48": {
+      "pix_sim": 87.6,
+      "ssim": 44.6,
+      "color_hist": 93.6
+    },
+    "vs_mp4_legacy_y68": {
+      "pix_sim": 87.8,
+      "ssim": 47.0,
+      "color_hist": 93.3
+    },
+    "vs_live_aspect_safe": {
+      "pix_sim": 86.3,
+      "ssim": 40.7,
+      "color_hist": 93.9
+    },
+    "imgdiff_layout_vs_mp4_norm": 50.7
+  },
+  {
+    "pair": "hero_mid_write_1916",
+    "mp4_crop": "0,48,1916,1046 (1916x998)",
+    "vs_mp4_norm_y48": {
+      "pix_sim": 89.1,
+      "ssim": 50.7,
+      "color_hist": 94.3
+    },
+    "vs_mp4_legacy_y68": {
+      "pix_sim": 89.4,
+      "ssim": 54.4,
+      "color_hist": 94.0
+    },
+    "vs_live_aspect_safe": {
+      "pix_sim": 86.3,
+      "ssim": 40.0,
+      "color_hist": 94.3
+    },
+    "imgdiff_layout_vs_mp4_norm": 52.4
+  },
+  {
+    "pair": "hero_1440",
+    "mp4_crop": "0,48,1916,1046 (1916x998)",
+    "vs_mp4_norm_y48": {
+      "pix_sim": 89.9,
+      "ssim": 60.3,
+      "color_hist": 91.9
+    },
+    "vs_mp4_legacy_y68": {
+      "pix_sim": 90.2,
+      "ssim": 63.1,
+      "color_hist": 91.6
+    },
+    "vs_live_aspect_safe": {
+      "pix_sim": 89.0,
+      "ssim": 59.7,
+      "color_hist": 95.0
+    },
+    "imgdiff_layout_vs_mp4_norm": 45.3
+  },
+  {
+    "pair": "turn_mid_1916",
+    "mp4_crop": "0,48,1916,1046 (1916x998)",
+    "vs_mp4_norm_y48": {
+      "pix_sim": 90.0,
+      "ssim": 10.7,
+      "color_hist": 86.2
+    },
+    "vs_mp4_legacy_y68": {
+      "pix_sim": 90.3,
+      "ssim": 16.7,
+      "color_hist": 86.2
+    },
+    "vs_live_aspect_safe": {
+      "pix_sim": 91.1,
+      "ssim": 26.9,
+      "color_hist": 85.3
+    },
+    "imgdiff_layout_vs_mp4_norm": 30.0
+  }
+]
