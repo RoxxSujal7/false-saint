@@ -1,0 +1,48 @@
+﻿{
+  "mode": "layout",
+  "original": {
+    "width": 1440,
+    "height": 900
+  },
+  "clone": {
+    "width": 1440,
+    "height": 900
+  },
+  "compared_at": {
+    "width": 480,
+    "height": 300
+  },
+  "height_delta_pct": 0.0,
+  "score": 37.5,
+  "verdict": "different",
+  "regions": [
+    {
+      "x": 0,
+      "y": 120,
+      "w": 1440,
+      "h": 780,
+      "cells": 56,
+      "where": "middle centre"
+    },
+    {
+      "x": 240,
+      "y": 0,
+      "w": 840,
+      "h": 120,
+      "cells": 7,
+      "where": "top centre"
+    },
+    {
+      "x": 0,
+      "y": 480,
+      "w": 120,
+      "h": 240,
+      "cells": 2,
+      "where": "middle left"
+    }
+  ],
+  "files": {
+    "original": "docs\\phase-1\\screenshots\\ref\\ref-06-stage.png",
+    "clone": "docs\\phase-3\\screenshots\\p3-m1-stage-v3.png"
+  }
+}

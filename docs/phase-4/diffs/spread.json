@@ -1,0 +1,57 @@
+﻿{
+  "mode": "layout",
+  "original": {
+    "width": 1440,
+    "height": 900
+  },
+  "clone": {
+    "width": 1440,
+    "height": 900
+  },
+  "compared_at": {
+    "width": 480,
+    "height": 300
+  },
+  "height_delta_pct": 0.0,
+  "score": 32.1,
+  "verdict": "different",
+  "regions": [
+    {
+      "x": 0,
+      "y": 120,
+      "w": 840,
+      "h": 780,
+      "cells": 23,
+      "where": "middle left"
+    },
+    {
+      "x": 840,
+      "y": 120,
+      "w": 480,
+      "h": 720,
+      "cells": 15,
+      "where": "middle right"
+    },
+    {
+      "x": 0,
+      "y": 720,
+      "w": 360,
+      "h": 180,
+      "cells": 5,
+      "where": "bottom left"
+    },
+    {
+      "x": 600,
+      "y": 600,
+      "w": 120,
+      "h": 120,
+      "cells": 1,
+      "where": "bottom centre"
+    }
+  ],
+  "files": {
+    "original": "docs\\phase-1\\screenshots\\ref\\ref-12-spread.png",
+    "clone": "docs\\phase-4\\screenshots\\p4-v2-spread.png"
+  },
+  "diff_image": "docs\\phase-4\\diffs\\diff-spread.png"
+}

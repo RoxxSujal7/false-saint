@@ -1,0 +1,40 @@
+﻿{
+  "mode": "layout",
+  "original": {
+    "width": 1440,
+    "height": 900
+  },
+  "clone": {
+    "width": 1440,
+    "height": 900
+  },
+  "compared_at": {
+    "width": 480,
+    "height": 300
+  },
+  "height_delta_pct": 0.0,
+  "score": 52.8,
+  "verdict": "partly",
+  "regions": [
+    {
+      "x": 240,
+      "y": 0,
+      "w": 960,
+      "h": 900,
+      "cells": 35,
+      "where": "middle centre"
+    },
+    {
+      "x": 240,
+      "y": 240,
+      "w": 120,
+      "h": 120,
+      "cells": 1,
+      "where": "top left"
+    }
+  ],
+  "files": {
+    "original": "docs\\phase-1\\screenshots\\ref\\ref-02-hero.png",
+    "clone": "docs\\phase-2\\screenshots\\p2-02-hero.png"
+  }
+}

@@ -1,0 +1,81 @@
+﻿{
+  "mode": "layout",
+  "original": {
+    "width": 1440,
+    "height": 900
+  },
+  "clone": {
+    "width": 1440,
+    "height": 900
+  },
+  "compared_at": {
+    "width": 480,
+    "height": 300
+  },
+  "height_delta_pct": 0.0,
+  "score": 40.3,
+  "verdict": "different",
+  "regions": [
+    {
+      "x": 240,
+      "y": 120,
+      "w": 1080,
+      "h": 360,
+      "cells": 12,
+      "where": "top centre"
+    },
+    {
+      "x": 840,
+      "y": 360,
+      "w": 600,
+      "h": 240,
+      "cells": 6,
+      "where": "middle right"
+    },
+    {
+      "x": 600,
+      "y": 600,
+      "w": 360,
+      "h": 240,
+      "cells": 5,
+      "where": "bottom centre"
+    },
+    {
+      "x": 0,
+      "y": 720,
+      "w": 360,
+      "h": 180,
+      "cells": 5,
+      "where": "bottom left"
+    },
+    {
+      "x": 1200,
+      "y": 840,
+      "w": 240,
+      "h": 60,
+      "cells": 2,
+      "where": "bottom right"
+    },
+    {
+      "x": 120,
+      "y": 0,
+      "w": 120,
+      "h": 120,
+      "cells": 1,
+      "where": "top left"
+    },
+    {
+      "x": 0,
+      "y": 240,
+      "w": 120,
+      "h": 120,
+      "cells": 1,
+      "where": "top left"
+    }
+  ],
+  "files": {
+    "original": "docs\\phase-1\\screenshots\\ref\\ref-08-turn-full.png",
+    "clone": "docs\\phase-4\\screenshots\\p4-v2-turn-late.png"
+  },
+  "diff_image": "docs\\phase-4\\diffs\\diff-turn-late.png"
+}
