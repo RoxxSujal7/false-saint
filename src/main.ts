@@ -390,8 +390,17 @@ function boot(): void {
       drawSprayOval(c, 11 + i * 12, false);
     });
   };
+  const onResizeFallback = () => {
+    paintSprays();
+    if (!ro) {
+      crossStage?.resize();
+      markStage?.resize();
+      stageFilm?.resize();
+      hallWireframe?.resize();
+    }
+  };
   requestAnimationFrame(paintSprays);
-  window.addEventListener('resize', paintSprays);
+  window.addEventListener('resize', onResizeFallback);
 
   // ResizeObserver resizes only the observed stage containers (saintStage owns its own window resize)
   let ro: ResizeObserver | null = null;
@@ -761,6 +770,8 @@ function boot(): void {
     return Math.max(0, Math.min(1, -r.top / total));
   };
 
+  let lastSeamPct = '';
+  let lastSeamOpacity = '';
   const turnStick = document.querySelector<HTMLElement>('.turn-stick');
   let saintActive = true;
   let turnActive = true;
@@ -845,9 +856,17 @@ function boot(): void {
           const u = (tp - 0.72) / 0.28;
           seamPct = 24 + u * u * 44; // 24% -> 68% (bottom dagger tip under seam)
         }
-        const seamOpacity = tp > 0.08 && tp < 0.96 ? 1 : 0;
-        turnStick.style.setProperty('--turn-seam', `${seamPct.toFixed(2)}%`);
-        turnStick.style.setProperty('--turn-seam-opacity', String(seamOpacity));
+        const seamOpacity = tp > 0.08 && tp < 0.96 ? '1' : '0';
+        const seamStr = seamPct.toFixed(2);
+        if (seamStr !== lastSeamPct) {
+          lastSeamPct = seamStr;
+          turnStick.style.setProperty('--turn-seam', `${seamStr}%`);
+          turnStick.style.setProperty('--turn-seam-vh', `${seamStr}vh`);
+        }
+        if (seamOpacity !== lastSeamOpacity) {
+          lastSeamOpacity = seamOpacity;
+          turnStick.style.setProperty('--turn-seam-opacity', seamOpacity);
+        }
       }
       crossStage.render(tp, tSec, bass);
     }
@@ -949,7 +968,11 @@ function boot(): void {
     window.addEventListener('blur', hideCursor);
   }
 
-  window.addEventListener('pagehide', () => {
+  window.addEventListener('pagehide', (e) => {
+    if (e.persisted) {
+      stopLoop();
+      return;
+    }
     tornDown = true;
     stopLoop();
     intervalIds.forEach((id) => window.clearInterval(id));
@@ -957,7 +980,7 @@ function boot(): void {
     if (idleTimer !== null) window.clearTimeout(idleTimer);
     ro?.disconnect();
     io?.disconnect();
-    window.removeEventListener('resize', paintSprays);
+    window.removeEventListener('resize', onResizeFallback);
     document.removeEventListener('visibilitychange', onVisibilityChange);
     if (onCursorMove) window.removeEventListener('pointermove', onCursorMove);
     if (hideCursor) {
@@ -970,6 +993,9 @@ function boot(): void {
     stageFilm?.dispose();
     hallWireframe?.dispose();
     audio.dispose();
+  });
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted && !tornDown) startLoop();
   });
 }
 

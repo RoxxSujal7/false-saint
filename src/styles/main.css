@@ -1186,7 +1186,7 @@ main, header, footer {
   background:
     radial-gradient(ellipse 68% 58% at 50% 56%, rgba(92, 11, 25, 0.72) 0%, rgba(28, 3, 8, 0.88) 54%, #000 100%);
   overflow: hidden;
-  clip-path: inset(var(--turn-seam, 58%) 0 0 0);
+  clip-path: inset(var(--turn-seam, 100%) 0 0 0);
   will-change: clip-path;
 }
 .turn-bg::after {
@@ -1202,14 +1202,15 @@ main, header, footer {
   position: absolute;
   left: 0;
   right: 0;
-  top: var(--turn-seam, 58%);
+  top: 0;
   height: 1px;
   z-index: 1;
   pointer-events: none;
   background: linear-gradient(90deg, rgba(222, 18, 44, 0) 0%, rgba(222, 18, 44, 0.72) 18%, rgba(255, 92, 112, 0.92) 50%, rgba(222, 18, 44, 0.72) 82%, rgba(222, 18, 44, 0) 100%);
   box-shadow: 0 0 18px rgba(222, 18, 44, 0.55);
+  transform: translate3d(0, var(--turn-seam-vh, 100vh), 0);
   opacity: var(--turn-seam-opacity, 0);
-  will-change: top, opacity;
+  will-change: transform, opacity;
 }
 .turn-gl {
   position: absolute;
@@ -1352,6 +1353,9 @@ main, header, footer {
 .sp-frame-mark.mark-gl-active img.mark-fallback {
   opacity: 0;
   pointer-events: none;
+}
+.sp-frame-mark:not(.mark-gl-active) .mark-gl {
+  display: none;
 }
 
 .sp-booth {

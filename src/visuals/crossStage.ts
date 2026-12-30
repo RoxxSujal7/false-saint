@@ -8,6 +8,7 @@ import {
 export class CrossStage {
   private container: HTMLElement;
   private renderer: THREE.WebGLRenderer | null = null;
+  private activeCanvas: HTMLCanvasElement | null = null;
   private scene: THREE.Scene | null = null;
   private camera: THREE.PerspectiveCamera | null = null;
   private group: THREE.Group | null = null;
@@ -19,9 +20,11 @@ export class CrossStage {
   private embers: THREE.Points | null = null;
   private fallbackImg: HTMLImageElement | null = null;
   private ownedTextures: THREE.Texture[] = [];
+  private disposed = false;
   private dragYaw = 0;
   private dragTargetYaw = 0;
   private isDragging = false;
+  private activePointerId: number | null = null;
   private dragStartX = 0;
   private dragBaseYaw = 0;
   private reducedMotionQuery: MediaQueryList;
@@ -31,7 +34,8 @@ export class CrossStage {
   private onContextRestoredBound: () => void;
   private onPointerDownBound: (e: PointerEvent) => void;
   private onPointerMoveBound: (e: PointerEvent) => void;
-  private onPointerUpBound: () => void;
+  private onPointerUpBound: (e?: PointerEvent) => void;
+  private onWindowBlurBound: () => void;
 
   constructor(container: HTMLElement) {
     this.container = container;
@@ -42,51 +46,72 @@ export class CrossStage {
     };
     this.onContextLostBound = (e: Event) => {
       e.preventDefault();
-      this.disposeSceneResources();
-      this.renderer?.dispose();
-      this.renderer = null;
-      this.scene = null;
-      this.camera = null;
-      this.group = null;
+      console.warn('[CrossStage] WebGL context lost; mounting fallback.');
+      this.teardownRenderer(false);
       this.mountFallback();
     };
     this.onContextRestoredBound = () => {
+      if (this.disposed) return;
       if (this.fallbackImg) {
         this.fallbackImg.remove();
         this.fallbackImg = null;
       }
-      if (!this.renderer) this.init();
+      if (!this.renderer) {
+        this.teardownRenderer(true);
+        this.init();
+      }
     };
     this.onPointerDownBound = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (this.activePointerId !== null) return;
+      this.activePointerId = e.pointerId;
       this.isDragging = true;
       this.dragStartX = e.clientX;
       this.dragBaseYaw = this.dragTargetYaw;
       this.container.style.cursor = 'grabbing';
+      try {
+        this.container.setPointerCapture?.(e.pointerId);
+      } catch {
+        // Ignore if element is detached or capture unsupported
+      }
     };
     this.onPointerMoveBound = (e: PointerEvent) => {
-      if (!this.isDragging) return;
+      if (!this.isDragging || (this.activePointerId !== null && e.pointerId !== this.activePointerId)) return;
       const dx = e.clientX - this.dragStartX;
       this.dragTargetYaw = Math.max(-1.6, Math.min(1.6, this.dragBaseYaw + dx * 0.008));
     };
-    this.onPointerUpBound = () => {
+    this.onPointerUpBound = (e?: PointerEvent) => {
       if (!this.isDragging) return;
+      if (e && this.activePointerId !== null && e.pointerId !== this.activePointerId) return;
+      if (this.activePointerId !== null) {
+        try {
+          this.container.releasePointerCapture?.(this.activePointerId);
+        } catch {
+          // Ignore already-released capture
+        }
+      }
+      this.activePointerId = null;
       this.isDragging = false;
       this.container.style.cursor = 'grab';
     };
+    this.onWindowBlurBound = () => this.onPointerUpBound();
 
     this.reducedMotionQuery.addEventListener('change', this.onReducedMotionBound);
     this.container.style.cursor = 'grab';
     this.container.style.touchAction = 'pan-y';
     this.container.addEventListener('pointerdown', this.onPointerDownBound);
+    this.container.addEventListener('lostpointercapture', this.onPointerUpBound);
     window.addEventListener('pointermove', this.onPointerMoveBound);
     window.addEventListener('pointerup', this.onPointerUpBound);
     window.addEventListener('pointercancel', this.onPointerUpBound);
+    window.addEventListener('blur', this.onWindowBlurBound);
     this.init();
   }
 
   private init(): void {
+    let renderer: THREE.WebGLRenderer | null = null;
     try {
-      const renderer = new THREE.WebGLRenderer({
+      renderer = new THREE.WebGLRenderer({
         alpha: true,
         antialias: true,
         powerPreference: 'high-performance',
@@ -98,12 +123,15 @@ export class CrossStage {
       renderer.domElement.setAttribute('aria-hidden', 'true');
       renderer.domElement.addEventListener('webglcontextlost', this.onContextLostBound, false);
       renderer.domElement.addEventListener('webglcontextrestored', this.onContextRestoredBound, false);
+      this.activeCanvas = renderer.domElement;
       this.container.appendChild(renderer.domElement);
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
       camera.position.set(0, 0.08, 8.8);
 
+      this.scene = scene;
+      this.renderer = renderer;
       this.envRT = createCrossEnvironment(renderer);
       scene.environment = this.envRT.texture;
 
@@ -170,7 +198,9 @@ export class CrossStage {
       this.rimLeft = rimLeft;
       this.embers = embers;
       this.resize();
-    } catch {
+    } catch (err) {
+      console.warn('[CrossStage] WebGL init failed; mounting fallback.', err);
+      this.teardownRenderer(true);
       this.mountFallback();
     }
   }
@@ -181,6 +211,7 @@ export class CrossStage {
     img.src = './assets/img/mc-e5e40a.webp';
     img.alt = '';
     img.className = 'turn-fallback';
+    img.onerror = () => console.warn('[CrossStage] Fallback image mc-e5e40a.webp failed to load.');
     this.container.appendChild(img);
     this.fallbackImg = img;
   }
@@ -200,7 +231,8 @@ export class CrossStage {
     const p = Math.max(0, Math.min(1, progress));
     if (this.fallbackImg) {
       const deg = (p - 0.5) * 42 + this.dragTargetYaw * 35;
-      this.fallbackImg.style.transform = `translate(-50%, -50%) rotateY(${deg}deg) scale(${0.92 + bass * 0.06})`;
+      const sc = this.reducedMotion ? 0.96 : 0.92 + bass * 0.06;
+      this.fallbackImg.style.transform = `translate(-50%, -50%) rotateY(${deg}deg) scale(${sc})`;
       return;
     }
     if (!this.renderer || !this.scene || !this.camera || !this.group) return;
@@ -248,19 +280,38 @@ export class CrossStage {
     this.envRT = null;
   }
 
-  public dispose(): void {
-    this.reducedMotionQuery.removeEventListener('change', this.onReducedMotionBound);
-    this.container.removeEventListener('pointerdown', this.onPointerDownBound);
-    window.removeEventListener('pointermove', this.onPointerMoveBound);
-    window.removeEventListener('pointerup', this.onPointerUpBound);
-    window.removeEventListener('pointercancel', this.onPointerUpBound);
-    this.renderer?.domElement.removeEventListener('webglcontextlost', this.onContextLostBound);
-    this.renderer?.domElement.removeEventListener('webglcontextrestored', this.onContextRestoredBound);
+  private teardownRenderer(removeCanvas: boolean): void {
     this.disposeSceneResources();
+    if (removeCanvas && this.activeCanvas) {
+      this.activeCanvas.removeEventListener('webglcontextlost', this.onContextLostBound);
+      this.activeCanvas.removeEventListener('webglcontextrestored', this.onContextRestoredBound);
+      this.activeCanvas.remove();
+      this.activeCanvas = null;
+    }
     this.renderer?.dispose();
     this.renderer = null;
     this.scene = null;
     this.camera = null;
     this.group = null;
+    this.keyLight = null;
+    this.sweepLight = null;
+    this.rimRight = null;
+    this.rimLeft = null;
+    this.embers = null;
+  }
+
+  public dispose(): void {
+    this.disposed = true;
+    this.onPointerUpBound();
+    this.container.style.cursor = '';
+    this.container.style.touchAction = '';
+    this.reducedMotionQuery.removeEventListener('change', this.onReducedMotionBound);
+    this.container.removeEventListener('pointerdown', this.onPointerDownBound);
+    this.container.removeEventListener('lostpointercapture', this.onPointerUpBound);
+    window.removeEventListener('pointermove', this.onPointerMoveBound);
+    window.removeEventListener('pointerup', this.onPointerUpBound);
+    window.removeEventListener('pointercancel', this.onPointerUpBound);
+    window.removeEventListener('blur', this.onWindowBlurBound);
+    this.teardownRenderer(true);
   }
 }

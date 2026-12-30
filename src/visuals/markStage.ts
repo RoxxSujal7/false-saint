@@ -14,6 +14,7 @@ import {
 export class MarkStage {
   private container: HTMLElement;
   private renderer: THREE.WebGLRenderer | null = null;
+  private activeCanvas: HTMLCanvasElement | null = null;
   private scene: THREE.Scene | null = null;
   private camera: THREE.PerspectiveCamera | null = null;
   private crossGroup: THREE.Group | null = null;
@@ -22,6 +23,9 @@ export class MarkStage {
   private envRT: THREE.WebGLRenderTarget | null = null;
   private ownedTextures: THREE.Texture[] = [];
   private disposed = false;
+  private initGen = 0;
+  private lastTimeSec = 0;
+  private lastBass = 0;
   private reducedMotionQuery: MediaQueryList;
   private reducedMotion: boolean;
   private onReducedMotionBound: (e: MediaQueryListEvent) => void;
@@ -37,24 +41,24 @@ export class MarkStage {
     };
     this.onContextLostBound = (e: Event) => {
       e.preventDefault();
-      this.disposeSceneResources();
-      this.renderer?.dispose();
-      this.renderer = null;
-      this.scene = null;
-      this.camera = null;
-      this.crossGroup = null;
-      this.ringGroup = null;
-      this.smokeMat = null;
+      console.warn('[MarkStage] WebGL context lost; revealing fallback image.');
+      this.initGen++;
+      this.teardownRenderer(false);
+      if (this.activeCanvas) this.activeCanvas.style.display = 'none';
       this.container.classList.remove('mark-gl-active');
     };
     this.onContextRestoredBound = () => {
-      if (!this.renderer && !this.disposed) this.init();
+      if (!this.renderer && !this.disposed) {
+        this.teardownRenderer(true);
+        this.init();
+      }
     };
     this.reducedMotionQuery.addEventListener('change', this.onReducedMotionBound);
     this.init();
   }
 
   private init(): void {
+    const gen = ++this.initGen;
     try {
       const renderer = new THREE.WebGLRenderer({
         alpha: false,
@@ -69,9 +73,12 @@ export class MarkStage {
       renderer.domElement.setAttribute('aria-hidden', 'true');
       renderer.domElement.addEventListener('webglcontextlost', this.onContextLostBound, false);
       renderer.domElement.addEventListener('webglcontextrestored', this.onContextRestoredBound, false);
+      this.activeCanvas = renderer.domElement;
+      this.renderer = renderer;
       this.container.appendChild(renderer.domElement);
 
       const scene = new THREE.Scene();
+      this.scene = scene;
       const camera = new THREE.PerspectiveCamera(34, 4 / 5, 0.1, 50);
       camera.position.set(0, 0.08, 6.8);
 
@@ -180,22 +187,22 @@ export class MarkStage {
 
       const { group: ringGroup } = createOrbitalRing(
         this.ownedTextures,
-        () => this.disposed,
-        () => this.render(0, 0),
+        () => this.disposed || this.initGen !== gen,
+        () => this.render(this.lastTimeSec, this.lastBass),
       );
       ringGroup.scale.setScalar(0.92);
       crossGroup.add(ringGroup);
 
-      this.renderer = renderer;
-      this.scene = scene;
       this.camera = camera;
       this.crossGroup = crossGroup;
       this.ringGroup = ringGroup;
       this.smokeMat = smokeMat;
       this.container.classList.add('mark-gl-active');
       this.resize();
-      this.render(0, 0);
-    } catch {
+      this.render(this.lastTimeSec, this.lastBass);
+    } catch (err) {
+      console.warn('[MarkStage] WebGL init failed; revealing fallback image.', err);
+      this.teardownRenderer(true);
       this.container.classList.remove('mark-gl-active');
     }
   }
@@ -211,6 +218,8 @@ export class MarkStage {
   }
 
   public render(timeSec: number, bass: number): void {
+    this.lastTimeSec = timeSec;
+    this.lastBass = bass;
     if (!this.renderer || !this.scene || !this.camera || !this.crossGroup || !this.ringGroup) return;
 
     const t = this.reducedMotion ? 0 : timeSec;
@@ -240,12 +249,14 @@ export class MarkStage {
     this.envRT = null;
   }
 
-  public dispose(): void {
-    this.disposed = true;
-    this.reducedMotionQuery.removeEventListener('change', this.onReducedMotionBound);
-    this.renderer?.domElement.removeEventListener('webglcontextlost', this.onContextLostBound);
-    this.renderer?.domElement.removeEventListener('webglcontextrestored', this.onContextRestoredBound);
+  private teardownRenderer(removeCanvas: boolean): void {
     this.disposeSceneResources();
+    if (removeCanvas && this.activeCanvas) {
+      this.activeCanvas.removeEventListener('webglcontextlost', this.onContextLostBound);
+      this.activeCanvas.removeEventListener('webglcontextrestored', this.onContextRestoredBound);
+      this.activeCanvas.remove();
+      this.activeCanvas = null;
+    }
     this.renderer?.dispose();
     this.renderer = null;
     this.scene = null;
@@ -253,5 +264,13 @@ export class MarkStage {
     this.crossGroup = null;
     this.ringGroup = null;
     this.smokeMat = null;
+  }
+
+  public dispose(): void {
+    this.disposed = true;
+    this.initGen++;
+    this.reducedMotionQuery.removeEventListener('change', this.onReducedMotionBound);
+    this.teardownRenderer(true);
+    this.container.classList.remove('mark-gl-active');
   }
 }

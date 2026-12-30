@@ -70,6 +70,9 @@ function isPositiveSide(x: number, y: number, arm: number): number {
 export function buildFacetedCrossGeometry(): THREE.BufferGeometry {
   const raw = parseCrossContour();
   const n = raw.length; // 106 (CW in Three.js XY)
+  if (n < 3) {
+    throw new Error(`[crossGeometry] Invalid CROSS_PATH contour (${n} vertices)`);
+  }
 
   const positions: number[] = [];
   const uvs: number[] = [];
@@ -92,17 +95,19 @@ export function buildFacetedCrossGeometry(): THREE.BufferGeometry {
   ) => {
     positions.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]);
     normals.push(na[0], na[1], na[2], nb[0], nb[1], nb[2], nc[0], nc[1], nc[2]);
+    // Subtract shiftY (-0.35) so planar UVs map cleanly to [0..1] without clamping dagger tip
     uvs.push(
-      (a[0] - minX) / spanX, (a[1] - minY) / spanY,
-      (b[0] - minX) / spanX, (b[1] - minY) / spanY,
-      (c[0] - minX) / spanX, (c[1] - minY) / spanY,
+      (a[0] - minX) / spanX, (a[1] + 0.35 - minY) / spanY,
+      (b[0] - minX) / spanX, (b[1] + 0.35 - minY) / spanY,
+      (c[0] - minX) / spanX, (c[1] + 0.35 - minY) / spanY,
     );
   };
 
   const normals: number[] = [];
 
   const norm3 = (x: number, y: number, z: number): [number, number, number] => {
-    const l = Math.hypot(x, y, z) || 1;
+    const l = Math.hypot(x, y, z);
+    if (l < 1e-8) return [0, 0, 1];
     return [x / l, y / l, z / l];
   };
 
@@ -145,6 +150,8 @@ export function buildFacetedCrossGeometry(): THREE.BufferGeometry {
     const bz = rimZ + (rz - rimZ) * 0.42;
     return {
       idx,
+      ox,
+      oy,
       arm: armOf(idx),
       side: isPositiveSide(ox, oy, armOf(idx)),
       pF: [px, py, rimZ] as [number, number, number],
@@ -163,8 +170,9 @@ export function buildFacetedCrossGeometry(): THREE.BufferGeometry {
     // CCW outer step: a = raw[i+1], b = raw[i]
     const a = getScaled(i + 1);
     const b = getScaled(i);
-    const arm = a.arm === b.arm ? a.arm : a.arm;
-    const side = a.side;
+    const arm = a.arm;
+    // Derive side from segment midpoint so apex/tip segments never invert normals
+    const side = isPositiveSide((a.ox + b.ox) * 0.5, (a.oy + b.oy) * 0.5, arm);
 
     // 1. Thick vertical steel side wall (catches blazing crimson rim light!)
     const wn = sideWallNormal(a.pF[0], a.pF[1], b.pF[0], b.pF[1]);
@@ -307,6 +315,17 @@ export function createGunmetalCrossMaterial(
       bctx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
       bctx.stroke();
     }
+  } else {
+    console.warn('[crossGeometry] 2D context unavailable; using scalar gunmetal fallback material.');
+    return new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color(0x2d3038),
+      metalness: 0.96,
+      roughness: 0.30,
+      anisotropy: 0.65,
+      clearcoat: 0.34,
+      clearcoatRoughness: 0.22,
+      envMapIntensity: 2.15,
+    });
   }
 
   const albedoTex = new THREE.CanvasTexture(albedoC);
@@ -372,16 +391,18 @@ export function createCrossEnvironment(renderer: THREE.WebGLRenderer): THREE.Web
   makeStrip(14, 2.2, 0xa80a20, 0.0, -5.2, -0.8);
   makeStrip(10, 1.6, 0x6e0614, 4.2, 3.4, -3.2);
 
-  const envRT = pmrem.fromScene(envScene, 0.025);
-  envScene.traverse((obj) => {
-    if (obj instanceof THREE.Mesh) {
-      obj.geometry.dispose();
-      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-      mats.forEach((m) => m.dispose());
-    }
-  });
-  pmrem.dispose();
-  return envRT;
+  try {
+    return pmrem.fromScene(envScene, 0.025);
+  } finally {
+    envScene.traverse((obj) => {
+      if (obj instanceof THREE.Mesh) {
+        obj.geometry.dispose();
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        mats.forEach((m) => m.dispose());
+      }
+    });
+    pmrem.dispose();
+  }
 }
 
 /**
@@ -444,12 +465,16 @@ export function createOrbitalRing(
   ownedTextures.push(tex);
 
   if (typeof document !== 'undefined' && document.fonts?.ready) {
-    void document.fonts.ready.then(() => {
-      if (isDisposed()) return;
-      paintRing();
-      tex.needsUpdate = true;
-      onRedraw();
-    });
+    void document.fonts.ready
+      .then(() => {
+        if (isDisposed()) return;
+        paintRing();
+        tex.needsUpdate = true;
+        onRedraw();
+      })
+      .catch((err) => {
+        console.warn('[crossGeometry] document.fonts.ready rejected:', err);
+      });
   }
 
   const ringGeo = new THREE.CylinderGeometry(1.42, 1.42, 0.30, 84, 1, true);
