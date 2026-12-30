@@ -1,4 +1,4 @@
-export function drawSprayOval(canvas: HTMLCanvasElement, seed = 7, drips = true): void {
+export function drawSprayOval(canvas: HTMLCanvasElement, seed = 7, _drips = false): void {
   const rect = canvas.getBoundingClientRect();
   const w = Math.max(120, Math.round(rect.width || canvas.clientWidth || 320));
   const h = Math.max(60, Math.round(rect.height || canvas.clientHeight || 120));
@@ -18,50 +18,47 @@ export function drawSprayOval(canvas: HTMLCanvasElement, seed = 7, drips = true)
 
   const cx = w * 0.5;
   const cy = h * 0.5;
-  const rx = w * 0.44;
-  const ry = h * 0.41;
+  const rx = w * 0.45;
+  const ry = h * 0.43;
 
-  // Chalky spray dots along an organic tilted oval
-  const count = 900;
+  // Solid chalky brushed white core oval (matches f1200 Timetable & f2285/f2310 Tickets)
+  const steps = 220;
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  for (let pass = 0; pass < 3; pass++) {
+    ctx.beginPath();
+    const span = pass === 0 ? Math.PI * 2 * 1.07 : Math.PI * 2 * 1.03;
+    const tilt = -0.055 + (pass - 1) * 0.014;
+    for (let i = 0; i <= steps; i++) {
+      const t = (i / steps) * span - 0.35;
+      const wobble = Math.sin(t * 3 + seed + pass) * 2.1 + Math.cos(t * 5 - pass) * 1.2;
+      const lx = Math.cos(t) * (rx + wobble);
+      const ly = Math.sin(t) * (ry + wobble * 0.65);
+      const px = cx + lx * Math.cos(tilt) - ly * Math.sin(tilt);
+      const py = cy + lx * Math.sin(tilt) + ly * Math.cos(tilt);
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = pass === 0 ? 'rgba(255,255,255,0.96)' : 'rgba(255,255,255,0.55)';
+    ctx.lineWidth = pass === 0 ? 3.2 : 1.5;
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Fine chalky spray-can speckles hugging the core stroke
+  const count = 950;
   for (let i = 0; i < count; i++) {
-    const t = (i / count) * Math.PI * 2 * 1.12;
-    const wobble = Math.sin(t * 3 + seed) * 2.4 + Math.cos(t * 5) * 1.8;
-    const px = cx + Math.cos(t - 0.25) * (rx + wobble);
-    const py = cy + Math.sin(t - 0.25) * (ry + wobble * 0.7) - Math.cos(t) * 5;
-    const spread = (rand() - 0.5) * 9;
-    const dotSize = 0.8 + rand() * 2.2;
-    ctx.fillStyle = `rgba(255,255,255,${0.48 + rand() * 0.48})`;
-    ctx.fillRect(px + spread * 0.7, py + (rand() - 0.5) * 7, dotSize, dotSize);
-  }
-
-  // Secondary overspray pass
-  for (let i = 0; i < 420; i++) {
     const t = rand() * Math.PI * 2;
-    const px = cx + Math.cos(t) * (rx + (rand() - 0.5) * 16);
-    const py = cy + Math.sin(t) * (ry + (rand() - 0.5) * 14);
-    ctx.fillStyle = `rgba(255,255,255,${0.18 + rand() * 0.34})`;
-    ctx.fillRect(px, py, 1 + rand() * 1.4, 1 + rand() * 1.4);
-  }
-
-  // Paint drips along lower rim
-  if (drips) {
-    const dripAngles = [0.6, 1.05, 1.55, 2.08, 2.45];
-    dripAngles.forEach((a, idx) => {
-      const dx = cx + Math.cos(a) * rx;
-      const dy = cy + Math.sin(a) * ry;
-      const len = 18 + rand() * (idx === 0 || idx === 4 ? 72 : 34);
-      ctx.strokeStyle = 'rgba(255,255,255,0.88)';
-      ctx.lineWidth = 1.6 + rand() * 1.2;
-      ctx.beginPath();
-      ctx.moveTo(dx, dy);
-      ctx.lineTo(dx + (rand() - 0.5) * 1.5, dy + len);
-      ctx.stroke();
-
-      ctx.fillStyle = 'rgba(255,255,255,0.92)';
-      ctx.beginPath();
-      ctx.arc(dx, dy + len, 2.1, 0, Math.PI * 2);
-      ctx.fill();
-    });
+    const wobble = Math.sin(t * 3 + seed) * 2.1 + Math.cos(t * 5) * 1.2;
+    const spread = (rand() + rand() - 1) * 10;
+    const lx = Math.cos(t) * (rx + wobble + spread);
+    const ly = Math.sin(t) * (ry + wobble * 0.65 + spread * 0.72);
+    const px = cx + lx * Math.cos(-0.055) - ly * Math.sin(-0.055);
+    const py = cy + lx * Math.sin(-0.055) + ly * Math.cos(-0.055);
+    const dotSize = 0.7 + rand() * 1.7;
+    ctx.fillStyle = `rgba(255,255,255,${0.25 + rand() * 0.68})`;
+    ctx.fillRect(px, py, dotSize, dotSize);
   }
 }
 

@@ -62,6 +62,8 @@ export class StageFilm {
 
       // Exact original cracked-stone closed-eyes face texture (recovered HTTP 200, 1584x672)
       const faceTex = loadTex('./assets/img/stage_face-085e9b.webp', true);
+      // Exact original 8x2 16-frame metallic cross spritesheet (2560x896) for alternating LED film
+      const crossTex = loadTex('./assets/img/stage_cross-b5ca59.webp', true);
 
       // Exact original Nave LED screen compositing masks (sub-pixel aligned to hall_base4-fc3708.webp)
       const m6Tex = loadTex('./assets/img/hall_m6-2d3192.webp', false);
@@ -78,7 +80,9 @@ export class StageFilm {
           uProgress: { value: 0 },
           uBass: { value: 0 },
           uAspect: { value: 2400 / 1339 },
+          uReduced: { value: this.reducedMotion ? 1.0 : 0.0 },
           uFace: { value: faceTex },
+          uCross: { value: crossTex },
           uM6: { value: m6Tex },
           uFr6: { value: fr6Tex },
           uBm6: { value: bm6Tex },
@@ -96,7 +100,9 @@ export class StageFilm {
           uniform float uProgress;
           uniform float uBass;
           uniform float uAspect;
+          uniform float uReduced;
           uniform sampler2D uFace;
+          uniform sampler2D uCross;
           uniform sampler2D uM6;
           uniform sampler2D uFr6;
           uniform sampler2D uBm6;
@@ -184,7 +190,42 @@ export class StageFilm {
             float edgeVig = 1.0 - smoothstep(0.42, 0.78, length((sUv - vec2(0.5, 0.50)) * vec2(0.92, 1.04)));
             vec3 faceRgb = faceSample * (0.94 + edgeVig * 0.14) * (0.96 + uBass * 0.22);
             float smokeLift = max(0.0, smoke - 0.44) * 0.24 * (1.0 - faceSample.r * 0.65);
-            vec3 crimson = faceRgb + vec3(0.85, 0.06, 0.12) * smokeLift;
+            vec3 faceComp = faceRgb + vec3(0.85, 0.06, 0.12) * smokeLift;
+
+            // Sample 8x2 16-frame rotating gunmetal cross spritesheet (stage_cross-b5ca59.webp)
+            float frameF = mod(uTime * 2.2 + uProgress * 12.0, 16.0);
+            float fi = floor(frameF);
+            float fCol = mod(fi, 8.0);
+            float fRow = 1.0 - floor(fi / 8.0); // row 0 is top in WebGL UV space
+            // Fit cross cell (320x448) cleanly centered inside the 1.67 LED wall
+            float cellAspect = 320.0 / 448.0;
+            vec2 cLocal = (sUv - vec2(0.5, 0.49)) * vec2(1.67 / cellAspect, 1.0) * 1.12 + 0.5;
+            vec3 crossRaw = vec3(0.0);
+            if (cLocal.x >= 0.0 && cLocal.x <= 1.0 && cLocal.y >= 0.0 && cLocal.y <= 1.0) {
+              vec2 cUv = vec2((fCol + clamp(cLocal.x, 0.01, 0.99)) / 8.0, (fRow + clamp(cLocal.y, 0.01, 0.99)) / 2.0);
+              crossRaw = texture2D(uCross, cUv).rgb;
+            }
+            // Deep crimson chamber glow behind the silver-gunmetal cross matching f1950
+            float cVig = exp(-dot((sUv - vec2(0.5, 0.46)) * vec2(1.5, 1.8), (sUv - vec2(0.5, 0.46)) * vec2(1.5, 1.8)));
+            vec3 crossBg = vec3(0.30, 0.015, 0.032) * (0.28 + cVig * 0.92 + smokeLift * 0.9);
+            float crossKey = smoothstep(0.008, 0.045, max(crossRaw.r, max(crossRaw.g, crossRaw.b)));
+            vec3 crossComp = mix(crossBg, crossRaw * (1.06 + uBass * 0.25), crossKey);
+
+            // Alternating continuous film: ~58% closed-eyes face, ~26% metallic cross,
+            // bridged by crisp horizontal block-glitch slices (matches f1920-f2016)
+            float cycle = fract(uTime / 14.0 + uProgress * 0.18);
+            float mixCross = 0.0;
+            if (uReduced < 0.5) {
+              float inCross = smoothstep(0.56, 0.61, cycle) * (1.0 - smoothstep(0.84, 0.89, cycle));
+              float transEdge = smoothstep(0.53, 0.57, cycle) * (1.0 - smoothstep(0.61, 0.65, cycle))
+                              + smoothstep(0.81, 0.85, cycle) * (1.0 - smoothstep(0.89, 0.93, cycle));
+              vec2 blockId = floor(sUv * vec2(18.0, 26.0));
+              float blockRand = hash(blockId + floor(uTime * 10.0) * 1.37);
+              float rowRand = hash(vec2(blockId.y, floor(uTime * 12.0) * 0.91));
+              float glitchMask = step(0.45, rowRand * 0.65 + blockRand * 0.35);
+              mixCross = clamp(inCross + transEdge * glitchMask * 0.85, 0.0, 1.0);
+            }
+            vec3 crimson = mix(faceComp, crossComp, mixCross);
 
             // Subtle physical LED cabinet seams + fine pixel pitch (matching reference wall texture)
             vec2 cab = fract(sUv * vec2(12.0, 7.0));
@@ -245,6 +286,7 @@ export class StageFilm {
     this.material.uniforms.uTime.value = this.reducedMotion ? 0 : timeSec;
     this.material.uniforms.uProgress.value = Math.max(0, Math.min(1, progress));
     this.material.uniforms.uBass.value = Math.max(0, Math.min(1, bass));
+    this.material.uniforms.uReduced.value = this.reducedMotion ? 1.0 : 0.0;
     this.renderer.render(this.scene, this.camera);
   }
 

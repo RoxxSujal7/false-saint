@@ -147,8 +147,8 @@ export class SaintStage {
       const saintGroup = new THREE.Group();
       scene.add(saintGroup);
 
-      // Luminous horizontal pink-white / crimson wing bloom streaks radiating off right wing & upper crown
-      const streakGeo = new THREE.PlaneGeometry(9.2, 5.2);
+      // Pure elliptical upper-right wing flare (zero horizontal/vertical box edge over forehead)
+      const streakGeo = new THREE.PlaneGeometry(5.6, 4.4);
       const streakMat = new THREE.ShaderMaterial({
         transparent: true,
         depthWrite: false,
@@ -171,19 +171,19 @@ export class SaintStage {
           uniform float uAlpha;
           varying vec2 vUv;
           void main() {
-            float dx = smoothstep(0.0, 0.28, vUv.x) * (1.0 - smoothstep(0.28, 1.0, vUv.x));
-            float dy = pow(sin(vUv.y * 3.14159), 1.5);
-            float rays = 0.72 + 0.28 * sin(vUv.y * 18.0 + uTime * 0.65) * cos(vUv.y * 8.0 - uTime * 0.38);
-            // Concentrated upper-right wing flare
-            float wingSpot = exp(-dot((vUv - vec2(0.32, 0.68)) * vec2(2.6, 3.2), (vUv - vec2(0.32, 0.68)) * vec2(2.6, 3.2)));
-            float glow = (dx * dy * rays * 0.38 + wingSpot * 0.56) * (0.45 + uEnergy * 0.45) * uAlpha;
-            vec3 col = mix(vec3(0.92, 0.08, 0.20), vec3(1.0, 0.62, 0.72), clamp(wingSpot * 0.95 + dx * 0.30, 0.0, 1.0));
+            vec2 p = (vUv - vec2(0.5)) * 2.0;
+            float r2 = dot(p * vec2(1.05, 1.15), p * vec2(1.05, 1.15));
+            float outer = exp(-r2 * 2.8) * smoothstep(1.0, 0.2, length(p));
+            float core = exp(-dot((p - vec2(-0.08, 0.14)) * vec2(2.2, 2.8), (p - vec2(-0.08, 0.14)) * vec2(2.2, 2.8)));
+            float shimmer = 0.88 + 0.12 * sin(p.y * 10.0 + uTime * 0.55);
+            float glow = (outer * 0.36 + core * 0.52) * shimmer * (0.48 + uEnergy * 0.45) * uAlpha;
+            vec3 col = mix(vec3(0.92, 0.08, 0.20), vec3(1.0, 0.68, 0.78), clamp(core * 0.92, 0.0, 1.0));
             gl_FragColor = vec4(col * glow, clamp(glow, 0.0, 1.0));
           }
         `,
       });
       const streakMesh = new THREE.Mesh(streakGeo, streakMat);
-      streakMesh.position.set(2.45, 0.88, -1.05);
+      streakMesh.position.set(2.55, 1.08, -1.12);
       saintGroup.add(streakMesh);
 
       // Subtle atmospheric embers drifting in true 3D depth
@@ -499,13 +499,14 @@ export class SaintStage {
     backMesh.name = 'saintThicknessBack';
     parent.add(backMesh);
 
-    // Soft additive neon horizontal bloom right over the painted "pray louder" chest graffiti
+    // Soft additive neon horizontal bloom + left-to-right brush reveal over chest "pray louder" graffiti (f0168-f0300)
     const glowMat = new THREE.ShaderMaterial({
       transparent: true,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
       uniforms: {
         uOpacity: { value: 0.72 },
+        uReveal: { value: this.reducedMotion ? 1.0 : 0.0 },
       },
       vertexShader: `
         varying vec2 vUv;
@@ -516,13 +517,16 @@ export class SaintStage {
       `,
       fragmentShader: `
         uniform float uOpacity;
+        uniform float uReveal;
         varying vec2 vUv;
         void main() {
           vec2 d = (vUv - vec2(0.5)) * vec2(2.0, 2.4);
           float g = exp(-dot(d, d) * 3.4);
           float bar = exp(-pow((vUv.y - 0.5) * 6.0, 2.0)) * exp(-pow((vUv.x - 0.5) * 2.1, 2.0));
-          float intensity = (g * 0.45 + bar * 0.55) * uOpacity;
-          vec3 col = mix(vec3(1.0, 0.25, 0.36), vec3(1.0, 0.94, 0.96), bar * 0.72);
+          float sweepMask = 1.0 - smoothstep(max(0.0, uReveal - 0.14), uReveal + 0.02, vUv.x);
+          float tip = exp(-pow((vUv.x - uReveal) * 14.0, 2.0)) * smoothstep(0.02, 0.12, uReveal) * (1.0 - smoothstep(0.92, 1.0, uReveal));
+          float intensity = ((g * 0.45 + bar * 0.55) * sweepMask + tip * 0.55 * bar) * uOpacity;
+          vec3 col = mix(vec3(1.0, 0.25, 0.36), vec3(1.0, 0.94, 0.96), clamp(bar * 0.72 + tip * 0.45, 0.0, 1.0));
           gl_FragColor = vec4(col * intensity, clamp(intensity, 0.0, 1.0));
         }
       `,
@@ -653,7 +657,9 @@ export class SaintStage {
         this.backMat.opacity = alpha;
       }
       if (this.graffitiGlowMesh && this.graffitiGlowMesh.material instanceof THREE.ShaderMaterial) {
+        const reveal = this.reducedMotion ? 1 : Math.min(1, Math.max(0, (timeSec - 0.4) / 2.2));
         this.graffitiGlowMesh.material.uniforms.uOpacity.value = (0.68 + energy * 0.28) * Math.max(0, 1 - easedShift * 1.25) * (1 - dissolve);
+        this.graffitiGlowMesh.material.uniforms.uReveal.value = reveal;
       }
 
       if (this.haloMat) {

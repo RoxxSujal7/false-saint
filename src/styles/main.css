@@ -288,7 +288,7 @@ body.cidle #cur:not(.big) {
     display: flex;
   }
   #nights:hover .artist-row:not(:hover):not(.on) {
-    opacity: 0.34;
+    opacity: 0.28;
   }
 }
 .artist-row {
@@ -342,7 +342,6 @@ main, header, footer {
   background: #121212;
   overflow: hidden;
   padding: 0 12px;
-  transition: background 0.25s ease;
 }
 .cycle-badge.is-tag {
   background: var(--red);
@@ -638,16 +637,17 @@ main, header, footer {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.32s var(--e), visibility 0.32s var(--e);
+  transition: opacity 0.18s var(--e), visibility 0s linear 0.18s;
 }
 #menu.open {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+  transition: opacity 0.18s var(--e), visibility 0s linear 0s;
 }
 .menu-inner {
   display: grid;
-  grid-template-columns: 1fr minmax(260px, 420px);
+  grid-template-columns: 1fr minmax(260px, 400px);
   gap: 40px;
   align-items: center;
   flex: 1;
@@ -656,45 +656,75 @@ main, header, footer {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
+  gap: 6px;
 }
 .menu-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
   font-family: 'XA', sans-serif;
-  font-size: clamp(48px, 7.6vw, 108px);
-  line-height: 0.9;
+  font-size: clamp(42px, 5.2vw, 76px);
+  line-height: 0.92;
   text-transform: uppercase;
   color: #fff;
-  transition: color 0.18s ease, transform 0.22s var(--e);
+  transition: color 0.16s ease;
+}
+.menu-nav a::after {
+  content: '→';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: var(--red);
+  color: #000;
+  font-family: 'M', ui-monospace, monospace;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.16s ease, transform 0.18s var(--e);
 }
 .menu-nav a:focus-visible {
-  color: var(--red);
-  transform: translateX(8px);
+  color: #fff;
+}
+.menu-nav a:focus-visible::after {
+  opacity: 1;
+  transform: translateX(0);
 }
 @media (hover: hover) and (pointer: fine) {
+  .menu-nav:hover a:not(:hover) {
+    color: #555;
+  }
   .menu-nav a:hover {
-    color: var(--red);
-    transform: translateX(8px);
+    color: #fff;
+  }
+  .menu-nav a:hover::after {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 .menu-preview {
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: #0a0a0a;
+  background: #000;
 }
 .menu-preview img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(1) contrast(1.45) brightness(0.95);
-  transition: opacity 0.25s ease;
+  filter: grayscale(1) contrast(1.6) brightness(0.95);
+  transition: opacity 0.2s ease;
 }
 .menu-halftone {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle, rgba(222, 18, 44, 0.95) 1.4px, rgba(0, 0, 0, 0.85) 1.5px);
-  background-size: 5px 5px;
+    radial-gradient(circle, rgba(222, 18, 44, 0.98) 2.2px, rgba(0, 0, 0, 0.96) 2.5px);
+  background-size: 8px 8px;
   mix-blend-mode: multiply;
   pointer-events: none;
 }
@@ -1399,6 +1429,17 @@ main, header, footer {
   height: 100vh;
   overflow: hidden;
 }
+.stage-stick::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 36%;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.90) 0%, rgba(0, 0, 0, 0.56) 52%, rgba(0, 0, 0, 0) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
 #stageCanvas {
   position: absolute;
   inset: 0;
@@ -1409,17 +1450,17 @@ main, header, footer {
 }
 .stage-copy {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   padding: 96px var(--pad) 0;
-  max-width: 1180px;
+  max-width: min(94vw, 1360px);
 }
 .stage-title {
   margin: 0;
   font-family: 'D', 'I', sans-serif;
   font-weight: 700;
-  font-size: clamp(32px, 4.2vw, 60px);
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  font-size: clamp(28px, 3.2vw, 48px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
 }
 
 /* ============================================================================
@@ -1634,7 +1675,7 @@ main, header, footer {
   font-style: normal;
   font-family: 'XA', sans-serif;
   font-size: clamp(54px, 6.2vw, 90px);
-  opacity: 0.14;
+  opacity: 0.22;
   background: radial-gradient(circle, currentColor 1.4px, transparent 1.6px);
   background-size: 5px 5px;
   -webkit-background-clip: text;
@@ -1643,10 +1684,10 @@ main, header, footer {
 }
 .spray-ring {
   position: absolute;
-  left: -20px;
-  top: -28px;
-  width: calc(100% + 40px);
-  height: calc(100% + 84px);
+  left: -22px;
+  top: -26px;
+  width: calc(100% + 44px);
+  height: calc(100% + 56px);
   pointer-events: none;
   z-index: 2;
 }
@@ -1749,11 +1790,24 @@ main, header, footer {
 }
 
 .pass-perf {
-  border-top: 2px dashed rgba(255, 255, 255, 0.18);
-  margin: 0 12px;
+  position: relative;
+  border-top: 2px dotted rgba(255, 255, 255, 0.22);
+  margin: 0 14px;
 }
+.pass-perf::before,
+.pass-perf::after {
+  content: '';
+  position: absolute;
+  top: -9px;
+  width: 14px;
+  height: 16px;
+  border-radius: 50%;
+  background: #000;
+}
+.pass-perf::before { left: -21px; }
+.pass-perf::after { right: -21px; }
 .pass-active .pass-perf {
-  border-top-color: rgba(0, 0, 0, 0.25);
+  border-top-color: rgba(0, 0, 0, 0.28);
 }
 .pass-stub {
   padding: 16px 24px 20px;
@@ -1786,34 +1840,35 @@ main, header, footer {
 #faq {
   position: relative;
   background: #000;
-  padding: 90px 0 84px;
+  padding: 84px 0 84px;
 }
 .faq-cols {
   padding: 0 var(--pad);
-  max-width: 832.32px;
+  max-width: 100%;
   display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: 48px;
+  grid-template-columns: 0.72fr 1.28fr;
+  gap: 32px;
   align-items: start;
 }
 .faq-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0 36px;
+  gap: 4px 48px;
 }
 .faq-item {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 0;
 }
 .faq-q {
   width: 100%;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-  padding: 20px 0;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 0;
   font-family: 'D', 'I', sans-serif;
   font-weight: 700;
-  font-size: clamp(19px, 1.5vw, 23px);
+  font-size: clamp(19px, 1.45vw, 24px);
   letter-spacing: -0.025em;
   text-align: left;
   color: #fff;

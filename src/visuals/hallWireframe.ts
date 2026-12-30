@@ -22,6 +22,9 @@ export class HallWireframe {
   private rootGroup: THREE.Group | null = null;
   private areaMeshes = new Map<HallArea, { fill: THREE.MeshBasicMaterial; edge: THREE.LineBasicMaterial | THREE.LineDashedMaterial }>();
   private areaLabels = new Map<HallArea, THREE.SpriteMaterial>();
+  private windowGlowMat: THREE.MeshBasicMaterial | null = null;
+  private doorGlowMat: THREE.MeshBasicMaterial | null = null;
+  private doorSpillMat: THREE.MeshBasicMaterial | null = null;
   private ownedTextures: THREE.Texture[] = [];
   private activeAreas = new Set<HallArea>(['nave']);
   private pulse = 0;
@@ -228,6 +231,14 @@ export class HallWireframe {
 
       // 5. Exactly FIVE (5) arched industrial windows along the front wall (matching live reference)
       const archPts: [number, number, number][] = [];
+      const windowGlowMat = new THREE.MeshBasicMaterial({
+        color: 0xde122c,
+        transparent: true,
+        opacity: 0.0,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      });
+      this.windowGlowMat = windowGlowMat;
       const winCount = 5;
       const winSpan = L - 1.1;
       for (let i = 0; i < winCount; i++) {
@@ -238,6 +249,10 @@ export class HallWireframe {
         archPts.push([cx - hw, wy0, z1], [cx + hw, wy0, z1]);
         archPts.push([cx - hw, wy0, z1], [cx - hw, wy1, z1]);
         archPts.push([cx + hw, wy0, z1], [cx + hw, wy1, z1]);
+        const winShape = new THREE.Shape();
+        winShape.moveTo(-hw, wy0);
+        winShape.lineTo(hw, wy0);
+        winShape.lineTo(hw, wy1);
         for (let a = 0; a < 8; a++) {
           const t1 = (a / 8) * Math.PI;
           const t2 = ((a + 1) / 8) * Math.PI;
@@ -245,7 +260,12 @@ export class HallWireframe {
             [cx - Math.cos(t1) * hw, wy1 + Math.sin(t1) * hw * 1.18, z1],
             [cx - Math.cos(t2) * hw, wy1 + Math.sin(t2) * hw * 1.18, z1],
           );
+          winShape.lineTo(Math.cos(t2) * hw, wy1 + Math.sin(t2) * hw * 1.18);
         }
+        winShape.closePath();
+        const winMesh = new THREE.Mesh(new THREE.ShapeGeometry(winShape), windowGlowMat);
+        winMesh.position.set(cx, 0, z1 - 0.01);
+        root.add(winMesh);
       }
       addSegments(archPts, lineMat(0xffffff, 0.88));
 
@@ -341,6 +361,58 @@ export class HallWireframe {
       stepWire.position.set(x1 + 0.18, 0.05, 0);
       root.add(stepWire);
       this.areaMeshes.set('entrance', { fill: stepFill, edge: stepEdge });
+
+      // Glowing red arched doorway fill + subtle floor spill matching f2220-f2235 ("NOW")
+      const doorShape = new THREE.Shape();
+      doorShape.moveTo(-0.35, 0);
+      doorShape.lineTo(0.35, 0);
+      doorShape.lineTo(0.35, 0.90);
+      for (let a = 1; a <= 10; a++) {
+        const t = (a / 10) * Math.PI;
+        doorShape.lineTo(Math.cos(t) * 0.35, 0.90 + Math.sin(t) * 0.34);
+      }
+      doorShape.closePath();
+      const doorGlowMat = new THREE.MeshBasicMaterial({
+        color: 0xde122c,
+        transparent: true,
+        opacity: 0.0,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      });
+      this.doorGlowMat = doorGlowMat;
+      const doorGlowMesh = new THREE.Mesh(new THREE.ShapeGeometry(doorShape), doorGlowMat);
+      doorGlowMesh.rotation.y = Math.PI * 0.5;
+      doorGlowMesh.position.set(x1 - 0.01, 0, 0);
+      root.add(doorGlowMesh);
+
+      const spillC = document.createElement('canvas');
+      spillC.width = 128;
+      spillC.height = 128;
+      const spCtx = spillC.getContext('2d');
+      if (spCtx) {
+        const g = spCtx.createRadialGradient(64, 64, 4, 64, 64, 62);
+        g.addColorStop(0, 'rgba(222,18,44,0.85)');
+        g.addColorStop(0.45, 'rgba(180,10,32,0.32)');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        spCtx.fillStyle = g;
+        spCtx.fillRect(0, 0, 128, 128);
+      }
+      const spillTex = new THREE.CanvasTexture(spillC);
+      spillTex.colorSpace = THREE.SRGBColorSpace;
+      this.ownedTextures.push(spillTex);
+      const doorSpillMat = new THREE.MeshBasicMaterial({
+        map: spillTex,
+        transparent: true,
+        opacity: 0.0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      });
+      this.doorSpillMat = doorSpillMat;
+      const spillMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.2), doorSpillMat);
+      spillMesh.rotation.x = -Math.PI * 0.5;
+      spillMesh.position.set(x1 + 0.85, 0.02, 0);
+      root.add(spillMesh);
 
       // 8. Flush gothic hairline False Saint cross centered in right gable (reuses CROSS_PATH)
       const crossPts = buildCrossContourPoints(0.0085);
@@ -443,15 +515,16 @@ export class HallWireframe {
 
   public setActiveAreas(areas: HallArea[]): void {
     this.activeAreas = new Set(areas);
-    if (areas.includes('crypt') && !areas.includes('nave')) {
+    if (areas.includes('entrance')) {
+      // Dramatic 3/4 front-gable close-up for NOW & Entrance (matches f2220-f2235)
+      this.orbitTarget = 1.32;
+      this.heightTarget = 3.25;
+    } else if (areas.includes('crypt') && !areas.includes('nave')) {
       this.orbitTarget = 0.88;
       this.heightTarget = 4.2;
     } else if (areas.includes('courtyard') && !areas.includes('nave')) {
       this.orbitTarget = 0.36;
       this.heightTarget = 5.8;
-    } else if (areas.includes('entrance') && !areas.includes('nave')) {
-      this.orbitTarget = 1.18;
-      this.heightTarget = 5.2;
     } else {
       this.orbitTarget = 0.62;
       this.heightTarget = 6.2;
@@ -508,6 +581,17 @@ export class HallWireframe {
       }
     });
 
+    const entActive = this.activeAreas.has('entrance');
+    if (this.windowGlowMat) {
+      this.windowGlowMat.opacity = entActive ? 0.56 + this.pulse * 0.16 : 0.0;
+    }
+    if (this.doorGlowMat) {
+      this.doorGlowMat.opacity = entActive ? 0.78 + this.pulse * 0.18 : 0.0;
+    }
+    if (this.doorSpillMat) {
+      this.doorSpillMat.opacity = entActive ? 0.65 + this.pulse * 0.25 : 0.0;
+    }
+
     this.areaLabels.forEach((mat, area) => {
       const active = this.activeAreas.has(area);
       mat.opacity = active ? 1.0 : 0.56;
@@ -528,6 +612,9 @@ export class HallWireframe {
     this.ownedTextures = [];
     this.areaMeshes.clear();
     this.areaLabels.clear();
+    this.windowGlowMat = null;
+    this.doorGlowMat = null;
+    this.doorSpillMat = null;
   }
 
   public dispose(): void {

@@ -3,6 +3,7 @@ import {
   buildFacetedCrossGeometry,
   createCrossEnvironment,
   createGunmetalCrossMaterial,
+  createOrbitalRing,
 } from './crossGeometry';
 
 export class CrossStage {
@@ -12,6 +13,9 @@ export class CrossStage {
   private scene: THREE.Scene | null = null;
   private camera: THREE.PerspectiveCamera | null = null;
   private group: THREE.Group | null = null;
+  private ringGroup: THREE.Group | null = null;
+  private ringMat: THREE.MeshBasicMaterial | null = null;
+  private glitchMat: THREE.ShaderMaterial | null = null;
   private keyLight: THREE.DirectionalLight | null = null;
   private sweepLight: THREE.SpotLight | null = null;
   private rimRight: THREE.PointLight | null = null;
@@ -21,6 +25,10 @@ export class CrossStage {
   private fallbackImg: HTMLImageElement | null = null;
   private ownedTextures: THREE.Texture[] = [];
   private disposed = false;
+  private initGen = 0;
+  private lastProgress = 0;
+  private lastTimeSec = 0;
+  private lastBass = 0;
   private dragYaw = 0;
   private dragTargetYaw = 0;
   private isDragging = false;
@@ -109,6 +117,7 @@ export class CrossStage {
   }
 
   private init(): void {
+    const gen = ++this.initGen;
     let renderer: THREE.WebGLRenderer | null = null;
     try {
       renderer = new THREE.WebGLRenderer({
@@ -167,7 +176,59 @@ export class CrossStage {
       crossMesh.scale.setScalar(1.12);
       group.add(crossMesh);
 
-      // Subtle dark-crimson drifting dust motes (no orbital text ring in #turn!)
+      // Etched hollow crimson-silver "FALSE SAINT" orbital text ring around upper crossbar (verified in f1485-f1545)
+      const { group: ringGroup, ringMesh } = createOrbitalRing(
+        this.ownedTextures,
+        () => this.disposed || this.initGen !== gen,
+        () => this.render(this.lastProgress, this.lastTimeSec, this.lastBass),
+      );
+      ringGroup.scale.setScalar(1.06);
+      ringGroup.position.y = 0.24;
+      const ringMat = ringMesh.material as THREE.MeshBasicMaterial;
+      ringMat.opacity = 0;
+      group.add(ringGroup);
+
+      // Horizontal crimson/white slice-glitch burst during Saint -> Cross morph entry (f1440-f1470)
+      const glitchMat = new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        uniforms: {
+          uTime: { value: 0 },
+          uBurst: { value: 0 },
+        },
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime;
+          uniform float uBurst;
+          varying vec2 vUv;
+          float hash(float n) { return fract(sin(n) * 43758.5453123); }
+          void main() {
+            if (uBurst < 0.01) discard;
+            float row = floor(vUv.y * 42.0);
+            float r1 = hash(row + floor(uTime * 18.0) * 1.13);
+            float r2 = hash(row * 1.7 + 5.1);
+            float centerBand = exp(-pow((vUv.y - 0.54) * 3.8, 2.0));
+            float slice = step(0.42, r1) * centerBand;
+            float widthMask = smoothstep(0.08, 0.30, vUv.x - (r2 - 0.5) * 0.25) * (1.0 - smoothstep(0.70, 0.92, vUv.x - (r2 - 0.5) * 0.25));
+            float a = slice * widthMask * uBurst * 0.92;
+            vec3 col = mix(vec3(0.95, 0.08, 0.22), vec3(1.0, 0.90, 0.92), step(0.72, r2));
+            gl_FragColor = vec4(col * a, clamp(a, 0.0, 1.0));
+          }
+        `,
+      });
+      const glitchPlane = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 4.6), glitchMat);
+      glitchPlane.position.set(0, 0.22, 1.15);
+      glitchPlane.renderOrder = 6;
+      scene.add(glitchPlane);
+
+      // Subtle dark-crimson drifting dust motes
       const pCount = 42;
       const pArr = new Float32Array(pCount * 3);
       for (let i = 0; i < pCount; i++) {
@@ -192,6 +253,9 @@ export class CrossStage {
       this.scene = scene;
       this.camera = camera;
       this.group = group;
+      this.ringGroup = ringGroup;
+      this.ringMat = ringMat;
+      this.glitchMat = glitchMat;
       this.keyLight = keyLight;
       this.sweepLight = sweepLight;
       this.rimRight = rimRight;
@@ -229,6 +293,9 @@ export class CrossStage {
 
   public render(progress: number, timeSec: number, bass: number): void {
     const p = Math.max(0, Math.min(1, progress));
+    this.lastProgress = p;
+    this.lastTimeSec = timeSec;
+    this.lastBass = bass;
     if (this.fallbackImg) {
       const deg = (p - 0.5) * 42 + this.dragTargetYaw * 35;
       const sc = this.reducedMotion ? 0.96 : 0.92 + bass * 0.06;
@@ -245,6 +312,20 @@ export class CrossStage {
     this.group.rotation.y = (p - 0.46) * 1.15 + sway + this.dragYaw;
     this.group.rotation.x = Math.sin(p * Math.PI) * 0.08 - 0.04;
     this.group.position.y = -0.18 + (0.38 - p) * 0.22;
+
+    // Orbital "FALSE SAINT" ring fades in cleanly after cross forms (f1485-f1545)
+    if (this.ringGroup && this.ringMat) {
+      const ringAlpha = Math.max(0, Math.min(1, (p - 0.36) / 0.18));
+      this.ringMat.opacity = ringAlpha * 0.88;
+      this.ringGroup.rotation.y = this.reducedMotion ? 0.22 : -timeSec * 0.34 - p * 1.4;
+    }
+
+    // Horizontal crimson/white slice-glitch burst during Saint -> Cross morph (f1440-f1470)
+    if (this.glitchMat) {
+      const burst = this.reducedMotion ? 0 : Math.max(0, 1 - Math.abs(p - 0.29) / 0.14);
+      this.glitchMat.uniforms.uTime.value = timeSec;
+      this.glitchMat.uniforms.uBurst.value = burst * burst;
+    }
 
     // Cool specular light sweeps horizontally across the diamond ridges as the user scrolls
     if (this.sweepLight) {
@@ -293,6 +374,9 @@ export class CrossStage {
     this.scene = null;
     this.camera = null;
     this.group = null;
+    this.ringGroup = null;
+    this.ringMat = null;
+    this.glitchMat = null;
     this.keyLight = null;
     this.sweepLight = null;
     this.rimRight = null;
@@ -302,6 +386,7 @@ export class CrossStage {
 
   public dispose(): void {
     this.disposed = true;
+    this.initGen++;
     this.onPointerUpBound();
     this.container.style.cursor = '';
     this.container.style.touchAction = '';
