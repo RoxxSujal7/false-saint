@@ -25,6 +25,9 @@ export class HallWireframe {
   private windowGlowMat: THREE.MeshBasicMaterial | null = null;
   private doorGlowMat: THREE.MeshBasicMaterial | null = null;
   private doorSpillMat: THREE.MeshBasicMaterial | null = null;
+  private nowHiddenGroup: THREE.Group | null = null;
+  private nowOcclusionGroup: THREE.Group | null = null;
+  private areaLabelSprites = new Map<HallArea, THREE.Sprite>();
   private ownedTextures: THREE.Texture[] = [];
   private activeAreas = new Set<HallArea>(['nave']);
   private pulse = 0;
@@ -32,6 +35,12 @@ export class HallWireframe {
   private orbitAngle = 0.64;
   private heightTarget = 5.4;
   private currentHeight = 5.4;
+  private zoomTarget = 1.0;
+  private currentZoom = 1.0;
+  private lookXTarget = 0.15;
+  private currentLookX = 0.15;
+  private lookYTarget = 1.72;
+  private currentLookY = 1.72;
   private frustumHalfHeight = 3.85;
   private isDragging = false;
   private dragStartX = 0;
@@ -104,10 +113,19 @@ export class HallWireframe {
       const root = new THREE.Group();
       scene.add(root);
 
+      const nowHiddenGroup = new THREE.Group();
+      root.add(nowHiddenGroup);
+      this.nowHiddenGroup = nowHiddenGroup;
+
+      const nowOcclusionGroup = new THREE.Group();
+      nowOcclusionGroup.visible = false;
+      root.add(nowOcclusionGroup);
+      this.nowOcclusionGroup = nowOcclusionGroup;
+
       const lineMat = (color: number, opacity = 0.82) =>
         new THREE.LineBasicMaterial({ color, transparent: true, opacity });
 
-      const addSegments = (pts: [number, number, number][], mat: THREE.LineBasicMaterial) => {
+      const addSegments = (pts: [number, number, number][], mat: THREE.LineBasicMaterial, target: THREE.Group = root) => {
         const g = new THREE.BufferGeometry();
         const arr = new Float32Array(pts.length * 3);
         pts.forEach(([x, y, z], i) => {
@@ -116,12 +134,13 @@ export class HallWireframe {
           arr[i * 3 + 2] = z;
         });
         g.setAttribute('position', new THREE.BufferAttribute(arr, 3));
-        root.add(new THREE.LineSegments(g, mat));
+        target.add(new THREE.LineSegments(g, mat));
       };
 
       const addDashedSegments = (
         pts: [number, number, number][],
         mat: THREE.LineDashedMaterial,
+        target: THREE.Group = root,
       ) => {
         const g = new THREE.BufferGeometry();
         const arr = new Float32Array(pts.length * 3);
@@ -133,7 +152,7 @@ export class HallWireframe {
         g.setAttribute('position', new THREE.BufferAttribute(arr, 3));
         const seg = new THREE.LineSegments(g, mat);
         seg.computeLineDistances();
-        root.add(seg);
+        target.add(seg);
       };
 
       // Clean architectural brickworks proportions matching reference isometric diagram
@@ -161,13 +180,43 @@ export class HallWireframe {
         lineMat(0xffffff, 0.90),
       );
 
-      // 2. Subtle internal roof trusses
+      // 2. Subtle internal roof trusses (hidden in solid front-gable NOW elevation)
       const trusses: [number, number, number][] = [];
       for (let i = 1; i < 7; i++) {
         const tx = x0 + (L / 7) * i;
         trusses.push([tx, H, z0], [tx, peak, 0], [tx, peak, 0], [tx, H, z1], [tx, H, z0], [tx, H, z1]);
       }
-      addSegments(trusses, lineMat(0xffffff, 0.16));
+      addSegments(trusses, lineMat(0xffffff, 0.16), nowHiddenGroup);
+
+      // Solid black occlusion shell shown ONLY in NOW front-gable mode (hides back walls/lines like f2220)
+      const occMat = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.FrontSide });
+      const gableShape = new THREE.Shape();
+      gableShape.moveTo(-W / 2 + 0.02, 0.01);
+      gableShape.lineTo(W / 2 - 0.02, 0.01);
+      gableShape.lineTo(W / 2 - 0.02, H - 0.01);
+      gableShape.lineTo(0, peak - 0.02);
+      gableShape.lineTo(-W / 2 + 0.02, H - 0.01);
+      gableShape.closePath();
+      const occGeo = new THREE.ExtrudeGeometry(gableShape, { depth: L - 0.04, bevelEnabled: false });
+      occGeo.rotateY(Math.PI * 0.5);
+      occGeo.translate(-(L - 0.04) * 0.5, 0, 0);
+      nowOcclusionGroup.add(new THREE.Mesh(occGeo, occMat));
+
+      // Solid filled crimson gothic cross on front gable in NOW mode (matches f2220)
+      const crossPtsFill = buildCrossContourPoints(0.0105);
+      if (crossPtsFill.length > 2) {
+        const cs = new THREE.Shape();
+        cs.moveTo(crossPtsFill[0][0], crossPtsFill[0][1]);
+        for (let i = 1; i < crossPtsFill.length; i++) cs.lineTo(crossPtsFill[i][0], crossPtsFill[i][1]);
+        cs.closePath();
+        const solidCross = new THREE.Mesh(
+          new THREE.ShapeGeometry(cs),
+          new THREE.MeshBasicMaterial({ color: 0xde122c, side: THREE.DoubleSide }),
+        );
+        solidCross.rotation.y = Math.PI * 0.5;
+        solidCross.position.set(x1 + 0.03, 2.02, 0);
+        nowOcclusionGroup.add(solidCross);
+      }
 
       // 3. Nave highlight plane (subtle crimson floor outline + wash when active)
       const naveFloorGeo = new THREE.PlaneGeometry(L - 0.12, W - 0.12);
@@ -181,12 +230,12 @@ export class HallWireframe {
       const naveFloor = new THREE.Mesh(naveFloorGeo, naveFill);
       naveFloor.rotation.x = -Math.PI * 0.5;
       naveFloor.position.set(0, 0.02, 0);
-      root.add(naveFloor);
+      nowHiddenGroup.add(naveFloor);
       const naveEdge = new THREE.LineBasicMaterial({ color: 0xde122c, transparent: true, opacity: 0.72 });
       const naveWire = new THREE.LineSegments(new THREE.EdgesGeometry(naveFloorGeo), naveEdge);
       naveWire.rotation.x = -Math.PI * 0.5;
       naveWire.position.set(0, 0.025, 0);
-      root.add(naveWire);
+      nowHiddenGroup.add(naveWire);
       this.areaMeshes.set('nave', { fill: naveFill, edge: naveEdge });
 
       // 4. Crypt basement volume: dashed crimson drop lines + flat translucent floor slab
@@ -214,6 +263,7 @@ export class HallWireframe {
           [cX0, cY, cZ1], [cX0, cY, cZ0],
         ],
         cryptEdge,
+        nowHiddenGroup,
       );
       const cryptSlabGeo = new THREE.PlaneGeometry(cX1 - cX0, cZ1 - cZ0);
       const cryptFill = new THREE.MeshBasicMaterial({
@@ -226,7 +276,7 @@ export class HallWireframe {
       const cryptSlab = new THREE.Mesh(cryptSlabGeo, cryptFill);
       cryptSlab.rotation.x = -Math.PI * 0.5;
       cryptSlab.position.set((cX0 + cX1) * 0.5, cY, (cZ0 + cZ1) * 0.5);
-      root.add(cryptSlab);
+      nowHiddenGroup.add(cryptSlab);
       this.areaMeshes.set('crypt', { fill: cryptFill, edge: cryptEdge });
 
       // 5. Exactly FIVE (5) arched industrial windows along the front wall (matching live reference)
@@ -264,7 +314,7 @@ export class HallWireframe {
         }
         winShape.closePath();
         const winMesh = new THREE.Mesh(new THREE.ShapeGeometry(winShape), windowGlowMat);
-        winMesh.position.set(cx, 0, z1 - 0.01);
+        winMesh.position.set(cx, 0, z1 + 0.01);
         root.add(winMesh);
       }
       addSegments(archPts, lineMat(0xffffff, 0.88));
@@ -291,6 +341,7 @@ export class HallWireframe {
           [cyX1, 0, z1], [cyX1, cyH, z1],
         ],
         lineMat(0xffffff, 0.86),
+        nowHiddenGroup,
       );
       // Courtyard highlight floor slab
       const cyFloorGeo = new THREE.PlaneGeometry(cyX1 - cyX0 - 0.08, cyZ1 - z1 - 0.08);
@@ -304,12 +355,12 @@ export class HallWireframe {
       const cyFloor = new THREE.Mesh(cyFloorGeo, cyFill);
       cyFloor.rotation.x = -Math.PI * 0.5;
       cyFloor.position.set((cyX0 + cyX1) * 0.5, 0.015, (z1 + cyZ1) * 0.5);
-      root.add(cyFloor);
+      nowHiddenGroup.add(cyFloor);
       const cyEdge = new THREE.LineBasicMaterial({ color: 0xde122c, transparent: true, opacity: 0.28 });
       const cyWire = new THREE.LineSegments(new THREE.EdgesGeometry(cyFloorGeo), cyEdge);
       cyWire.rotation.x = -Math.PI * 0.5;
       cyWire.position.set((cyX0 + cyX1) * 0.5, 0.02, (z1 + cyZ1) * 0.5);
-      root.add(cyWire);
+      nowHiddenGroup.add(cyWire);
       this.areaMeshes.set('courtyard', { fill: cyFill, edge: cyEdge });
 
       // Three clean courtyard benches
@@ -317,7 +368,7 @@ export class HallWireframe {
         const bBox = new THREE.BoxGeometry(0.46, 0.11, 0.72);
         const bw = new THREE.LineSegments(new THREE.EdgesGeometry(bBox), lineMat(0xffffff, 0.78));
         bw.position.set(cyX0 + 0.62 + b * 0.68, 0.055, z1 + 0.92);
-        root.add(bw);
+        nowHiddenGroup.add(bw);
       }
 
       // Clean white diagonal walkway line entering courtyard from front wall
@@ -327,6 +378,7 @@ export class HallWireframe {
           [0.95, 0.03, z1], [x1, 0.03, 0],
         ],
         lineMat(0xffffff, 0.72),
+        nowHiddenGroup,
       );
 
       // 7. Arched entrance double doors + crisp threshold step pad
@@ -362,28 +414,35 @@ export class HallWireframe {
       root.add(stepWire);
       this.areaMeshes.set('entrance', { fill: stepFill, edge: stepEdge });
 
-      // Glowing red arched doorway fill + subtle floor spill matching f2220-f2235 ("NOW")
-      const doorShape = new THREE.Shape();
-      doorShape.moveTo(-0.35, 0);
-      doorShape.lineTo(0.35, 0);
-      doorShape.lineTo(0.35, 0.90);
+      // Subtle black inner door panels + glowing crimson arched transom matching f2220 ("NOW")
+      const transomShape = new THREE.Shape();
+      transomShape.moveTo(-0.35, 0.90);
+      transomShape.lineTo(0.35, 0.90);
       for (let a = 1; a <= 10; a++) {
         const t = (a / 10) * Math.PI;
-        doorShape.lineTo(Math.cos(t) * 0.35, 0.90 + Math.sin(t) * 0.34);
+        transomShape.lineTo(Math.cos(t) * 0.35, 0.90 + Math.sin(t) * 0.34);
       }
-      doorShape.closePath();
+      transomShape.closePath();
       const doorGlowMat = new THREE.MeshBasicMaterial({
-        color: 0xde122c,
+        color: 0x7c0b1e,
         transparent: true,
         opacity: 0.0,
         depthWrite: false,
         side: THREE.DoubleSide,
       });
       this.doorGlowMat = doorGlowMat;
-      const doorGlowMesh = new THREE.Mesh(new THREE.ShapeGeometry(doorShape), doorGlowMat);
+      const doorGlowMesh = new THREE.Mesh(new THREE.ShapeGeometry(transomShape), doorGlowMat);
       doorGlowMesh.rotation.y = Math.PI * 0.5;
-      doorGlowMesh.position.set(x1 - 0.01, 0, 0);
+      doorGlowMesh.position.set(x1 + 0.015, 0, 0);
       root.add(doorGlowMesh);
+
+      const seamGlow = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.03, 0.90),
+        doorGlowMat,
+      );
+      seamGlow.rotation.y = Math.PI * 0.5;
+      seamGlow.position.set(x1 + 0.014, 0.45, 0);
+      root.add(seamGlow);
 
       const spillC = document.createElement('canvas');
       spillC.width = 128;
@@ -432,14 +491,14 @@ export class HallWireframe {
       const chBox = new THREE.BoxGeometry(chW, chH, chW);
       const chWire = new THREE.LineSegments(new THREE.EdgesGeometry(chBox), lineMat(0xffffff, 0.88));
       chWire.position.set(chX, chH * 0.5, chZ);
-      root.add(chWire);
+      nowHiddenGroup.add(chWire);
 
       // Two clean masonry horizontal joints
       [1.8, 3.25].forEach((cy) => {
         const collar = new THREE.EdgesGeometry(new THREE.BoxGeometry(chW + 0.02, 0.02, chW + 0.02));
         const cw = new THREE.LineSegments(collar, lineMat(0xffffff, 0.45));
         cw.position.set(chX, cy, chZ);
-        root.add(cw);
+        nowHiddenGroup.add(cw);
       });
 
       // 10. Crisp in-canvas orthographic area labels (zero drift on orbit/resize)
@@ -489,6 +548,7 @@ export class HallWireframe {
         sprite.renderOrder = 10;
         root.add(sprite);
         this.areaLabels.set(spec.area, mat);
+        this.areaLabelSprites.set(spec.area, sprite);
       }
 
       if (typeof document !== 'undefined' && document.fonts?.ready) {
@@ -516,18 +576,30 @@ export class HallWireframe {
   public setActiveAreas(areas: HallArea[]): void {
     this.activeAreas = new Set(areas);
     if (areas.includes('entrance')) {
-      // Dramatic 3/4 front-gable close-up for NOW & Entrance (matches f2220-f2235)
-      this.orbitTarget = 1.32;
-      this.heightTarget = 3.25;
+      // Dramatic solid front-gable close-up for NOW & Entrance (matches 31_hall_now_front_74s_f2220.jpg)
+      this.orbitTarget = 1.18;
+      this.heightTarget = 2.95;
+      this.zoomTarget = 1.84;
+      this.lookXTarget = 1.55;
+      this.lookYTarget = 1.38;
     } else if (areas.includes('crypt') && !areas.includes('nave')) {
       this.orbitTarget = 0.88;
       this.heightTarget = 4.2;
+      this.zoomTarget = 1.0;
+      this.lookXTarget = 0.15;
+      this.lookYTarget = 1.72;
     } else if (areas.includes('courtyard') && !areas.includes('nave')) {
       this.orbitTarget = 0.36;
       this.heightTarget = 5.8;
+      this.zoomTarget = 1.0;
+      this.lookXTarget = 0.15;
+      this.lookYTarget = 1.72;
     } else {
       this.orbitTarget = 0.62;
       this.heightTarget = 6.2;
+      this.zoomTarget = 1.0;
+      this.lookXTarget = 0.15;
+      this.lookYTarget = 1.72;
     }
     this.draw();
   }
@@ -560,42 +632,55 @@ export class HallWireframe {
   public draw(): void {
     if (!this.renderer || !this.scene || !this.camera || !this.rootGroup) return;
 
-    const ease = this.reducedMotion ? 1 : 0.08;
+    const ease = this.reducedMotion ? 1 : 0.1;
     this.orbitAngle += (this.orbitTarget - this.orbitAngle) * ease;
     this.currentHeight += (this.heightTarget - this.currentHeight) * ease;
+    this.currentZoom += (this.zoomTarget - this.currentZoom) * ease;
+    this.currentLookX += (this.lookXTarget - this.currentLookX) * ease;
+    this.currentLookY += (this.lookYTarget - this.currentLookY) * ease;
+
+    const entActive = this.activeAreas.has('entrance');
+    if (this.nowHiddenGroup) this.nowHiddenGroup.visible = !entActive;
+    if (this.nowOcclusionGroup) this.nowOcclusionGroup.visible = entActive;
 
     const radius = 14.0;
     this.camera.position.x = Math.sin(this.orbitAngle) * radius;
     this.camera.position.z = Math.cos(this.orbitAngle) * radius;
     this.camera.position.y = this.currentHeight;
-    this.camera.lookAt(0.15, 1.72, 0.25);
+    this.camera.zoom = this.currentZoom;
+    this.camera.updateProjectionMatrix();
+    this.camera.lookAt(this.currentLookX, this.currentLookY, 0.25);
 
     this.areaMeshes.forEach((mats, area) => {
       const active = this.activeAreas.has(area);
       mats.fill.opacity = active ? 0.14 + this.pulse * 0.14 : 0.0;
       if (area === 'entrance') {
-        mats.edge.color.setHex(active ? 0xde122c : 0xffffff);
-        mats.edge.opacity = active ? 0.96 : 0.85;
+        mats.edge.color.setHex(active ? 0xffffff : 0xffffff);
+        mats.edge.opacity = active ? 0.92 : 0.85;
       } else {
         mats.edge.opacity = active ? 0.92 : 0.28;
       }
     });
 
-    const entActive = this.activeAreas.has('entrance');
     if (this.windowGlowMat) {
-      this.windowGlowMat.opacity = entActive ? 0.56 + this.pulse * 0.16 : 0.0;
+      this.windowGlowMat.opacity = entActive ? 0.64 + this.pulse * 0.14 : 0.0;
     }
     if (this.doorGlowMat) {
-      this.doorGlowMat.opacity = entActive ? 0.78 + this.pulse * 0.18 : 0.0;
+      this.doorGlowMat.opacity = entActive ? 0.54 + this.pulse * 0.18 : 0.0;
     }
     if (this.doorSpillMat) {
-      this.doorSpillMat.opacity = entActive ? 0.65 + this.pulse * 0.25 : 0.0;
+      this.doorSpillMat.opacity = entActive ? 0.45 + this.pulse * 0.20 : 0.0;
     }
 
     this.areaLabels.forEach((mat, area) => {
       const active = this.activeAreas.has(area);
-      mat.opacity = active ? 1.0 : 0.56;
+      mat.opacity = entActive ? (area === 'entrance' ? 1.0 : 0.0) : active ? 1.0 : 0.56;
     });
+    const entSprite = this.areaLabelSprites.get('entrance');
+    if (entSprite) {
+      if (entActive) entSprite.position.set(3.55, -0.32, 0.0);
+      else entSprite.position.set(4.25, -0.35, -0.35);
+    }
 
     this.renderer.render(this.scene, this.camera);
   }
@@ -612,9 +697,12 @@ export class HallWireframe {
     this.ownedTextures = [];
     this.areaMeshes.clear();
     this.areaLabels.clear();
+    this.areaLabelSprites.clear();
     this.windowGlowMat = null;
     this.doorGlowMat = null;
     this.doorSpillMat = null;
+    this.nowHiddenGroup = null;
+    this.nowOcclusionGroup = null;
   }
 
   public dispose(): void {

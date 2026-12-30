@@ -565,7 +565,7 @@ export class SaintStage {
       this.canvas.style.width = '100%';
       this.canvas.style.height = '100%';
       this.camera.aspect = w / Math.max(1, h);
-      this.camera.position.z = w <= 760 ? 9.6 : 8.1;
+      this.camera.position.z = w <= 760 ? 11.4 : w <= 820 ? 10.6 : 8.1;
       this.camera.updateProjectionMatrix();
     } else if (this.fallbackCtx) {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -590,16 +590,19 @@ export class SaintStage {
     const heroH = document.getElementById('hero')?.offsetHeight || h;
     const creedTop = document.getElementById('creed')?.offsetTop || heroH;
     const lineupTop = document.getElementById('lineup')?.offsetTop || heroH * 3;
+    const nights2Top = document.getElementById('nights2')?.offsetTop || lineupTop + h * 1.4;
 
-    // 1. Hero -> Creed transition (dark moody profile silhouette behind Creed copy)
+    // 1. Hero -> Creed transition (dark crimson-rimmed profile tucked into lower-right corner behind Creed copy)
     const shiftT = Math.max(0, Math.min(1, (scrollY - heroH * 0.08) / Math.max(1, creedTop - heroH * 0.08 + h * 0.18)));
     const easedShift = shiftT * shiftT * (3 - 2 * shiftT);
 
-    // 2. Creed -> Lineup horizontal scanline dissolve (leaves pure #000 behind artist rows!)
-    const dissolveStart = lineupTop - h * 0.72;
-    const dissolveEnd = lineupTop + h * 0.14;
+    // 2. Creed -> Lineup lingering dark-red silhouette on right (matches f0990 & p7-ref-390-lineup.png),
+    // dissolving cleanly out before Timetable (#nights2)
+    const lineupEnter = Math.max(0, Math.min(1, (scrollY - (lineupTop - h * 0.55)) / Math.max(1, h * 0.55)));
+    const dissolveStart = nights2Top - h * 1.05;
+    const dissolveEnd = nights2Top - h * 0.12;
     const dissolve = Math.max(0, Math.min(1, (scrollY - dissolveStart) / Math.max(1, dissolveEnd - dissolveStart)));
-    const alpha = Math.max(0, 1 - Math.max(0, (dissolve - 0.72) / 0.28));
+    const alpha = Math.max(0, 1 - Math.max(0, (dissolve - 0.55) / 0.45));
 
     const energy = Math.min(1, this.lightLevel * 0.85 + this.bassLevel * 0.62);
     const breath = this.reducedMotion ? 0 : Math.sin(timeSec * 1.15) * 0.5 + 0.5;
@@ -620,41 +623,43 @@ export class SaintStage {
         this.embers.rotation.y = this.reducedMotion ? 0 : timeSec * 0.028;
       }
 
-      // Hero centered -> Creed shifted deep right & turned toward dark moody side profile
-      const targetX = easedShift * (isMobile ? 0.82 : 2.18);
-      const targetRotY = -easedShift * 0.62 + this.pointerX * 0.10 + (this.reducedMotion ? 0 : Math.sin(timeSec * 0.4) * 0.03);
-      const targetRotX = this.pointerY * 0.05 + easedShift * 0.04;
+      // Hero centered -> Creed tucked lower-right in deep dark crimson side-oriented pose (matches f0840 & p7-ref-1440-creed.png)
+      const targetX = easedShift * (isMobile ? 0.55 : 2.75);
+      const targetY = (isMobile ? 0.42 : 0.22) - easedShift * (isMobile ? 0.20 : 0.78);
+      const targetRotY = -easedShift * 0.84 + this.pointerX * 0.08 + (this.reducedMotion ? 0 : Math.sin(timeSec * 0.4) * 0.025);
+      const targetRotX = this.pointerY * 0.04 + easedShift * 0.06;
 
       this.saintGroup.position.x = targetX;
-      this.saintGroup.position.y = 0.22 + easedShift * 0.06;
+      this.saintGroup.position.y = targetY;
       this.saintGroup.rotation.y = targetRotY;
       this.saintGroup.rotation.x = targetRotX;
-      this.saintGroup.scale.setScalar((isMobile ? 0.80 : 0.89) + easedShift * 0.16 + energy * 0.03);
+      this.saintGroup.scale.setScalar((isMobile ? 0.86 : 0.89) + easedShift * 0.28 + energy * 0.03);
 
-      // Dramatic Hero illumination vs dark moody crimson-rimmed Creed side profile
-      const creedDark = Math.max(0.08, 1 - easedShift * 0.90);
+      // Dramatic Hero illumination -> deep velvety black + crimson rim profile in Creed -> subtle red glow behind Lineup
+      const creedDark = Math.max(0.03, 1 - easedShift * 0.96);
+      const lineupDim = 1 - lineupEnter * 0.36;
       if (this.keyLight) {
-        this.keyLight.intensity = (1.95 + energy * 3.4 + breath * 0.22) * creedDark * alpha;
+        this.keyLight.intensity = (1.95 + energy * 3.4 + breath * 0.22) * creedDark * lineupDim * alpha;
       }
       if (this.wingWhiteLight) {
-        this.wingWhiteLight.intensity = (1.05 + energy * 0.95) * Math.max(0, 1 - easedShift * 1.15) * alpha;
+        this.wingWhiteLight.intensity = (1.05 + energy * 0.95) * Math.max(0, 1 - easedShift * 1.25) * alpha;
       }
       if (this.rimLight) {
-        this.rimLight.intensity = (12 + energy * 20) * (0.30 + 0.70 * creedDark) * alpha;
+        this.rimLight.intensity = (12 + energy * 20) * (0.24 + 0.76 * creedDark) * lineupDim * alpha;
         this.rimLight.position.x = 2.2 + Math.sin(timeSec * 0.75) * 0.38;
       }
       if (this.backLight) {
-        // Keep strong red rim backlight on Creed profile silhouette!
-        this.backLight.intensity = (16 + energy * 18) * alpha;
+        // Vivid crimson rim backlight carves jaw, neck, and wings against pure #000 in Creed & Lineup
+        this.backLight.intensity = (18 + easedShift * 10 + energy * 18) * lineupDim * alpha;
       }
 
       if (this.frontMat) {
-        this.frontMat.opacity = alpha;
+        this.frontMat.opacity = alpha * (1 - lineupEnter * 0.28);
         // Hot-white "pray louder" graffiti blazes in Hero and vanishes smoothly behind Creed copy
-        this.frontMat.emissiveIntensity = (1.55 + energy * 0.65) * Math.max(0, 1 - easedShift * 1.25) * alpha;
+        this.frontMat.emissiveIntensity = (1.55 + energy * 0.65) * Math.max(0, 1 - easedShift * 1.35) * alpha;
       }
       if (this.backMat) {
-        this.backMat.opacity = alpha;
+        this.backMat.opacity = alpha * (1 - lineupEnter * 0.28);
       }
       if (this.graffitiGlowMesh && this.graffitiGlowMesh.material instanceof THREE.ShaderMaterial) {
         const reveal = this.reducedMotion ? 1 : Math.min(1, Math.max(0, (timeSec - 0.4) / 2.2));
