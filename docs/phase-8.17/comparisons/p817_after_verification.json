@@ -1,0 +1,1081 @@
+{
+  "viewports": [
+    {
+      "docSW": 1920,
+      "innerW": 1920,
+      "horizOverflow": false,
+      "docSH": 21515,
+      "bodyRectH": 21514.58,
+      "docSH_minus_bodyRectH": 0.42,
+      "footOverflow": "hidden",
+      "ftopTopVP": 118.58,
+      "ftopHidden": false,
+      "endClipped": false,
+      "stripDisplay": "contents",
+      "stripOvX": "visible",
+      "stripSnap": "none",
+      "swipe": null,
+      "spreadW": 1868,
+      "spreadH": 2428.47,
+      "spreadGap": "96px 22px",
+      "spreadSecH": 2889.13,
+      "floorMT": "281.562px",
+      "ttGridH": 635,
+      "stageH": 3780,
+      "creedH": 2592,
+      "turnH": 3456,
+      "figs": [
+        {
+          "cls": "sp-fig sp-mark in",
+          "x": 1286,
+          "w": 608,
+          "h": 934.83,
+          "frW": 608,
+          "frH": 760,
+          "ar": 0.8,
+          "pos": "50% 50%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-wall in",
+          "x": 26,
+          "w": 923,
+          "h": 636.63,
+          "frW": 923,
+          "frH": 607.23,
+          "ar": 1.52,
+          "pos": "50% 50%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-booth",
+          "x": 29.38,
+          "w": 443.74,
+          "h": 583.63,
+          "frW": 443.74,
+          "frH": 554.68,
+          "ar": 0.8,
+          "pos": "50% 50%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-floor",
+          "x": 659.38,
+          "w": 443.74,
+          "h": 583.63,
+          "frW": 443.74,
+          "frH": 554.68,
+          "ar": 0.8,
+          "pos": "50% 30%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-hands",
+          "x": 665.28,
+          "w": 1219.43,
+          "h": 714.88,
+          "frW": 1219.43,
+          "frH": 685.93,
+          "ar": 1.7778,
+          "pos": "50% 60%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-rule",
+          "x": 30.56,
+          "w": 598.88,
+          "h": 640.43,
+          "frW": 437.34,
+          "frH": 437.34,
+          "ar": 1,
+          "pos": "50% 50%",
+          "order": "0"
+        }
+      ],
+      "name": "desktop_1920",
+      "dpr": 1,
+      "isMobile": false
+    },
+    {
+      "docSW": 1916,
+      "innerW": 1916,
+      "horizOverflow": false,
+      "docSH": 21069,
+      "bodyRectH": 21068.53,
+      "docSH_minus_bodyRectH": 0.47,
+      "footOverflow": "hidden",
+      "ftopTopVP": 118.53,
+      "ftopHidden": false,
+      "endClipped": false,
+      "stripDisplay": "contents",
+      "stripOvX": "visible",
+      "stripSnap": "none",
+      "swipe": null,
+      "spreadW": 1864,
+      "spreadH": 2423.77,
+      "spreadGap": "96px 22px",
+      "spreadSecH": 2884.42,
+      "floorMT": "280.938px",
+      "ttGridH": 635,
+      "stageH": 3661,
+      "creedH": 2510,
+      "turnH": 3347,
+      "figs": [
+        {
+          "cls": "sp-fig sp-mark in",
+          "x": 1283.33,
+          "w": 606.67,
+          "h": 933.16,
+          "frW": 606.67,
+          "frH": 758.33,
+          "ar": 0.8,
+          "pos": "50% 50%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-wall in",
+          "x": 26,
+          "w": 921,
+          "h": 635.3,
+          "frW": 921,
+          "frH": 605.91,
+          "ar": 1.52,
+          "pos": "50% 50%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-booth",
+          "x": 29.37,
+          "w": 442.76,
+          "h": 582.4,
+          "frW": 442.76,
+          "frH": 553.45,
+          "ar": 0.8,
+          "pos": "50% 50%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-floor",
+          "x": 658.03,
+          "w": 442.76,
+          "h": 582.4,
+          "frW": 442.76,
+          "frH": 553.45,
+          "ar": 0.8,
+          "pos": "50% 30%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-hands",
+          "x": 663.92,
+          "w": 1216.81,
+          "h": 713.4,
+          "frW": 1216.81,
+          "frH": 684.45,
+          "ar": 1.7778,
+          "pos": "50% 60%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-rule",
+          "x": 30.55,
+          "w": 597.56,
+          "h": 640.43,
+          "frW": 437.34,
+          "frH": 437.34,
+          "ar": 1,
+          "pos": "50% 50%",
+          "order": "0"
+        }
+      ],
+      "name": "canonical_1916",
+      "dpr": 1,
+      "isMobile": false
+    },
+    {
+      "docSW": 1440,
+      "innerW": 1440,
+      "horizOverflow": false,
+      "docSH": 18720,
+      "bodyRectH": 18719.7,
+      "docSH_minus_bodyRectH": 0.3,
+      "footOverflow": "hidden",
+      "ftopTopVP": 118.7,
+      "ftopHidden": false,
+      "endClipped": false,
+      "stripDisplay": "contents",
+      "stripOvX": "visible",
+      "stripSnap": "none",
+      "swipe": null,
+      "spreadW": 1388,
+      "spreadH": 1969.98,
+      "spreadGap": "96px 22px",
+      "spreadSecH": 2430.64,
+      "floorMT": "206.562px",
+      "ttGridH": 635,
+      "stageH": 3150,
+      "creedH": 2160,
+      "turnH": 2880,
+      "figs": [
+        {
+          "cls": "sp-fig sp-mark in",
+          "x": 966,
+          "w": 448,
+          "h": 734.83,
+          "frW": 448,
+          "frH": 560,
+          "ar": 0.8,
+          "pos": "50% 50%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-wall in",
+          "x": 26,
+          "w": 683,
+          "h": 478.72,
+          "frW": 683,
+          "frH": 449.33,
+          "ar": 1.52,
+          "pos": "50% 50%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-booth",
+          "x": 28.48,
+          "w": 325.54,
+          "h": 435.88,
+          "frW": 325.54,
+          "frH": 406.93,
+          "ar": 0.8,
+          "pos": "50% 50%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-floor",
+          "x": 498.48,
+          "w": 325.54,
+          "h": 435.88,
+          "frW": 325.54,
+          "frH": 406.93,
+          "ar": 0.8,
+          "pos": "50% 30%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-hands",
+          "x": 502.88,
+          "w": 904.23,
+          "h": 537.58,
+          "frW": 904.23,
+          "frH": 508.63,
+          "ar": 1.7778,
+          "pos": "50% 60%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-rule",
+          "x": 29.36,
+          "w": 441.28,
+          "h": 640.43,
+          "frW": 437.34,
+          "frH": 437.34,
+          "ar": 1,
+          "pos": "50% 50%",
+          "order": "0"
+        }
+      ],
+      "name": "desktop_1440",
+      "dpr": 1,
+      "isMobile": false
+    },
+    {
+      "docSW": 1280,
+      "innerW": 1280,
+      "horizOverflow": false,
+      "docSH": 16164,
+      "bodyRectH": 16164.16,
+      "docSH_minus_bodyRectH": -0.16,
+      "footOverflow": "hidden",
+      "ftopTopVP": 119,
+      "ftopHidden": false,
+      "endClipped": false,
+      "stripDisplay": "contents",
+      "stripOvX": "visible",
+      "stripSnap": "none",
+      "swipe": null,
+      "spreadW": 1228,
+      "spreadH": 1750.84,
+      "spreadGap": "96px 22px",
+      "spreadSecH": 2211.5,
+      "floorMT": "181.562px",
+      "ttGridH": 635,
+      "stageH": 2520,
+      "creedH": 1728,
+      "turnH": 2304,
+      "figs": [
+        {
+          "cls": "sp-fig sp-mark in",
+          "x": 859.33,
+          "w": 394.67,
+          "h": 657.34,
+          "frW": 394.67,
+          "frH": 493.33,
+          "ar": 0.8,
+          "pos": "50% 50%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-wall in",
+          "x": 26,
+          "w": 603,
+          "h": 426.09,
+          "frW": 603,
+          "frH": 396.7,
+          "ar": 1.52,
+          "pos": "50% 50%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-booth",
+          "x": 28.18,
+          "w": 286.14,
+          "h": 386.63,
+          "frW": 286.14,
+          "frH": 357.68,
+          "ar": 0.8,
+          "pos": "50% 50%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-floor",
+          "x": 444.83,
+          "w": 286.14,
+          "h": 386.63,
+          "frW": 286.14,
+          "frH": 357.68,
+          "ar": 0.8,
+          "pos": "50% 30%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-hands",
+          "x": 448.74,
+          "w": 799.17,
+          "h": 478.48,
+          "frW": 799.17,
+          "frH": 449.53,
+          "ar": 1.7778,
+          "pos": "50% 60%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-rule",
+          "x": 28.96,
+          "w": 388.74,
+          "h": 550.29,
+          "frW": 388.74,
+          "frH": 388.74,
+          "ar": 1,
+          "pos": "50% 50%",
+          "order": "0"
+        }
+      ],
+      "name": "laptop_1280",
+      "dpr": 1,
+      "isMobile": false
+    },
+    {
+      "docSW": 1024,
+      "innerW": 1024,
+      "horizOverflow": false,
+      "docSH": 16472,
+      "bodyRectH": 16472.39,
+      "docSH_minus_bodyRectH": -0.39,
+      "footOverflow": "hidden",
+      "ftopTopVP": 119,
+      "ftopHidden": false,
+      "endClipped": false,
+      "stripDisplay": "contents",
+      "stripOvX": "visible",
+      "stripSnap": "none",
+      "swipe": null,
+      "spreadW": 972,
+      "spreadH": 1445.19,
+      "spreadGap": "96px 22px",
+      "spreadSecH": 1905.84,
+      "floorMT": "141.562px",
+      "ttGridH": 635,
+      "stageH": 2688,
+      "creedH": 1843,
+      "turnH": 2458,
+      "figs": [
+        {
+          "cls": "sp-fig sp-mark in",
+          "x": 688.66,
+          "w": 309.34,
+          "h": 534.56,
+          "frW": 309.34,
+          "frH": 386.67,
+          "ar": 0.8,
+          "pos": "50% 50%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-wall in",
+          "x": 26,
+          "w": 475,
+          "h": 341.89,
+          "frW": 475,
+          "frH": 312.5,
+          "ar": 1.52,
+          "pos": "50% 50%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-booth",
+          "x": 27.7,
+          "w": 223.1,
+          "h": 307.83,
+          "frW": 223.1,
+          "frH": 278.88,
+          "ar": 0.8,
+          "pos": "50% 50%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-floor",
+          "x": 359.03,
+          "w": 223.1,
+          "h": 307.83,
+          "frW": 223.1,
+          "frH": 278.88,
+          "ar": 0.8,
+          "pos": "50% 30%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-hands",
+          "x": 362.13,
+          "w": 631.06,
+          "h": 383.92,
+          "frW": 631.06,
+          "frH": 354.97,
+          "ar": 1.7778,
+          "pos": "50% 60%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-rule",
+          "x": 28.32,
+          "w": 304.69,
+          "h": 450.36,
+          "frW": 304.69,
+          "frH": 304.69,
+          "ar": 1,
+          "pos": "50% 50%",
+          "order": "0"
+        }
+      ],
+      "name": "tablet_1024",
+      "dpr": 1,
+      "isMobile": false
+    },
+    {
+      "docSW": 768,
+      "innerW": 768,
+      "horizOverflow": false,
+      "docSH": 18565,
+      "bodyRectH": 18565.03,
+      "docSH_minus_bodyRectH": -0.03,
+      "footOverflow": "hidden",
+      "ftopTopVP": 119,
+      "ftopHidden": false,
+      "endClipped": false,
+      "stripDisplay": "contents",
+      "stripOvX": "visible",
+      "stripSnap": "none",
+      "swipe": null,
+      "spreadW": 736,
+      "spreadH": 1202.88,
+      "spreadGap": "96px 22px",
+      "spreadSecH": 1669.98,
+      "floorMT": "104.688px",
+      "ttGridH": 635,
+      "stageH": 3584,
+      "creedH": 2458,
+      "turnH": 3277,
+      "figs": [
+        {
+          "cls": "sp-fig sp-mark in",
+          "x": 521.33,
+          "w": 230.67,
+          "h": 485.47,
+          "frW": 230.67,
+          "frH": 288.33,
+          "ar": 0.8,
+          "pos": "50% 50%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-wall in",
+          "x": 16,
+          "w": 357,
+          "h": 264.25,
+          "frW": 357,
+          "frH": 234.86,
+          "ar": 1.5201,
+          "pos": "50% 50%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-booth in",
+          "x": 16,
+          "w": 167.5,
+          "h": 238.77,
+          "frW": 167.5,
+          "frH": 209.38,
+          "ar": 0.8,
+          "pos": "50% 50%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-floor in",
+          "x": 268.66,
+          "w": 167.5,
+          "h": 238.77,
+          "frW": 167.5,
+          "frH": 209.38,
+          "ar": 0.8,
+          "pos": "50% 30%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-hands",
+          "x": 272.28,
+          "w": 476.09,
+          "h": 296.75,
+          "frW": 476.09,
+          "frH": 267.8,
+          "ar": 1.7778,
+          "pos": "50% 60%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-rule",
+          "x": 17.73,
+          "w": 227.2,
+          "h": 397.12,
+          "frW": 227.2,
+          "frH": 227.2,
+          "ar": 1,
+          "pos": "50% 50%",
+          "order": "0"
+        }
+      ],
+      "name": "tablet_768",
+      "dpr": 1,
+      "isMobile": false
+    },
+    {
+      "docSW": 430,
+      "innerW": 430,
+      "horizOverflow": false,
+      "docSH": 16540,
+      "bodyRectH": 16540.25,
+      "docSH_minus_bodyRectH": -0.25,
+      "footOverflow": "hidden",
+      "ftopTopVP": 85,
+      "ftopHidden": false,
+      "endClipped": false,
+      "stripDisplay": "flex",
+      "stripOvX": "auto",
+      "stripSnap": "x",
+      "swipe": {
+        "l0": 0,
+        "l1": 330,
+        "l2": 1241,
+        "scrollW": 1671,
+        "clientW": 430,
+        "max": 1241
+      },
+      "spreadW": 398,
+      "spreadH": 1099.8,
+      "spreadGap": "36px",
+      "spreadSecH": 1343.86,
+      "floorMT": "0px",
+      "ttGridH": 895,
+      "stageH": 3262,
+      "creedH": 1584,
+      "turnH": 2982,
+      "figs": [
+        {
+          "cls": "sp-fig sp-mark in",
+          "x": 16,
+          "w": 398,
+          "h": 620.77,
+          "frW": 398,
+          "frH": 497.5,
+          "ar": 0.8,
+          "pos": "50% 50%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-wall in",
+          "x": 16,
+          "w": 318.19,
+          "h": 443.03,
+          "frW": 318.19,
+          "frH": 413.64,
+          "ar": 0.7692,
+          "pos": "50% 50%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-booth",
+          "x": 346.19,
+          "w": 318.19,
+          "h": 443.03,
+          "frW": 318.19,
+          "frH": 413.64,
+          "ar": 0.7692,
+          "pos": "50% 50%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-floor",
+          "x": 676.38,
+          "w": 318.19,
+          "h": 443.03,
+          "frW": 318.19,
+          "frH": 413.64,
+          "ar": 0.7692,
+          "pos": "50% 30%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-hands",
+          "x": 1006.56,
+          "w": 318.19,
+          "h": 443.03,
+          "frW": 318.19,
+          "frH": 413.64,
+          "ar": 0.7692,
+          "pos": "50% 42%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-rule",
+          "x": 1336.75,
+          "w": 318.19,
+          "h": 443.03,
+          "frW": 241.81,
+          "frH": 241.81,
+          "ar": 1,
+          "pos": "50% 50%",
+          "order": "0"
+        }
+      ],
+      "name": "mobile_430",
+      "dpr": 2,
+      "isMobile": true
+    },
+    {
+      "docSW": 390,
+      "innerW": 390,
+      "horizOverflow": false,
+      "docSH": 15657,
+      "bodyRectH": 15657.45,
+      "docSH_minus_bodyRectH": -0.45,
+      "footOverflow": "hidden",
+      "ftopTopVP": 85,
+      "ftopHidden": false,
+      "endClipped": false,
+      "stripDisplay": "flex",
+      "stripOvX": "auto",
+      "stripSnap": "x",
+      "swipe": {
+        "l0": 0,
+        "l1": 301,
+        "l2": 1133,
+        "scrollW": 1523,
+        "clientW": 390,
+        "max": 1133
+      },
+      "spreadW": 358,
+      "spreadH": 1011.33,
+      "spreadGap": "36px",
+      "spreadSecH": 1283.94,
+      "floorMT": "0px",
+      "ttGridH": 881,
+      "stageH": 2954,
+      "creedH": 1435,
+      "turnH": 2701,
+      "figs": [
+        {
+          "cls": "sp-fig sp-mark in",
+          "x": 16,
+          "w": 358,
+          "h": 570.77,
+          "frW": 358,
+          "frH": 447.5,
+          "ar": 0.8,
+          "pos": "50% 50%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-wall",
+          "x": 16,
+          "w": 288.59,
+          "h": 404.56,
+          "frW": 288.59,
+          "frH": 375.17,
+          "ar": 0.7692,
+          "pos": "50% 50%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-booth",
+          "x": 316.59,
+          "w": 288.59,
+          "h": 404.56,
+          "frW": 288.59,
+          "frH": 375.17,
+          "ar": 0.7692,
+          "pos": "50% 50%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-floor",
+          "x": 617.19,
+          "w": 288.59,
+          "h": 404.56,
+          "frW": 288.59,
+          "frH": 375.17,
+          "ar": 0.7692,
+          "pos": "50% 30%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-hands",
+          "x": 917.78,
+          "w": 288.59,
+          "h": 404.56,
+          "frW": 288.59,
+          "frH": 375.17,
+          "ar": 0.7692,
+          "pos": "50% 42%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-rule",
+          "x": 1218.38,
+          "w": 288.59,
+          "h": 404.56,
+          "frW": 219.33,
+          "frH": 219.33,
+          "ar": 1,
+          "pos": "50% 50%",
+          "order": "0"
+        }
+      ],
+      "name": "mobile_390",
+      "dpr": 2,
+      "isMobile": true
+    },
+    {
+      "docSW": 360,
+      "innerW": 360,
+      "horizOverflow": false,
+      "docSH": 15272,
+      "bodyRectH": 15272.25,
+      "docSH_minus_bodyRectH": -0.25,
+      "footOverflow": "hidden",
+      "ftopTopVP": 85,
+      "ftopHidden": false,
+      "endClipped": false,
+      "stripDisplay": "flex",
+      "stripOvX": "auto",
+      "stripSnap": "x",
+      "swipe": {
+        "l0": 0,
+        "l1": 278,
+        "l2": 1052,
+        "scrollW": 1412,
+        "clientW": 360,
+        "max": 1052
+      },
+      "spreadW": 328,
+      "spreadH": 969.58,
+      "spreadGap": "36px",
+      "spreadSecH": 1242.19,
+      "floorMT": "0px",
+      "ttGridH": 894,
+      "stageH": 2800,
+      "creedH": 1360,
+      "turnH": 2560,
+      "figs": [
+        {
+          "cls": "sp-fig sp-mark in",
+          "x": 16,
+          "w": 328,
+          "h": 557.89,
+          "frW": 328,
+          "frH": 410,
+          "ar": 0.8,
+          "pos": "50% 50%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-wall",
+          "x": 16,
+          "w": 266.39,
+          "h": 375.69,
+          "frW": 266.39,
+          "frH": 346.3,
+          "ar": 0.7693,
+          "pos": "50% 50%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-booth",
+          "x": 294.39,
+          "w": 266.39,
+          "h": 375.69,
+          "frW": 266.39,
+          "frH": 346.3,
+          "ar": 0.7693,
+          "pos": "50% 50%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-floor",
+          "x": 572.78,
+          "w": 266.39,
+          "h": 375.69,
+          "frW": 266.39,
+          "frH": 346.3,
+          "ar": 0.7693,
+          "pos": "50% 30%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-hands",
+          "x": 851.17,
+          "w": 266.39,
+          "h": 375.69,
+          "frW": 266.39,
+          "frH": 346.3,
+          "ar": 0.7693,
+          "pos": "50% 42%",
+          "order": "0"
+        },
+        {
+          "cls": "sp-fig sp-rule",
+          "x": 1129.56,
+          "w": 266.39,
+          "h": 375.69,
+          "frW": 202.45,
+          "frH": 202.45,
+          "ar": 1,
+          "pos": "50% 50%",
+          "order": "0"
+        }
+      ],
+      "name": "mobile_360",
+      "dpr": 2,
+      "isMobile": true
+    }
+  ],
+  "mobileInteractions": {
+    "verticalScrollOverStrip": [
+      8411,
+      8711,
+      true
+    ],
+    "smkFlipInStrip": [
+      "false",
+      "true",
+      "false"
+    ],
+    "soundToggle": [
+      "false",
+      "true"
+    ],
+    "menuOpenClose": [
+      true,
+      true
+    ],
+    "dayTabSaturday": "true",
+    "faqToggle": [
+      "false",
+      "true"
+    ]
+  },
+  "runtime": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "pageErrors": [],
+    "netErrors": [],
+    "fonts": "8/8",
+    "canvases": "6->6"
+  },
+  "heap": [
+    5.61,
+    5.82,
+    6.1,
+    6.33,
+    6.47
+  ],
+  "reducedMotion": {
+    "footPos": "relative",
+    "footOv": "hidden",
+    "stripOvX": "auto",
+    "docSW": 390
+  },
+  "lineupWrapCheck": {
+    "mobile_390": [
+      {
+        "text": "ODILE VARGA",
+        "h": 34,
+        "w": 288,
+        "btnW": 358,
+        "overflow": false
+      },
+      {
+        "text": "ILSE BRANDT",
+        "h": 34,
+        "w": 288,
+        "btnW": 358,
+        "overflow": false
+      },
+      {
+        "text": "OKONEK",
+        "h": 34,
+        "w": 288,
+        "btnW": 358,
+        "overflow": false
+      },
+      {
+        "text": "VOSS B2B SENN",
+        "h": 34,
+        "w": 288,
+        "btnW": 358,
+        "overflow": false
+      },
+      {
+        "text": "KESSLER DRAY LIVE",
+        "h": 34,
+        "w": 288,
+        "btnW": 358,
+        "overflow": false
+      },
+      {
+        "text": "ROOM 31",
+        "h": 34,
+        "w": 288,
+        "btnW": 358,
+        "overflow": false
+      },
+      {
+        "text": "ANSA WIIK LIVE",
+        "h": 34,
+        "w": 288,
+        "btnW": 358,
+        "overflow": false
+      },
+      {
+        "text": "M.R. HALDEN",
+        "h": 34,
+        "w": 288,
+        "btnW": 358,
+        "overflow": false
+      },
+      {
+        "text": "MIREK & ODA",
+        "h": 34,
+        "w": 288,
+        "btnW": 358,
+        "overflow": false
+      },
+      {
+        "text": "TOMAS VEY",
+        "h": 34,
+        "w": 288,
+        "btnW": 358,
+        "overflow": false
+      }
+    ],
+    "mobile_360": [
+      {
+        "text": "ODILE VARGA",
+        "h": 32,
+        "w": 258,
+        "btnW": 328,
+        "overflow": false
+      },
+      {
+        "text": "ILSE BRANDT",
+        "h": 32,
+        "w": 258,
+        "btnW": 328,
+        "overflow": false
+      },
+      {
+        "text": "OKONEK",
+        "h": 32,
+        "w": 258,
+        "btnW": 328,
+        "overflow": false
+      },
+      {
+        "text": "VOSS B2B SENN",
+        "h": 32,
+        "w": 258,
+        "btnW": 328,
+        "overflow": false
+      },
+      {
+        "text": "KESSLER DRAY LIVE",
+        "h": 32,
+        "w": 258,
+        "btnW": 328,
+        "overflow": false
+      },
+      {
+        "text": "ROOM 31",
+        "h": 32,
+        "w": 258,
+        "btnW": 328,
+        "overflow": false
+      },
+      {
+        "text": "ANSA WIIK LIVE",
+        "h": 32,
+        "w": 258,
+        "btnW": 328,
+        "overflow": false
+      },
+      {
+        "text": "M.R. HALDEN",
+        "h": 32,
+        "w": 258,
+        "btnW": 328,
+        "overflow": false
+      },
+      {
+        "text": "MIREK & ODA",
+        "h": 32,
+        "w": 258,
+        "btnW": 328,
+        "overflow": false
+      },
+      {
+        "text": "TOMAS VEY",
+        "h": 32,
+        "w": 258,
+        "btnW": 328,
+        "overflow": false
+      }
+    ]
+  }
+}
