@@ -44,6 +44,15 @@ export class SaintStage {
   private targetPointerY = 0;
   private reducedMotionQuery: MediaQueryList;
   private reducedMotion: boolean;
+  private heroEl: HTMLElement | null = null;
+  private creedEl: HTMLElement | null = null;
+  private lineupEl: HTMLElement | null = null;
+  private nights2El: HTMLElement | null = null;
+  private cachedHeroH = 0;
+  private cachedCreedTop = 0;
+  private cachedLineupTop = 0;
+  private cachedNights2Top = 0;
+  private layoutMetricsValid = false;
   private ownedTextures: THREE.Texture[] = [];
   private onReducedMotionBound: (e: MediaQueryListEvent) => void;
   private onResizeBound: () => void;
@@ -803,7 +812,26 @@ export class SaintStage {
     this.bassLevel = Math.max(0, Math.min(1, val));
   }
 
+  public invalidateLayout(): void {
+    this.layoutMetricsValid = false;
+  }
+
+  public refreshLayoutMetrics(): void {
+    if (this.layoutMetricsValid) return;
+    const h = window.innerHeight || 900;
+    this.heroEl = this.heroEl ?? document.getElementById('hero');
+    this.creedEl = this.creedEl ?? document.getElementById('creed');
+    this.lineupEl = this.lineupEl ?? document.getElementById('lineup');
+    this.nights2El = this.nights2El ?? document.getElementById('nights2');
+    this.cachedHeroH = this.heroEl?.offsetHeight || h;
+    this.cachedCreedTop = this.creedEl?.offsetTop || this.cachedHeroH;
+    this.cachedLineupTop = this.lineupEl?.offsetTop || this.cachedHeroH * 3;
+    this.cachedNights2Top = this.nights2El?.offsetTop || this.cachedLineupTop + h * 1.4;
+    this.layoutMetricsValid = true;
+  }
+
   public resize(): void {
+    this.layoutMetricsValid = false;
     const w = window.innerWidth;
     const h = window.innerHeight;
     if (this.renderer && this.camera) {
@@ -833,10 +861,11 @@ export class SaintStage {
     const w = window.innerWidth || 1440;
     const isMobile = w <= 760;
 
-    const heroH = document.getElementById('hero')?.offsetHeight || h;
-    const creedTop = document.getElementById('creed')?.offsetTop || heroH;
-    const lineupTop = document.getElementById('lineup')?.offsetTop || heroH * 3;
-    const nights2Top = document.getElementById('nights2')?.offsetTop || lineupTop + h * 1.4;
+    this.refreshLayoutMetrics();
+    const heroH = this.cachedHeroH;
+    const creedTop = this.cachedCreedTop;
+    const lineupTop = this.cachedLineupTop;
+    const nights2Top = this.cachedNights2Top;
 
     // 1. Hero -> Creed transition (smooth continuous glide into crimson-rimmed right-side silhouette matching f0878)
     const shiftT = Math.max(0, Math.min(1, (scrollY - heroH * 0.08) / Math.max(1, creedTop - heroH * 0.08 + h * 0.36)));
@@ -1143,6 +1172,11 @@ export class SaintStage {
   public dispose(): void {
     this.disposed = true;
     this.footerInitGen++;
+    this.heroEl = null;
+    this.creedEl = null;
+    this.lineupEl = null;
+    this.nights2El = null;
+    this.layoutMetricsValid = false;
     this.reducedMotionQuery.removeEventListener('change', this.onReducedMotionBound);
     window.removeEventListener('resize', this.onResizeBound);
     window.removeEventListener('pointermove', this.onPointerMoveBound);

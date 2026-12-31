@@ -47,6 +47,7 @@ interface WordGroup {
   stickySection: HTMLElement | null;
   stickyStart: number;
   stickyEnd: number;
+  lastLitCount: number;
 }
 
 const STICKY_REVEAL_RANGES: Record<string, { sectionId: string; start: number; end: number }> = {
@@ -79,20 +80,17 @@ function splitRevealWords(): WordGroup[] {
       stickySection,
       stickyStart: stickyCfg?.start ?? 0,
       stickyEnd: stickyCfg?.end ?? 1,
+      lastLitCount: -1,
     });
   });
   return groups;
 }
 
-function getSectionProgress(el: HTMLElement): number {
-  const r = el.getBoundingClientRect();
-  const total = Math.max(1, el.offsetHeight - window.innerHeight);
-  return Math.max(0, Math.min(1, -r.top / total));
-}
-
-function updateRevealWords(groups: WordGroup[]): void {
+function measureRevealWordCounts(groups: WordGroup[]): number[] {
   const vh = window.innerHeight || 900;
-  for (const g of groups) {
+  const pendingCounts = new Array<number>(groups.length);
+  for (let gi = 0; gi < groups.length; gi++) {
+    const g = groups[gi];
     let progress = 0;
     if (g.stickySection) {
       const sr = g.stickySection.getBoundingClientRect();
@@ -101,7 +99,8 @@ function updateRevealWords(groups: WordGroup[]): void {
       } else if (sr.top >= vh) {
         progress = 0;
       } else {
-        const sp = getSectionProgress(g.stickySection);
+        const total = Math.max(1, g.stickySection.offsetHeight - vh);
+        const sp = Math.max(0, Math.min(1, -sr.top / total));
         const span = Math.max(0.01, g.stickyEnd - g.stickyStart);
         progress = Math.max(0, Math.min(1, (sp - g.stickyStart) / span));
       }
@@ -115,7 +114,17 @@ function updateRevealWords(groups: WordGroup[]): void {
         progress = Math.max(0, Math.min(1, (start - r.top) / Math.max(1, start - end)));
       }
     }
-    const litCount = Math.round(progress * g.words.length);
+    pendingCounts[gi] = Math.round(progress * g.words.length);
+  }
+  return pendingCounts;
+}
+
+function applyRevealWordCounts(groups: WordGroup[], pendingCounts: number[]): void {
+  for (let gi = 0; gi < groups.length; gi++) {
+    const g = groups[gi];
+    const litCount = pendingCounts[gi];
+    if (litCount === g.lastLitCount) continue;
+    g.lastLitCount = litCount;
     for (let i = 0; i < g.words.length; i++) {
       g.words[i].classList.toggle('lit', i < litCount);
     }
@@ -397,6 +406,11 @@ function boot(): void {
   // Forward-declared state shared with lazy HallWireframe sync
   let activeMilestone = 0;
   let manualSelectedArea: HallArea | null = null;
+  let hallRailNeedsSync = true;
+  let hallRailSyncUntil = 0;
+  const markHallRailDirty = () => {
+    hallRailNeedsSync = true;
+  };
 
   const ensureCrossStage = () => {
     if (tornDown || !turnHost || crossState !== 'idle') return;
@@ -499,6 +513,8 @@ function boot(): void {
   };
   const onResizeFallback = () => {
     paintSprays();
+    saintStage?.invalidateLayout();
+    markHallRailDirty();
     if (!ro) {
       crossStage?.resize();
       markStage?.resize();
@@ -508,6 +524,13 @@ function boot(): void {
   };
   requestAnimationFrame(paintSprays);
   window.addEventListener('resize', onResizeFallback);
+  if (document.fonts?.ready) {
+    void document.fonts.ready.then(() => {
+      if (tornDown) return;
+      saintStage?.invalidateLayout();
+      markHallRailDirty();
+    });
+  }
 
   // ResizeObserver resizes only the observed stage containers (saintStage owns its own window resize)
   let ro: ResizeObserver | null = null;
@@ -517,8 +540,12 @@ function boot(): void {
         if (entry.target.classList.contains('turn-bg')) crossStage?.resize();
         else if (entry.target.id === 'markStage') markStage?.resize();
         else if (entry.target.classList.contains('stage-stick')) stageFilm?.resize();
-        else if (entry.target.classList.contains('hall-visual')) hallWireframe?.resize();
+        else if (entry.target.classList.contains('hall-visual')) {
+          hallWireframe?.resize();
+          markHallRailDirty();
+        }
       }
+      saintStage?.invalidateLayout();
       paintSprays();
     });
     document.querySelectorAll('.hall-visual, .turn-bg, .stage-stick, #markStage').forEach((el) => ro?.observe(el));
@@ -837,6 +864,7 @@ function boot(): void {
       t.setAttribute('aria-selected', String(active));
     });
     if (ttPanel) renderTimetable(ttPanel, day, (a) => audio.playArtist(a));
+    saintStage?.invalidateLayout();
   };
   dayTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -854,6 +882,7 @@ function boot(): void {
 
   const setMilestone = (index: number) => {
     activeMilestone = Math.max(0, Math.min(HALL_MILESTONES.length - 1, index));
+    markHallRailDirty();
     if (timelineEl) {
       [...timelineEl.children].forEach((li, i) => li.classList.toggle('active', i === activeMilestone));
     }
@@ -916,6 +945,7 @@ function boot(): void {
       manualOverrideScrollY = window.scrollY || 0;
       const milestoneIdx = AREA_TO_MILESTONE[area];
       activeMilestone = milestoneIdx;
+      markHallRailDirty();
       if (timelineEl) {
         [...timelineEl.children].forEach((li, i) => li.classList.toggle('active', i === milestoneIdx));
       }
@@ -1077,19 +1107,24 @@ function boot(): void {
   }
 
   // Continuous scroll-linked DOM choreography targets (Phase 8.3B live parity)
+  const creedEl = document.getElementById('creed');
   const creedPEl = document.getElementById('creedp');
+  const stageStickEl = stageSec?.querySelector<HTMLElement>('.stage-stick') ?? null;
   const ttPanelEl = document.getElementById('ttPanel');
   const nights2Sec = document.getElementById('nights2');
   const spreadParallaxImgs = [...document.querySelectorAll<HTMLImageElement>('#spread .sp-fig .sp-frame:not(.sp-frame-mark):not(.sp-frame-phone) img')];
+  const spreadParallaxCache = new Array<string>(spreadParallaxImgs.length).fill('');
   const hallTimelineEl = document.getElementById('hallTimeline');
 
-  const syncHallRail = () => {
-    if (!hallTimelineEl) return;
-    const activeItem = hallTimelineEl.children[activeMilestone] as HTMLElement | undefined;
-    if (!activeItem) return;
-    hallTimelineEl.style.setProperty('--ry', `${activeItem.offsetTop}px`);
-    hallTimelineEl.style.setProperty('--rh', `${activeItem.offsetHeight}px`);
-  };
+  let lastStageDk = '';
+  let lastStagePy = '';
+  let lastTpy = '';
+  let lastTtOp = '';
+  let lastHallRy = '';
+  let lastHallRh = '';
+  let lastTixArcP = -1;
+
+  let hallRailInitialized = false;
 
   let rafId: number | null = null;
   let pageHidden = document.hidden;
@@ -1101,102 +1136,128 @@ function boot(): void {
     }
     const tSec = now / 1000;
     const sy = window.scrollY || 0;
+    const vh = window.innerHeight || 900;
+    const reduced = reducedMotionQuery.matches;
     const bass = audio.getBassLevel();
 
-    const footVis = Boolean(footSecEl?.classList.contains('vis'));
-    if (saintStage) {
-      if (saintActive) {
-        saintStage.setBassLevel(bass);
-        saintStage.render(sy, tSec);
-      } else if (footVis) {
-        saintStage.renderFooterCross(tSec, bass, true);
+    // ---- PHASE 1: READ ALL LAYOUT GEOMETRY BEFORE ANY STYLE/CLASS WRITES ----
+    if (saintStage && saintActive) {
+      saintStage.refreshLayoutMetrics();
+    }
+    const tp = turnActive ? sectionProgress(turnSec) : 0;
+    const sp = stageActive ? sectionProgress(stageSec) : 0;
+    const cp = creedPEl && creedEl && saintActive && !reduced ? sectionProgress(creedEl) : null;
+    const nr = ttPanelEl && nights2Sec && !reduced && visibleSaintSections.has(nights2Sec)
+      ? nights2Sec.getBoundingClientRect()
+      : null;
+
+    const nextSpreadPp: Array<string | null> = new Array(spreadParallaxImgs.length).fill(null);
+    if (spreadParallaxImgs.length > 0 && markActive && !reduced) {
+      for (let i = 0; i < spreadParallaxImgs.length; i++) {
+        const r = spreadParallaxImgs[i].getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) continue;
+        const norm = (r.top + r.height * 0.5 - vh * 0.5) / vh;
+        const pp = Math.max(-6.6, Math.min(6.6, -norm * 9.0));
+        nextSpreadPp[i] = `${pp.toFixed(2)}%`;
+      }
+    }
+
+    const hp = hallActive && hallScroll && !manualAreaOverride ? sectionProgress(hallScroll) : -1;
+    let hallRailRead: { ry: string; rh: string } | null = null;
+    if (hallActive && hallTimelineEl && (hallRailNeedsSync || !hallRailInitialized || now <= hallRailSyncUntil)) {
+      if (hallRailNeedsSync) {
+        hallRailNeedsSync = false;
+        hallRailSyncUntil = Math.max(hallRailSyncUntil, now + 450);
+      }
+      const activeItem = hallTimelineEl.children[activeMilestone] as HTMLElement | undefined;
+      if (activeItem) {
+        hallRailInitialized = true;
+        hallRailRead = {
+          ry: `${activeItem.offsetTop}px`,
+          rh: `${activeItem.offsetHeight}px`,
+        };
+      }
+    }
+
+    const tixTop = tixArc && ticketsActive && tixSpray && !reduced
+      ? tixSpray.getBoundingClientRect().top
+      : null;
+    const faqTop = footSecEl && faqSecEl ? faqSecEl.getBoundingClientRect().top : vh + 9999;
+    const showFoot = Boolean(footSecEl && faqSecEl && faqTop < vh + 180);
+    const wordCounts = measureRevealWordCounts(wordGroups);
+
+    // ---- PHASE 2: WRITE ONLY CHANGED DOM/STYLE STATE ----
+    if (turnActive && turnStick) {
+      // Horizontal crimson curtain reveal: full black on entry -> fully open (0%) across reading plateau -> closes toward dagger tip
+      let seamPct = 100;
+      if (tp < 0.08) {
+        seamPct = 100;
+      } else if (tp < 0.42) {
+        const u = (tp - 0.08) / 0.34;
+        const eased = 1 - Math.pow(1 - u, 3);
+        seamPct = 100 - eased * 100; // 100% -> 0% (upper Cross tip fully visible)
+      } else if (tp < 0.76) {
+        seamPct = 0; // open viewing plateau matching live_turn_62.png (zero black top strip)
       } else {
-        saintStage.renderFooterCross(tSec, bass, false);
+        const u = (tp - 0.76) / 0.24;
+        seamPct = u * u * 68; // 0% -> 68% (bottom dagger tip under exit seam)
+      }
+      const seamOpacity = tp > 0.08 && tp < 0.96 && seamPct > 0.05 ? Math.min(1, seamPct / 2).toFixed(2) : '0';
+      const seamStr = seamPct.toFixed(2);
+      if (seamStr !== lastSeamPct) {
+        lastSeamPct = seamStr;
+        turnStick.style.setProperty('--turn-seam', `${seamStr}%`);
+        turnStick.style.setProperty('--turn-seam-vh', `${seamStr}vh`);
+      }
+      if (seamOpacity !== lastSeamOpacity) {
+        lastSeamOpacity = seamOpacity;
+        turnStick.style.setProperty('--turn-seam-opacity', seamOpacity);
       }
     }
 
-    if (turnActive) {
-      const tp = sectionProgress(turnSec);
-      if (turnStick) {
-        // Horizontal crimson curtain reveal: full black on entry -> fully open (0%) across reading plateau -> closes toward dagger tip
-        let seamPct = 100;
-        if (tp < 0.08) {
-          seamPct = 100;
-        } else if (tp < 0.42) {
-          const u = (tp - 0.08) / 0.34;
-          const eased = 1 - Math.pow(1 - u, 3);
-          seamPct = 100 - eased * 100; // 100% -> 0% (upper Cross tip fully visible)
-        } else if (tp < 0.76) {
-          seamPct = 0; // open viewing plateau matching live_turn_62.png (zero black top strip)
-        } else {
-          const u = (tp - 0.76) / 0.24;
-          seamPct = u * u * 68; // 0% -> 68% (bottom dagger tip under exit seam)
-        }
-        const seamOpacity = tp > 0.08 && tp < 0.96 && seamPct > 0.05 ? Math.min(1, seamPct / 2).toFixed(2) : '0';
-        const seamStr = seamPct.toFixed(2);
-        if (seamStr !== lastSeamPct) {
-          lastSeamPct = seamStr;
-          turnStick.style.setProperty('--turn-seam', `${seamStr}%`);
-          turnStick.style.setProperty('--turn-seam-vh', `${seamStr}vh`);
-        }
-        if (seamOpacity !== lastSeamOpacity) {
-          lastSeamOpacity = seamOpacity;
-          turnStick.style.setProperty('--turn-seam-opacity', seamOpacity);
-        }
+    if (stageActive && stageStickEl) {
+      const dk = reduced ? 0 : Math.max(0, Math.min(0.92, ((sp - 0.58) / 0.42) * 0.92));
+      const stagePy = reduced ? 0 : 4.5 - sp * 9.0;
+      const dkStr = dk.toFixed(3);
+      const pyStr = `${stagePy.toFixed(2)}vh`;
+      if (dkStr !== lastStageDk) {
+        lastStageDk = dkStr;
+        stageStickEl.style.setProperty('--stage-dk', dkStr);
       }
-      if (crossStage) {
-        crossStage.render(tp, tSec, bass);
+      if (pyStr !== lastStagePy) {
+        lastStagePy = pyStr;
+        stageStickEl.style.setProperty('--stage-py', pyStr);
       }
     }
 
-    if (markStage && markActive) {
-      markStage.render(tSec, bass);
-    }
-
-    if (stageActive) {
-      const sp = sectionProgress(stageSec);
-      const stageStickEl = stageSec?.querySelector<HTMLElement>('.stage-stick');
-      if (stageStickEl) {
-        const dk = reducedMotionQuery.matches ? 0 : Math.max(0, Math.min(0.92, ((sp - 0.58) / 0.42) * 0.92));
-        const stagePy = reducedMotionQuery.matches ? 0 : 4.5 - sp * 9.0;
-        stageStickEl.style.setProperty('--stage-dk', dk.toFixed(3));
-        stageStickEl.style.setProperty('--stage-py', `${stagePy.toFixed(2)}vh`);
-      }
-      if (stageFilm) {
-        stageFilm.render(sp, tSec, bass);
-      }
-    }
-
-    if (creedPEl) {
-      const creedEl = document.getElementById('creed');
-      const cp = creedEl ? sectionProgress(creedEl) : 0;
-      const litP = reducedMotionQuery.matches || cp >= 0.72;
+    if (creedPEl && (reduced || cp !== null)) {
+      const litP = reduced || (cp !== null && cp >= 0.72);
       if (litP !== creedPEl.classList.contains('on')) {
         creedPEl.classList.toggle('on', litP);
       }
     }
 
     if (ttPanelEl && nights2Sec) {
-      if (reducedMotionQuery.matches) {
-        ttPanelEl.style.setProperty('--tpy', '0%');
-        ttPanelEl.style.setProperty('--tt-op', '1');
-      } else {
-        const nr = nights2Sec.getBoundingClientRect();
+      if (reduced) {
+        if (lastTpy !== '0%') { lastTpy = '0%'; ttPanelEl.style.setProperty('--tpy', '0%'); }
+        if (lastTtOp !== '1') { lastTtOp = '1'; ttPanelEl.style.setProperty('--tt-op', '1'); }
+      } else if (nr) {
         const ttNorm = Math.max(-1, Math.min(1, -nr.top / Math.max(1, nr.height * 0.78)));
         const ttExit = Math.max(0, Math.min(1, (-nr.top - nr.height * 0.28) / Math.max(1, nr.height * 0.50)));
-        ttPanelEl.style.setProperty('--tpy', `${(ttNorm * 7.8).toFixed(2)}%`);
-        ttPanelEl.style.setProperty('--tt-op', (1 - ttExit).toFixed(2));
+        const tpyStr = `${(ttNorm * 7.8).toFixed(2)}%`;
+        const ttOpStr = (1 - ttExit).toFixed(2);
+        if (tpyStr !== lastTpy) { lastTpy = tpyStr; ttPanelEl.style.setProperty('--tpy', tpyStr); }
+        if (ttOpStr !== lastTtOp) { lastTtOp = ttOpStr; ttPanelEl.style.setProperty('--tt-op', ttOpStr); }
       }
     }
 
-    if (spreadParallaxImgs.length > 0 && !reducedMotionQuery.matches) {
-      const vh = window.innerHeight || 900;
-      for (const imgEl of spreadParallaxImgs) {
-        const r = imgEl.getBoundingClientRect();
-        if (r.bottom < -100 || r.top > vh + 100) continue;
-        const norm = (r.top + r.height * 0.5 - vh * 0.5) / vh;
-        const pp = Math.max(-6.6, Math.min(6.6, -norm * 9.0));
-        imgEl.style.setProperty('--pp', `${pp.toFixed(2)}%`);
+    if (spreadParallaxImgs.length > 0 && markActive && !reduced) {
+      for (let i = 0; i < spreadParallaxImgs.length; i++) {
+        const ppStr = nextSpreadPp[i];
+        if (ppStr !== null && ppStr !== spreadParallaxCache[i]) {
+          spreadParallaxCache[i] = ppStr;
+          spreadParallaxImgs[i].style.setProperty('--pp', ppStr);
+        }
       }
     }
 
@@ -1205,39 +1266,66 @@ function boot(): void {
         if (manualAreaOverride && Math.abs(sy - manualOverrideScrollY) > 140) {
           releaseManualOverride();
         }
-        if (!manualAreaOverride) {
-          const hp = sectionProgress(hallScroll);
+        if (hp >= 0 && !manualAreaOverride) {
           const nextIdx = Math.min(HALL_MILESTONES.length - 1, Math.floor(hp * HALL_MILESTONES.length));
           if (nextIdx !== activeMilestone) {
             setMilestone(nextIdx);
           }
         }
       }
-      syncHallRail();
-      if (hallWireframe) {
-        hallWireframe.setPulse(bass);
+      if (hallRailRead && hallTimelineEl) {
+        if (hallRailRead.ry !== lastHallRy) {
+          lastHallRy = hallRailRead.ry;
+          hallTimelineEl.style.setProperty('--ry', hallRailRead.ry);
+        }
+        if (hallRailRead.rh !== lastHallRh) {
+          lastHallRh = hallRailRead.rh;
+          hallTimelineEl.style.setProperty('--rh', hallRailRead.rh);
+        }
       }
     }
 
-    if (tixArc && ticketsActive && tixSpray) {
-      if (reducedMotionQuery.matches) {
-        tixArc.render(1);
+    if (footSecEl && faqSecEl && showFoot !== footSecEl.classList.contains('vis')) {
+      footSecEl.classList.toggle('vis', showFoot);
+    }
+
+    applyRevealWordCounts(wordGroups, wordCounts);
+
+    // ---- PHASE 3: WEBGL / 2D CANVAS RENDERS ----
+    if (saintStage) {
+      if (saintActive) {
+        saintStage.setBassLevel(bass);
+        saintStage.render(sy, tSec);
+      } else if (showFoot) {
+        saintStage.renderFooterCross(tSec, bass, true);
       } else {
-        const sr = tixSpray.getBoundingClientRect();
-        const vh = window.innerHeight || 900;
-        const arcP = Math.max(0, Math.min(1, (vh * 0.88 - sr.top) / (vh * 0.62)));
+        saintStage.renderFooterCross(tSec, bass, false);
+      }
+    }
+    if (turnActive && crossStage) {
+      crossStage.render(tp, tSec, bass);
+    }
+    if (markStage && markActive) {
+      markStage.render(tSec, bass);
+    }
+    if (stageActive && stageFilm) {
+      stageFilm.render(sp, tSec, bass);
+    }
+    if (hallActive && hallWireframe) {
+      hallWireframe.setPulse(bass);
+    }
+    if (tixArc && ticketsActive && tixSpray) {
+      const arcP = reduced
+        ? 1
+        : tixTop === null
+          ? lastTixArcP
+          : Math.max(0, Math.min(1, (vh * 0.88 - tixTop) / (vh * 0.62)));
+      if (arcP >= 0 && Math.abs(arcP - lastTixArcP) > 0.001) {
+        lastTixArcP = arcP;
         tixArc.render(arcP);
       }
     }
 
-    if (footSecEl && faqSecEl) {
-      const showFoot = faqSecEl.getBoundingClientRect().top < (window.innerHeight || 900) + 180;
-      if (showFoot !== footSecEl.classList.contains('vis')) {
-        footSecEl.classList.toggle('vis', showFoot);
-      }
-    }
-
-    updateRevealWords(wordGroups);
     rafId = requestAnimationFrame(loop);
   };
 
