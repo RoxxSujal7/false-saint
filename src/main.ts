@@ -1342,8 +1342,12 @@ function boot(): void {
 
   const onVisibilityChange = () => {
     pageHidden = document.hidden;
-    if (pageHidden) stopLoop();
-    else startLoop();
+    if (pageHidden) {
+      stopLoop();
+    } else {
+      markHallRailDirty();
+      startLoop();
+    }
   };
   document.addEventListener('visibilitychange', onVisibilityChange);
   startLoop();
