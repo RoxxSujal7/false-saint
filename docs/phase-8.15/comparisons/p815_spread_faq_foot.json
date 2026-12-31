@@ -1,0 +1,342 @@
+{
+  "live": {
+    "spread": {
+      "spreadOH": 2893,
+      "gridOH": 2435,
+      "gridOW": 1864,
+      "gridCols": "135.156px 135.156px 135.156px 135.156px 135.172px 135.172px 135.156px 135.172px 135.156px 135.156px 135.156px 135.156px",
+      "gridGap": "96px 22px",
+      "figs": [
+        {
+          "cls": "f1 in",
+          "offsetW": 921,
+          "offsetH": 639,
+          "rectW": 921,
+          "rectH": 639.45,
+          "tr": "none",
+          "frameOH": 607,
+          "frameOW": 921,
+          "frameAR": "auto",
+          "imgNat": [
+            0,
+            0
+          ],
+          "capH": 21,
+          "copyH": null
+        },
+        {
+          "cls": "f3",
+          "offsetW": 450,
+          "offsetH": 595,
+          "rectW": 449.5,
+          "rectH": 594.67,
+          "tr": "none",
+          "frameOH": 562,
+          "frameOW": 450,
+          "frameAR": "4 / 5",
+          "imgNat": [
+            0,
+            0
+          ],
+          "capH": 21,
+          "copyH": null
+        },
+        {
+          "cls": "f4",
+          "offsetW": 1235,
+          "offsetH": 728,
+          "rectW": 1235.34,
+          "rectH": 727.67,
+          "tr": "none",
+          "frameOH": 695,
+          "frameOW": 1235,
+          "frameAR": "16 / 9",
+          "imgNat": [
+            0,
+            0
+          ],
+          "capH": 21,
+          "copyH": null
+        },
+        {
+          "cls": "f5",
+          "offsetW": 607,
+          "offsetH": 424,
+          "rectW": 606.66,
+          "rectH": 423.67,
+          "tr": "none",
+          "frameOH": 292,
+          "frameOW": 292,
+          "frameAR": "auto",
+          "imgNat": [
+            0,
+            0
+          ],
+          "capH": 0,
+          "copyH": 80
+        },
+        {
+          "cls": "f2",
+          "offsetW": 450,
+          "offsetH": 595,
+          "rectW": 449.5,
+          "rectH": 594.67,
+          "tr": "none",
+          "frameOH": 562,
+          "frameOW": 450,
+          "frameAR": "4 / 5",
+          "imgNat": [
+            0,
+            0
+          ],
+          "capH": 21,
+          "copyH": null
+        }
+      ]
+    },
+    "faq": {
+      "secOH": 298,
+      "secPad": "0px 26px 125.52px",
+      "fqOH": 180,
+      "fqCols": "606.672px 606.672px",
+      "fqGap": "0px 22px",
+      "fqMar": "0px 0px -8px",
+      "itemCount": 6,
+      "itemsH": [
+        {
+          "h": 52,
+          "mar": "0px 0px 8px"
+        },
+        {
+          "h": 52,
+          "mar": "0px 0px 8px"
+        },
+        {
+          "h": 52,
+          "mar": "0px 0px 8px"
+        },
+        {
+          "h": 52,
+          "mar": "0px 0px 8px"
+        },
+        {
+          "h": 52,
+          "mar": "0px 0px 8px"
+        },
+        {
+          "h": 52,
+          "mar": "0px 0px 8px"
+        }
+      ]
+    },
+    "foot": {
+      "docSH": 21085,
+      "bodySH": 21085,
+      "bodyRectH": 21085.17,
+      "footOverflow": "hidden",
+      "footScrollH": 1069,
+      "footClientH": 1046,
+      "footOffsetH": 1046,
+      "fmRect": {
+        "relTop": 619.31,
+        "relBot": -114,
+        "h": 312.69
+      },
+      "fmStyle": {
+        "fs": "390.864px",
+        "lh": "312.691px",
+        "mar": "22px 0px 30px",
+        "gap": "normal",
+        "letterSpacing": "1.56346px"
+      },
+      "endStyle": {
+        "fs": "16px",
+        "lh": "21.76px",
+        "mar": "14px 0px 0px"
+      }
+    },
+    "foot_clip_test": null
+  },
+  "local": {
+    "spread": {
+      "spreadOH": 2919,
+      "gridOH": 2458,
+      "gridOW": 1864,
+      "gridCols": "135.156px 135.156px 135.156px 135.156px 135.172px 135.172px 135.156px 135.172px 135.156px 135.156px 135.156px 135.156px",
+      "gridGap": "96px 22px",
+      "figs": [
+        {
+          "cls": "sp-fig sp-wall in",
+          "offsetW": 921,
+          "offsetH": 669,
+          "rectW": 921,
+          "rectH": 668.97,
+          "tr": "matrix(1, 0, 0, 1, -59.6488, 0)",
+          "frameOH": 640,
+          "frameOW": 921,
+          "frameAR": "1.44 / 1",
+          "imgNat": [
+            896,
+            1200
+          ],
+          "capH": 17,
+          "copyH": null
+        },
+        {
+          "cls": "sp-fig sp-mark in",
+          "offsetW": 607,
+          "offsetH": 933,
+          "rectW": 606.67,
+          "rectH": 933.16,
+          "tr": "matrix(1, 0, 0, 1, -59.6488, 0)",
+          "frameOH": 758,
+          "frameOW": 607,
+          "frameAR": "4 / 5",
+          "imgNat": [
+            600,
+            768
+          ],
+          "capH": 17,
+          "copyH": 125
+        },
+        {
+          "cls": "sp-fig sp-booth",
+          "offsetW": 450,
+          "offsetH": 621,
+          "rectW": 442.76,
+          "rectH": 611.52,
+          "tr": "matrix(0.985, 0, 0, 0.985, 0, 28)",
+          "frameOH": 591,
+          "frameOW": 450,
+          "frameAR": "0.76 / 1",
+          "imgNat": [
+            896,
+            1200
+          ],
+          "capH": 17,
+          "copyH": null
+        },
+        {
+          "cls": "sp-fig sp-floor",
+          "offsetW": 450,
+          "offsetH": 621,
+          "rectW": 442.76,
+          "rectH": 611.52,
+          "tr": "matrix(0.985, 0, 0, 0.985, 0, 28)",
+          "frameOH": 591,
+          "frameOW": 450,
+          "frameAR": "0.76 / 1",
+          "imgNat": [
+            896,
+            1200
+          ],
+          "capH": 17,
+          "copyH": null
+        },
+        {
+          "cls": "sp-fig sp-rule",
+          "offsetW": 607,
+          "offsetH": 650,
+          "rectW": 597.56,
+          "rectH": 640.43,
+          "tr": "matrix(0.985, 0, 0, 0.985, 0, 28)",
+          "frameOH": 444,
+          "frameOW": 444,
+          "frameAR": "1 / 1",
+          "imgNat": [
+            680,
+            680
+          ],
+          "capH": 17,
+          "copyH": 157
+        },
+        {
+          "cls": "sp-fig sp-hands",
+          "offsetW": 1235,
+          "offsetH": 756,
+          "rectW": 1216.81,
+          "rectH": 744.72,
+          "tr": "matrix(0.985, 0, 0, 0.985, 0, 28)",
+          "frameOH": 727,
+          "frameOW": 1235,
+          "frameAR": "1.7 / 1",
+          "imgNat": [
+            928,
+            1152
+          ],
+          "capH": 17,
+          "copyH": null
+        }
+      ]
+    },
+    "faq": {
+      "secOH": 290,
+      "secPad": "0px 0px 126px",
+      "fqOH": 164,
+      "fqCols": "562.234px 562.25px",
+      "fqGap": "4px 48px",
+      "fqMar": "0px",
+      "itemCount": 6,
+      "itemsH": [
+        {
+          "h": 52,
+          "mar": "0px"
+        },
+        {
+          "h": 52,
+          "mar": "0px"
+        },
+        {
+          "h": 52,
+          "mar": "0px"
+        },
+        {
+          "h": 52,
+          "mar": "0px"
+        },
+        {
+          "h": 52,
+          "mar": "0px"
+        },
+        {
+          "h": 52,
+          "mar": "0px"
+        }
+      ]
+    },
+    "foot": {
+      "docSH": 21179,
+      "bodySH": 21179,
+      "bodyRectH": 21102.63,
+      "footOverflow": "visible",
+      "footScrollH": 1122,
+      "footClientH": 1045,
+      "footOffsetH": 1046,
+      "fmRect": {
+        "relTop": 676.73,
+        "relBot": -64.3,
+        "h": 304.97
+      },
+      "fmStyle": {
+        "fs": "391px",
+        "lh": "304.98px",
+        "mar": "0px",
+        "gap": "54.74px",
+        "letterSpacing": "normal"
+      },
+      "endStyle": {
+        "fs": "14px",
+        "lh": "20.3px",
+        "mar": "18px 0px 0px"
+      }
+    },
+    "foot_clip_test": {
+      "docSH": 21103,
+      "bodySH": 21103,
+      "bodyRectH": 21102.63,
+      "footScrollH": 1122,
+      "footClientH": 1045,
+      "footOffsetH": 1046
+    }
+  }
+}
