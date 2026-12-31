@@ -1,0 +1,178 @@
+{
+  "errors": {
+    "console": [],
+    "page": [],
+    "net": []
+  },
+  "initialCanvasCount": 6,
+  "afterCanvasCount": 8,
+  "loadedFonts": 8,
+  "scrollHeight": 21161,
+  "sectionHeights1916x1046": {
+    "hero": 1046,
+    "creed": 2510,
+    "lineup": 1614,
+    "nights2": 1086,
+    "turn": 3347,
+    "spread": 2910,
+    "stage": 3661,
+    "hall": 3389,
+    "tickets": 1211,
+    "faq": 310,
+    "foot": 1046,
+    "stageDwell": 2615
+  },
+  "gpuIdle": {
+    "turn": {
+      "frames": 114,
+      "fps": 57,
+      "avgMs": 17.53,
+      "p50Ms": 15.8,
+      "p95Ms": 28.3
+    },
+    "footer": {
+      "frames": 115,
+      "fps": 57.3,
+      "avgMs": 17.45,
+      "p50Ms": 14.1,
+      "p95Ms": 28.8
+    }
+  },
+  "fiveCycleHeap": [
+    {
+      "cycle": 1,
+      "usedMB": 20.13
+    },
+    {
+      "cycle": 2,
+      "usedMB": 14.99
+    },
+    {
+      "cycle": 3,
+      "usedMB": 15.44
+    },
+    {
+      "cycle": 4,
+      "usedMB": 15.29
+    },
+    {
+      "cycle": 5,
+      "usedMB": 14.95
+    }
+  ],
+  "viewports": [
+    {
+      "sw": 1920,
+      "iw": 1920,
+      "overflowX": false,
+      "vp": "1920x1080"
+    },
+    {
+      "sw": 1916,
+      "iw": 1916,
+      "overflowX": false,
+      "vp": "1916x1046"
+    },
+    {
+      "sw": 1440,
+      "iw": 1440,
+      "overflowX": false,
+      "vp": "1440x900"
+    },
+    {
+      "sw": 1280,
+      "iw": 1280,
+      "overflowX": false,
+      "vp": "1280x720"
+    },
+    {
+      "sw": 1024,
+      "iw": 1024,
+      "overflowX": false,
+      "vp": "1024x768"
+    },
+    {
+      "sw": 768,
+      "iw": 768,
+      "overflowX": false,
+      "vp": "768x1024"
+    },
+    {
+      "sw": 430,
+      "iw": 430,
+      "overflowX": false,
+      "vp": "430x932"
+    },
+    {
+      "sw": 390,
+      "iw": 390,
+      "overflowX": false,
+      "vp": "390x844"
+    },
+    {
+      "sw": 360,
+      "iw": 360,
+      "overflowX": false,
+      "vp": "360x800"
+    }
+  ],
+  "keyboard": {
+    "menuEscapeFocus": "mnb",
+    "faqExpanded": "true",
+    "smkPressed": "true",
+    "smrFilter": "none"
+  },
+  "reducedMotion": {
+    "matches": true,
+    "scrollBehavior": "auto",
+    "footPosition": "relative"
+  },
+  "axe": {
+    "ran": true,
+    "nonContrastViolations": [],
+    "sndButton": {
+      "text": "Sound on",
+      "ariaLabel": null,
+      "ariaPressed": "true"
+    },
+    "brandMarkRect": {
+      "w": 132,
+      "h": 36
+    },
+    "fcLinksHeights1916": [
+      24,
+      24,
+      24,
+      24,
+      24
+    ],
+    "fcLinksHeights390": [
+      24,
+      24,
+      24,
+      24,
+      24
+    ]
+  },
+  "screenshots": [
+    "p810_after_gate.png",
+    "p810_after_hero.png",
+    "p810_after_creed.png",
+    "p810_after_lineup.png",
+    "p810_after_timetable.png",
+    "p810_after_turn_tp56.png",
+    "p810_after_spread.png",
+    "p810_after_stage_sp35.png",
+    "p810_after_hall.png",
+    "p810_after_tickets.png",
+    "p810_after_faq.png",
+    "p810_after_footer.png",
+    "p810_after_hero_after_reverse.png",
+    "p810_after_menu.png",
+    "p810_after_footer_390x844.png"
+  ],
+  "hallRailCheck": {
+    "ry": "0px",
+    "rh": "228px"
+  }
+}

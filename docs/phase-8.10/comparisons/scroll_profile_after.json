@@ -1,0 +1,2658 @@
+{
+  "mode": "after",
+  "runsPerConfig": 3,
+  "configs": {
+    "local_desktop": {
+      "summary": {
+        "A_downward": {
+          "effFps": {
+            "median": 15.2,
+            "min": 8.8,
+            "max": 18.5
+          },
+          "p50Ms": {
+            "median": 27.8,
+            "min": 20.9,
+            "max": 28.05
+          },
+          "p75Ms": {
+            "median": 34.85,
+            "min": 28.1,
+            "max": 41.15
+          },
+          "p95Ms": {
+            "median": 108.98,
+            "min": 84.57,
+            "max": 207.68
+          },
+          "p99Ms": {
+            "median": 852.89,
+            "min": 744.17,
+            "max": 1636.03
+          },
+          "over16_67Pct": {
+            "median": 93.62,
+            "min": 69.49,
+            "max": 97.5
+          },
+          "over33_33Pct": {
+            "median": 36.17,
+            "min": 23.73,
+            "max": 45.0
+          },
+          "layoutCount": {
+            "median": 83,
+            "min": 66,
+            "max": 84
+          },
+          "layoutMs": {
+            "median": 75.84,
+            "min": 60.31,
+            "max": 83.35
+          },
+          "updateLayoutTreeCount": {
+            "median": 109,
+            "min": 89,
+            "max": 121
+          },
+          "updateLayoutTreeMs": {
+            "median": 185.78,
+            "min": 150.63,
+            "max": 187.36
+          },
+          "functionCallMs": {
+            "median": 2120.68,
+            "min": 514.19,
+            "max": 4683.75
+          },
+          "fireRafMs": {
+            "median": 1835.18,
+            "min": 220.73,
+            "max": 4447.42
+          },
+          "gpuTaskMs": {
+            "median": 6078.09,
+            "min": 4141.67,
+            "max": 7048.33
+          },
+          "runTaskMs": {
+            "median": 26905.34,
+            "min": 18361.15,
+            "max": 27941.62
+          },
+          "forcedLayoutStacks": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "longTasks": {
+            "median": 20,
+            "min": 15,
+            "max": 25
+          }
+        },
+        "B_slow_deliberate": {
+          "effFps": {
+            "median": 17.1,
+            "min": 16.3,
+            "max": 35.4
+          },
+          "p50Ms": {
+            "median": 27.7,
+            "min": 20.8,
+            "max": 27.9
+          },
+          "p75Ms": {
+            "median": 34.15,
+            "min": 27.8,
+            "max": 41.6
+          },
+          "p95Ms": {
+            "median": 88.96,
+            "min": 59.0,
+            "max": 117.85
+          },
+          "p99Ms": {
+            "median": 683.31,
+            "min": 148.85,
+            "max": 752.31
+          },
+          "over16_67Pct": {
+            "median": 81.16,
+            "min": 66.23,
+            "max": 81.94
+          },
+          "over33_33Pct": {
+            "median": 27.78,
+            "min": 15.23,
+            "max": 47.83
+          },
+          "layoutCount": {
+            "median": 94,
+            "min": 88,
+            "max": 177
+          },
+          "layoutMs": {
+            "median": 94.58,
+            "min": 82.18,
+            "max": 120.74
+          },
+          "updateLayoutTreeCount": {
+            "median": 140,
+            "min": 131,
+            "max": 306
+          },
+          "updateLayoutTreeMs": {
+            "median": 236.02,
+            "min": 215.26,
+            "max": 382.18
+          },
+          "functionCallMs": {
+            "median": 2805.15,
+            "min": 1807.26,
+            "max": 2813.97
+          },
+          "fireRafMs": {
+            "median": 2448.7,
+            "min": 1223.98,
+            "max": 2462.72
+          },
+          "gpuTaskMs": {
+            "median": 2156.61,
+            "min": 1199.41,
+            "max": 2232.17
+          },
+          "runTaskMs": {
+            "median": 12606.59,
+            "min": 12524.34,
+            "max": 12701.52
+          },
+          "forcedLayoutStacks": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "longTasks": {
+            "median": 11,
+            "min": 8,
+            "max": 11
+          }
+        },
+        "C_rapid": {
+          "effFps": {
+            "median": 31.3,
+            "min": 14.2,
+            "max": 37.3
+          },
+          "p50Ms": {
+            "median": 20.9,
+            "min": 14.1,
+            "max": 27.55
+          },
+          "p75Ms": {
+            "median": 28.4,
+            "min": 27.6,
+            "max": 34.85
+          },
+          "p95Ms": {
+            "median": 47.76,
+            "min": 41.95,
+            "max": 126.78
+          },
+          "p99Ms": {
+            "median": 338.29,
+            "min": 113.88,
+            "max": 987.85
+          },
+          "over16_67Pct": {
+            "median": 74.24,
+            "min": 42.03,
+            "max": 80.43
+          },
+          "over33_33Pct": {
+            "median": 24.24,
+            "min": 13.04,
+            "max": 36.96
+          },
+          "layoutCount": {
+            "median": 75,
+            "min": 60,
+            "max": 83
+          },
+          "layoutMs": {
+            "median": 73.7,
+            "min": 47.93,
+            "max": 76.24
+          },
+          "updateLayoutTreeCount": {
+            "median": 99,
+            "min": 84,
+            "max": 113
+          },
+          "updateLayoutTreeMs": {
+            "median": 196.1,
+            "min": 182.23,
+            "max": 225.86
+          },
+          "functionCallMs": {
+            "median": 1367.96,
+            "min": 411.24,
+            "max": 1395.44
+          },
+          "fireRafMs": {
+            "median": 1336.6,
+            "min": 384.99,
+            "max": 1347.29
+          },
+          "gpuTaskMs": {
+            "median": 1018.11,
+            "min": 241.57,
+            "max": 1627.89
+          },
+          "runTaskMs": {
+            "median": 7103.76,
+            "min": 5280.96,
+            "max": 10519.68
+          },
+          "forcedLayoutStacks": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "longTasks": {
+            "median": 5,
+            "min": 1,
+            "max": 6
+          }
+        },
+        "D_reverse": {
+          "effFps": {
+            "median": 27.2,
+            "min": 25.2,
+            "max": 41.0
+          },
+          "p50Ms": {
+            "median": 27.8,
+            "min": 20.8,
+            "max": 27.9
+          },
+          "p75Ms": {
+            "median": 35.0,
+            "min": 27.7,
+            "max": 41.75
+          },
+          "p95Ms": {
+            "median": 68.71,
+            "min": 41.51,
+            "max": 76.5
+          },
+          "p99Ms": {
+            "median": 122.93,
+            "min": 83.51,
+            "max": 218.57
+          },
+          "over16_67Pct": {
+            "median": 91.8,
+            "min": 60.1,
+            "max": 93.89
+          },
+          "over33_33Pct": {
+            "median": 37.7,
+            "min": 14.65,
+            "max": 48.09
+          },
+          "layoutCount": {
+            "median": 160,
+            "min": 160,
+            "max": 230
+          },
+          "layoutMs": {
+            "median": 221.33,
+            "min": 192.16,
+            "max": 234.3
+          },
+          "updateLayoutTreeCount": {
+            "median": 286,
+            "min": 254,
+            "max": 386
+          },
+          "updateLayoutTreeMs": {
+            "median": 627.32,
+            "min": 567.15,
+            "max": 711.0
+          },
+          "functionCallMs": {
+            "median": 1691.02,
+            "min": 1566.17,
+            "max": 1844.37
+          },
+          "fireRafMs": {
+            "median": 801.98,
+            "min": 765.46,
+            "max": 900.78
+          },
+          "gpuTaskMs": {
+            "median": 1283.81,
+            "min": 814.35,
+            "max": 1585.69
+          },
+          "runTaskMs": {
+            "median": 14627.98,
+            "min": 14252.5,
+            "max": 15054.38
+          },
+          "forcedLayoutStacks": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "longTasks": {
+            "median": 7,
+            "min": 3,
+            "max": 14
+          }
+        }
+      },
+      "runs": [
+        {
+          "label": "local_desktop",
+          "run": 1,
+          "viewport": "1916x1046",
+          "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "scrollHeight": 21161,
+          "canvasCount": 8,
+          "scenarios": {
+            "A_downward": {
+              "scenario": "A_downward",
+              "frames": {
+                "count": 47,
+                "meanMs": 65.6,
+                "effFps": 15.2,
+                "p50Ms": 27.8,
+                "p75Ms": 34.85,
+                "p95Ms": 108.98,
+                "p99Ms": 852.89,
+                "over16_67Pct": 93.62,
+                "over33_33Pct": 36.17,
+                "maxMs": 1479
+              },
+              "trace": {
+                "totalEvents": 26545,
+                "forcedLayoutStackEvents": 0,
+                "longTaskCountGe50ms": 25,
+                "longTasksMs": [
+                  2302.66,
+                  1576.86,
+                  1037.14,
+                  859.25,
+                  810.38,
+                  799.06,
+                  738.06,
+                  732.79,
+                  671.79,
+                  514.7,
+                  489.29,
+                  274.79
+                ],
+                "breakdown": {
+                  "RunTask": {
+                    "count": 16876,
+                    "totalMs": 26905.34
+                  },
+                  "FunctionCall": {
+                    "count": 194,
+                    "totalMs": 2120.68
+                  },
+                  "FireAnimationFrame": {
+                    "count": 106,
+                    "totalMs": 1835.18
+                  },
+                  "Layout": {
+                    "count": 84,
+                    "totalMs": 83.35
+                  },
+                  "UpdateLayoutTree": {
+                    "count": 109,
+                    "totalMs": 187.36
+                  },
+                  "Paint": {
+                    "count": 243,
+                    "totalMs": 143.53
+                  },
+                  "PrePaint": {
+                    "count": 163,
+                    "totalMs": 98.14
+                  },
+                  "Commit": {
+                    "count": 56,
+                    "totalMs": 81.19
+                  },
+                  "GPUTask": {
+                    "count": 1181,
+                    "totalMs": 6078.09
+                  },
+                  "EventDispatch": {
+                    "count": 460,
+                    "totalMs": 283.0
+                  },
+                  "MinorGC": {
+                    "count": 15,
+                    "totalMs": 38.97
+                  },
+                  "MajorGC": {
+                    "count": 1,
+                    "totalMs": 17.38
+                  }
+                }
+              }
+            },
+            "B_slow_deliberate": {
+              "scenario": "B_slow_deliberate",
+              "frames": {
+                "count": 72,
+                "meanMs": 58.44,
+                "effFps": 17.1,
+                "p50Ms": 27.7,
+                "p75Ms": 34.15,
+                "p95Ms": 117.85,
+                "p99Ms": 683.31,
+                "over16_67Pct": 81.94,
+                "over33_33Pct": 27.78,
+                "maxMs": 1319.4
+              },
+              "trace": {
+                "totalEvents": 14383,
+                "forcedLayoutStackEvents": 0,
+                "longTaskCountGe50ms": 11,
+                "longTasksMs": [
+                  1318.52,
+                  1257.17,
+                  427.3,
+                  424.11,
+                  192.24,
+                  104.12,
+                  97.19,
+                  92.89,
+                  82.22,
+                  73.74,
+                  62.68
+                ],
+                "breakdown": {
+                  "RunTask": {
+                    "count": 6993,
+                    "totalMs": 12606.59
+                  },
+                  "FunctionCall": {
+                    "count": 241,
+                    "totalMs": 2813.97
+                  },
+                  "FireAnimationFrame": {
+                    "count": 147,
+                    "totalMs": 2462.72
+                  },
+                  "Layout": {
+                    "count": 94,
+                    "totalMs": 82.18
+                  },
+                  "UpdateLayoutTree": {
+                    "count": 140,
+                    "totalMs": 215.26
+                  },
+                  "Paint": {
+                    "count": 287,
+                    "totalMs": 182.78
+                  },
+                  "PrePaint": {
+                    "count": 221,
+                    "totalMs": 104.04
+                  },
+                  "Commit": {
+                    "count": 74,
+                    "totalMs": 74.31
+                  },
+                  "GPUTask": {
+                    "count": 706,
+                    "totalMs": 2232.17
+                  },
+                  "EventDispatch": {
+                    "count": 380,
+                    "totalMs": 378.87
+                  }
+                }
+              }
+            },
+            "C_rapid": {
+              "scenario": "C_rapid",
+              "frames": {
+                "count": 69,
+                "meanMs": 31.9,
+                "effFps": 31.3,
+                "p50Ms": 14.1,
+                "p75Ms": 27.6,
+                "p95Ms": 47.76,
+                "p99Ms": 338.29,
+                "over16_67Pct": 42.03,
+                "over33_33Pct": 13.04,
+                "maxMs": 777.5
+              },
+              "trace": {
+                "totalEvents": 12388,
+                "forcedLayoutStackEvents": 0,
+                "longTaskCountGe50ms": 5,
+                "longTasksMs": [
+                  780.24,
+                  724.02,
+                  127.82,
+                  75.96,
+                  59.74
+                ],
+                "breakdown": {
+                  "RunTask": {
+                    "count": 5094,
+                    "totalMs": 7103.76
+                  },
+                  "FunctionCall": {
+                    "count": 176,
+                    "totalMs": 1367.96
+                  },
+                  "FireAnimationFrame": {
+                    "count": 145,
+                    "totalMs": 1336.6
+                  },
+                  "Layout": {
+                    "count": 83,
+                    "totalMs": 73.7
+                  },
+                  "UpdateLayoutTree": {
+                    "count": 113,
+                    "totalMs": 225.86
+                  },
+                  "Paint": {
+                    "count": 296,
+                    "totalMs": 134.96
+                  },
+                  "PrePaint": {
+                    "count": 158,
+                    "totalMs": 103.27
+                  },
+                  "Commit": {
+                    "count": 75,
+                    "totalMs": 56.34
+                  },
+                  "GPUTask": {
+                    "count": 305,
+                    "totalMs": 1018.11
+                  },
+                  "EventDispatch": {
+                    "count": 381,
+                    "totalMs": 43.08
+                  },
+                  "MinorGC": {
+                    "count": 2,
+                    "totalMs": 5.35
+                  }
+                }
+              }
+            },
+            "D_reverse": {
+              "scenario": "D_reverse",
+              "frames": {
+                "count": 198,
+                "meanMs": 24.38,
+                "effFps": 41.0,
+                "p50Ms": 20.8,
+                "p75Ms": 27.7,
+                "p95Ms": 41.51,
+                "p99Ms": 83.51,
+                "over16_67Pct": 60.1,
+                "over33_33Pct": 14.65,
+                "maxMs": 527.6
+              },
+              "trace": {
+                "totalEvents": 33738,
+                "forcedLayoutStackEvents": 0,
+                "longTaskCountGe50ms": 3,
+                "longTasksMs": [
+                  518.48,
+                  78.85,
+                  76.63
+                ],
+                "breakdown": {
+                  "RunTask": {
+                    "count": 13885,
+                    "totalMs": 14252.5
+                  },
+                  "FunctionCall": {
+                    "count": 637,
+                    "totalMs": 1691.02
+                  },
+                  "FireAnimationFrame": {
+                    "count": 400,
+                    "totalMs": 801.98
+                  },
+                  "Layout": {
+                    "count": 230,
+                    "totalMs": 192.16
+                  },
+                  "UpdateLayoutTree": {
+                    "count": 386,
+                    "totalMs": 627.32
+                  },
+                  "Paint": {
+                    "count": 586,
+                    "totalMs": 318.36
+                  },
+                  "PrePaint": {
+                    "count": 599,
+                    "totalMs": 258.56
+                  },
+                  "Commit": {
+                    "count": 202,
+                    "totalMs": 189.16
+                  },
+                  "GPUTask": {
+                    "count": 1136,
+                    "totalMs": 1283.81
+                  },
+                  "EventDispatch": {
+                    "count": 902,
+                    "totalMs": 946.27
+                  },
+                  "MinorGC": {
+                    "count": 8,
+                    "totalMs": 9.54
+                  },
+                  "MajorGC": {
+                    "count": 1,
+                    "totalMs": 14.07
+                  }
+                }
+              }
+            }
+          },
+          "navChecks": {
+            "hall": {
+              "sy": 6160,
+              "canvases": 8
+            },
+            "tickets": {
+              "sy": 13745,
+              "canvases": 8
+            },
+            "faq": {
+              "sy": 18012,
+              "canvases": 8
+            }
+          },
+          "midReload": {
+            "sy": 19728,
+            "hdcW": 1030,
+            "canvases": 8
+          },
+          "errors": {
+            "console": [],
+            "page": [],
+            "net": []
+          }
+        },
+        {
+          "label": "local_desktop",
+          "run": 2,
+          "viewport": "1916x1046",
+          "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "scrollHeight": 21161,
+          "canvasCount": 8,
+          "scenarios": {
+            "A_downward": {
+              "scenario": "A_downward",
+              "frames": {
+                "count": 59,
+                "meanMs": 54.14,
+                "effFps": 18.5,
+                "p50Ms": 20.9,
+                "p75Ms": 28.1,
+                "p95Ms": 84.57,
+                "p99Ms": 744.17,
+                "over16_67Pct": 69.49,
+                "over33_33Pct": 23.73,
+                "maxMs": 1541.9
+              },
+              "trace": {
+                "totalEvents": 23243,
+                "forcedLayoutStackEvents": 0,
+                "longTaskCountGe50ms": 15,
+                "longTasksMs": [
+                  2471.89,
+                  863.81,
+                  842.11,
+                  711.54,
+                  671.66,
+                  457.44,
+                  327.69,
+                  151.71,
+                  136.55,
+                  86.94,
+                  81.2,
+                  80.8
+                ],
+                "breakdown": {
+                  "RunTask": {
+                    "count": 13973,
+                    "totalMs": 18361.15
+                  },
+                  "FunctionCall": {
+                    "count": 210,
+                    "totalMs": 514.19
+                  },
+                  "FireAnimationFrame": {
+                    "count": 123,
+                    "totalMs": 220.73
+                  },
+                  "Layout": {
+                    "count": 83,
+                    "totalMs": 75.84
+                  },
+                  "UpdateLayoutTree": {
+                    "count": 121,
+                    "totalMs": 185.78
+                  },
+                  "Paint": {
+                    "count": 300,
+                    "totalMs": 126.86
+                  },
+                  "PrePaint": {
+                    "count": 184,
+                    "totalMs": 82.75
+                  },
+                  "Commit": {
+                    "count": 62,
+                    "totalMs": 66.77
+                  },
+                  "GPUTask": {
+                    "count": 1113,
+                    "totalMs": 4141.67
+                  },
+                  "EventDispatch": {
+                    "count": 380,
+                    "totalMs": 292.69
+                  },
+                  "MinorGC": {
+                    "count": 12,
+                    "totalMs": 62.61
+                  },
+                  "MajorGC": {
+                    "count": 1,
+                    "totalMs": 10.4
+                  }
+                }
+              }
+            },
+            "B_slow_deliberate": {
+              "scenario": "B_slow_deliberate",
+              "frames": {
+                "count": 69,
+                "meanMs": 61.19,
+                "effFps": 16.3,
+                "p50Ms": 27.9,
+                "p75Ms": 41.6,
+                "p95Ms": 88.96,
+                "p99Ms": 752.31,
+                "over16_67Pct": 81.16,
+                "over33_33Pct": 47.83,
+                "maxMs": 1333.1
+              },
+              "trace": {
+                "totalEvents": 13765,
+                "forcedLayoutStackEvents": 0,
+                "longTaskCountGe50ms": 8,
+                "longTasksMs": [
+                  1331.21,
+                  1274.09,
+                  472.78,
+                  362.52,
+                  209.49,
+                  98.97,
+                  78.76,
+                  55.51
+                ],
+                "breakdown": {
+                  "RunTask": {
+                    "count": 6633,
+                    "totalMs": 12524.34
+                  },
+                  "FunctionCall": {
+                    "count": 236,
+                    "totalMs": 2805.15
+                  },
+                  "FireAnimationFrame": {
+                    "count": 141,
+                    "totalMs": 2448.7
+                  },
+                  "Layout": {
+                    "count": 88,
+                    "totalMs": 94.58
+                  },
+                  "UpdateLayoutTree": {
+                    "count": 131,
+                    "totalMs": 236.02
+                  },
+                  "Paint": {
+                    "count": 258,
+                    "totalMs": 147.14
+                  },
+                  "PrePaint": {
+                    "count": 212,
+                    "totalMs": 109.66
+                  },
+                  "Commit": {
+                    "count": 71,
+                    "totalMs": 73.92
+                  },
+                  "GPUTask": {
+                    "count": 554,
+                    "totalMs": 2156.61
+                  },
+                  "EventDispatch": {
+                    "count": 346,
+                    "totalMs": 385.09
+                  }
+                }
+              }
+            },
+            "C_rapid": {
+              "scenario": "C_rapid",
+              "frames": {
+                "count": 46,
+                "meanMs": 70.65,
+                "effFps": 14.2,
+                "p50Ms": 27.55,
+                "p75Ms": 34.85,
+                "p95Ms": 126.78,
+                "p99Ms": 987.85,
+                "over16_67Pct": 80.43,
+                "over33_33Pct": 36.96,
+                "maxMs": 1097.2
+              },
+              "trace": {
+                "totalEvents": 12431,
+                "forcedLayoutStackEvents": 0,
+                "longTaskCountGe50ms": 6,
+                "longTasksMs": [
+                  1110.68,
+                  849.72,
+                  805.99,
+                  312.88,
+                  149.61,
+                  50.9
+                ],
+                "breakdown": {
+                  "RunTask": {
+                    "count": 6163,
+                    "totalMs": 10519.68
+                  },
+                  "FunctionCall": {
+                    "count": 130,
+                    "totalMs": 1395.44
+                  },
+                  "FireAnimationFrame": {
+                    "count": 97,
+                    "totalMs": 1347.29
+                  },
+                  "Layout": {
+                    "count": 60,
+                    "totalMs": 76.24
+                  },
+                  "UpdateLayoutTree": {
+                    "count": 84,
+                    "totalMs": 196.1
+                  },
+                  "Paint": {
+                    "count": 197,
+                    "totalMs": 130.68
+                  },
+                  "PrePaint": {
+                    "count": 107,
+                    "totalMs": 78.29
+                  },
+                  "Commit": {
+                    "count": 50,
+                    "totalMs": 56.02
+                  },
+                  "GPUTask": {
+                    "count": 418,
+                    "totalMs": 1627.89
+                  },
+                  "EventDispatch": {
+                    "count": 389,
+                    "totalMs": 57.47
+                  },
+                  "MajorGC": {
+                    "count": 1,
+                    "totalMs": 14.94
+                  }
+                }
+              }
+            },
+            "D_reverse": {
+              "scenario": "D_reverse",
+              "frames": {
+                "count": 131,
+                "meanMs": 36.79,
+                "effFps": 27.2,
+                "p50Ms": 27.9,
+                "p75Ms": 41.75,
+                "p95Ms": 76.5,
+                "p99Ms": 122.93,
+                "over16_67Pct": 93.89,
+                "over33_33Pct": 48.09,
+                "maxMs": 173.8
+              },
+              "trace": {
+                "totalEvents": 28413,
+                "forcedLayoutStackEvents": 0,
+                "longTaskCountGe50ms": 14,
+                "longTasksMs": [
+                  176.86,
+                  151.08,
+                  117.19,
+                  96.07,
+                  89.29,
+                  75.48,
+                  72.43,
+                  70.34,
+                  65.63,
+                  60.55,
+                  59.21,
+                  55.35
+                ],
+                "breakdown": {
+                  "RunTask": {
+                    "count": 14474,
+                    "totalMs": 15054.38
+                  },
+                  "FunctionCall": {
+                    "count": 442,
+                    "totalMs": 1844.37
+                  },
+                  "FireAnimationFrame": {
+                    "count": 265,
+                    "totalMs": 900.78
+                  },
+                  "Layout": {
+                    "count": 160,
+                    "totalMs": 234.3
+                  },
+                  "UpdateLayoutTree": {
+                    "count": 286,
+                    "totalMs": 711.0
+                  },
+                  "Paint": {
+                    "count": 444,
+                    "totalMs": 347.9
+                  },
+                  "PrePaint": {
+                    "count": 399,
+                    "totalMs": 302.48
+                  },
+                  "Commit": {
+                    "count": 133,
+                    "totalMs": 187.66
+                  },
+                  "GPUTask": {
+                    "count": 826,
+                    "totalMs": 814.35
+                  },
+                  "EventDispatch": {
+                    "count": 714,
+                    "totalMs": 993.16
+                  }
+                }
+              }
+            }
+          },
+          "navChecks": {},
+          "midReload": null,
+          "errors": {
+            "console": [],
+            "page": [],
+            "net": []
+          }
+        },
+        {
+          "label": "local_desktop",
+          "run": 3,
+          "viewport": "1916x1046",
+          "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "scrollHeight": 21161,
+          "canvasCount": 8,
+          "scenarios": {
+            "A_downward": {
+              "scenario": "A_downward",
+              "frames": {
+                "count": 40,
+                "meanMs": 113.55,
+                "effFps": 8.8,
+                "p50Ms": 28.05,
+                "p75Ms": 41.15,
+                "p95Ms": 207.68,
+                "p99Ms": 1636.03,
+                "over16_67Pct": 97.5,
+                "over33_33Pct": 45.0,
+                "maxMs": 1798.7
+              },
+              "trace": {
+                "totalEvents": 19551,
+                "forcedLayoutStackEvents": 0,
+                "longTaskCountGe50ms": 20,
+                "longTasksMs": [
+                  2364.83,
+                  1916.93,
+                  1756.1,
+                  1319.4,
+                  1058.4,
+                  846.17,
+                  808.81,
+                  722.97,
+                  719.24,
+                  688.82,
+                  628.57,
+                  477.31
+                ],
+                "breakdown": {
+                  "RunTask": {
+                    "count": 11725,
+                    "totalMs": 27941.62
+                  },
+                  "FunctionCall": {
+                    "count": 159,
+                    "totalMs": 4683.75
+                  },
+                  "FireAnimationFrame": {
+                    "count": 86,
+                    "totalMs": 4447.42
+                  },
+                  "Layout": {
+                    "count": 66,
+                    "totalMs": 60.31
+                  },
+                  "UpdateLayoutTree": {
+                    "count": 89,
+                    "totalMs": 150.63
+                  },
+                  "Paint": {
+                    "count": 209,
+                    "totalMs": 103.65
+                  },
+                  "PrePaint": {
+                    "count": 129,
+                    "totalMs": 72.77
+                  },
+                  "Commit": {
+                    "count": 44,
+                    "totalMs": 54.01
+                  },
+                  "GPUTask": {
+                    "count": 704,
+                    "totalMs": 7048.33
+                  },
+                  "EventDispatch": {
+                    "count": 312,
+                    "totalMs": 233.08
+                  },
+                  "MinorGC": {
+                    "count": 17,
+                    "totalMs": 33.69
+                  },
+                  "MajorGC": {
+                    "count": 1,
+                    "totalMs": 8.77
+                  }
+                }
+              }
+            },
+            "B_slow_deliberate": {
+              "scenario": "B_slow_deliberate",
+              "frames": {
+                "count": 151,
+                "meanMs": 28.24,
+                "effFps": 35.4,
+                "p50Ms": 20.8,
+                "p75Ms": 27.8,
+                "p95Ms": 59.0,
+                "p99Ms": 148.85,
+                "over16_67Pct": 66.23,
+                "over33_33Pct": 15.23,
+                "maxMs": 521
+              },
+              "trace": {
+                "totalEvents": 24992,
+                "forcedLayoutStackEvents": 0,
+                "longTaskCountGe50ms": 11,
+                "longTasksMs": [
+                  503.1,
+                  174.6,
+                  141.72,
+                  130.42,
+                  114.04,
+                  103.63,
+                  76.04,
+                  72.44,
+                  68.3,
+                  56.77,
+                  56.09
+                ],
+                "breakdown": {
+                  "RunTask": {
+                    "count": 11530,
+                    "totalMs": 12701.52
+                  },
+                  "FunctionCall": {
+                    "count": 492,
+                    "totalMs": 1807.26
+                  },
+                  "FireAnimationFrame": {
+                    "count": 304,
+                    "totalMs": 1223.98
+                  },
+                  "Layout": {
+                    "count": 177,
+                    "totalMs": 120.74
+                  },
+                  "UpdateLayoutTree": {
+                    "count": 306,
+                    "totalMs": 382.18
+                  },
+                  "Paint": {
+                    "count": 566,
+                    "totalMs": 280.82
+                  },
+                  "PrePaint": {
+                    "count": 455,
+                    "totalMs": 165.24
+                  },
+                  "Commit": {
+                    "count": 153,
+                    "totalMs": 121.5
+                  },
+                  "GPUTask": {
+                    "count": 1146,
+                    "totalMs": 1199.41
+                  },
+                  "EventDispatch": {
+                    "count": 566,
+                    "totalMs": 624.26
+                  }
+                }
+              }
+            },
+            "C_rapid": {
+              "scenario": "C_rapid",
+              "frames": {
+                "count": 66,
+                "meanMs": 26.82,
+                "effFps": 37.3,
+                "p50Ms": 20.9,
+                "p75Ms": 28.4,
+                "p95Ms": 41.95,
+                "p99Ms": 113.88,
+                "over16_67Pct": 74.24,
+                "over33_33Pct": 24.24,
+                "maxMs": 222.3
+              },
+              "trace": {
+                "totalEvents": 12167,
+                "forcedLayoutStackEvents": 0,
+                "longTaskCountGe50ms": 1,
+                "longTasksMs": [
+                  216.46
+                ],
+                "breakdown": {
+                  "RunTask": {
+                    "count": 4938,
+                    "totalMs": 5280.96
+                  },
+                  "FunctionCall": {
+                    "count": 166,
+                    "totalMs": 411.24
+                  },
+                  "FireAnimationFrame": {
+                    "count": 137,
+                    "totalMs": 384.99
+                  },
+                  "Layout": {
+                    "count": 75,
+                    "totalMs": 47.93
+                  },
+                  "UpdateLayoutTree": {
+                    "count": 99,
+                    "totalMs": 182.23
+                  },
+                  "Paint": {
+                    "count": 251,
+                    "totalMs": 150.65
+                  },
+                  "PrePaint": {
+                    "count": 148,
+                    "totalMs": 85.4
+                  },
+                  "Commit": {
+                    "count": 70,
+                    "totalMs": 62.06
+                  },
+                  "GPUTask": {
+                    "count": 266,
+                    "totalMs": 241.57
+                  },
+                  "EventDispatch": {
+                    "count": 363,
+                    "totalMs": 38.42
+                  },
+                  "MajorGC": {
+                    "count": 1,
+                    "totalMs": 22.66
+                  }
+                }
+              }
+            },
+            "D_reverse": {
+              "scenario": "D_reverse",
+              "frames": {
+                "count": 122,
+                "meanMs": 39.67,
+                "effFps": 25.2,
+                "p50Ms": 27.8,
+                "p75Ms": 35.0,
+                "p95Ms": 68.71,
+                "p99Ms": 218.57,
+                "over16_67Pct": 91.8,
+                "over33_33Pct": 37.7,
+                "maxMs": 771
+              },
+              "trace": {
+                "totalEvents": 24476,
+                "forcedLayoutStackEvents": 0,
+                "longTaskCountGe50ms": 7,
+                "longTasksMs": [
+                  753.14,
+                  233.51,
+                  101.64,
+                  80.24,
+                  73.83,
+                  67.32,
+                  50.59
+                ],
+                "breakdown": {
+                  "RunTask": {
+                    "count": 11133,
+                    "totalMs": 14627.98
+                  },
+                  "FunctionCall": {
+                    "count": 418,
+                    "totalMs": 1566.17
+                  },
+                  "FireAnimationFrame": {
+                    "count": 260,
+                    "totalMs": 765.46
+                  },
+                  "Layout": {
+                    "count": 160,
+                    "totalMs": 221.33
+                  },
+                  "UpdateLayoutTree": {
+                    "count": 254,
+                    "totalMs": 567.15
+                  },
+                  "Paint": {
+                    "count": 414,
+                    "totalMs": 310.49
+                  },
+                  "PrePaint": {
+                    "count": 396,
+                    "totalMs": 257.18
+                  },
+                  "Commit": {
+                    "count": 137,
+                    "totalMs": 180.02
+                  },
+                  "GPUTask": {
+                    "count": 916,
+                    "totalMs": 1585.69
+                  },
+                  "EventDispatch": {
+                    "count": 648,
+                    "totalMs": 848.42
+                  }
+                }
+              }
+            }
+          },
+          "navChecks": {},
+          "midReload": null,
+          "errors": {
+            "console": [],
+            "page": [],
+            "net": []
+          }
+        }
+      ]
+    },
+    "local_mobile": {
+      "summary": {
+        "A_downward": {
+          "effFps": {
+            "median": 9.8,
+            "min": 8.9,
+            "max": 18.6
+          },
+          "p50Ms": {
+            "median": 20.8,
+            "min": 20.8,
+            "max": 20.9
+          },
+          "p75Ms": {
+            "median": 27.9,
+            "min": 27.9,
+            "max": 34.7
+          },
+          "p95Ms": {
+            "median": 572.81,
+            "min": 92.84,
+            "max": 625.05
+          },
+          "p99Ms": {
+            "median": 1371.21,
+            "min": 756.12,
+            "max": 1677.2
+          },
+          "over16_67Pct": {
+            "median": 61.7,
+            "min": 55.56,
+            "max": 72.55
+          },
+          "over33_33Pct": {
+            "median": 21.28,
+            "min": 19.61,
+            "max": 29.63
+          },
+          "layoutCount": {
+            "median": 75,
+            "min": 67,
+            "max": 83
+          },
+          "layoutMs": {
+            "median": 60.23,
+            "min": 57.83,
+            "max": 72.67
+          },
+          "updateLayoutTreeCount": {
+            "median": 101,
+            "min": 88,
+            "max": 108
+          },
+          "updateLayoutTreeMs": {
+            "median": 157.4,
+            "min": 152.5,
+            "max": 162.43
+          },
+          "functionCallMs": {
+            "median": 1775.97,
+            "min": 1571.5,
+            "max": 1839.34
+          },
+          "fireRafMs": {
+            "median": 1557.84,
+            "min": 1338.39,
+            "max": 1609.96
+          },
+          "gpuTaskMs": {
+            "median": 4149.02,
+            "min": 3944.24,
+            "max": 4154.15
+          },
+          "runTaskMs": {
+            "median": 16879.81,
+            "min": 16140.72,
+            "max": 17411.84
+          },
+          "forcedLayoutStacks": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "longTasks": {
+            "median": 15,
+            "min": 14,
+            "max": 18
+          }
+        },
+        "B_slow_deliberate": {
+          "effFps": {
+            "median": 69.5,
+            "min": 41.5,
+            "max": 81.3
+          },
+          "p50Ms": {
+            "median": 13.7,
+            "min": 7.0,
+            "max": 20.7
+          },
+          "p75Ms": {
+            "median": 14.0,
+            "min": 13.9,
+            "max": 24.45
+          },
+          "p95Ms": {
+            "median": 21.0,
+            "min": 20.98,
+            "max": 35.35
+          },
+          "p99Ms": {
+            "median": 69.48,
+            "min": 66.25,
+            "max": 93.28
+          },
+          "over16_67Pct": {
+            "median": 13.68,
+            "min": 9.83,
+            "max": 58.82
+          },
+          "over33_33Pct": {
+            "median": 2.31,
+            "min": 2.28,
+            "max": 8.56
+          },
+          "layoutCount": {
+            "median": 333,
+            "min": 216,
+            "max": 379
+          },
+          "layoutMs": {
+            "median": 135.02,
+            "min": 128.52,
+            "max": 161.45
+          },
+          "updateLayoutTreeCount": {
+            "median": 612,
+            "min": 402,
+            "max": 687
+          },
+          "updateLayoutTreeMs": {
+            "median": 589.91,
+            "min": 542.9,
+            "max": 611.0
+          },
+          "functionCallMs": {
+            "median": 2239.81,
+            "min": 1952.58,
+            "max": 2259.27
+          },
+          "fireRafMs": {
+            "median": 1480.34,
+            "min": 1209.01,
+            "max": 1491.43
+          },
+          "gpuTaskMs": {
+            "median": 1323.1,
+            "min": 1163.67,
+            "max": 1386.58
+          },
+          "runTaskMs": {
+            "median": 12895.17,
+            "min": 12276.25,
+            "max": 14199.98
+          },
+          "forcedLayoutStacks": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "longTasks": {
+            "median": 7,
+            "min": 6,
+            "max": 8
+          }
+        },
+        "C_rapid": {
+          "effFps": {
+            "median": 63.9,
+            "min": 41.9,
+            "max": 64.9
+          },
+          "p50Ms": {
+            "median": 13.9,
+            "min": 7.2,
+            "max": 20.8
+          },
+          "p75Ms": {
+            "median": 20.7,
+            "min": 13.9,
+            "max": 27.77
+          },
+          "p95Ms": {
+            "median": 28.0,
+            "min": 20.66,
+            "max": 39.95
+          },
+          "p99Ms": {
+            "median": 42.4,
+            "min": 25.65,
+            "max": 68.32
+          },
+          "over16_67Pct": {
+            "median": 27.27,
+            "min": 7.81,
+            "max": 65.15
+          },
+          "over33_33Pct": {
+            "median": 2.02,
+            "min": 0.78,
+            "max": 21.21
+          },
+          "layoutCount": {
+            "median": 109,
+            "min": 75,
+            "max": 141
+          },
+          "layoutMs": {
+            "median": 87.4,
+            "min": 55.75,
+            "max": 91.28
+          },
+          "updateLayoutTreeCount": {
+            "median": 138,
+            "min": 97,
+            "max": 170
+          },
+          "updateLayoutTreeMs": {
+            "median": 216.8,
+            "min": 216.7,
+            "max": 247.56
+          },
+          "functionCallMs": {
+            "median": 601.16,
+            "min": 498.55,
+            "max": 617.92
+          },
+          "fireRafMs": {
+            "median": 584.49,
+            "min": 493.48,
+            "max": 597.61
+          },
+          "gpuTaskMs": {
+            "median": 370.92,
+            "min": 324.58,
+            "max": 744.05
+          },
+          "runTaskMs": {
+            "median": 5417.03,
+            "min": 5026.81,
+            "max": 6321.33
+          },
+          "forcedLayoutStacks": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "longTasks": {
+            "median": 1,
+            "min": 1,
+            "max": 2
+          }
+        },
+        "D_reverse": {
+          "effFps": {
+            "median": 63.9,
+            "min": 27.4,
+            "max": 71.3
+          },
+          "p50Ms": {
+            "median": 13.85,
+            "min": 13.8,
+            "max": 21.0
+          },
+          "p75Ms": {
+            "median": 14.2,
+            "min": 14.1,
+            "max": 27.8
+          },
+          "p95Ms": {
+            "median": 27.8,
+            "min": 27.79,
+            "max": 41.65
+          },
+          "p99Ms": {
+            "median": 76.49,
+            "min": 28.16,
+            "max": 546.54
+          },
+          "over16_67Pct": {
+            "median": 24.2,
+            "min": 19.81,
+            "max": 72.73
+          },
+          "over33_33Pct": {
+            "median": 2.92,
+            "min": 0.87,
+            "max": 14.39
+          },
+          "layoutCount": {
+            "median": 345,
+            "min": 158,
+            "max": 381
+          },
+          "layoutMs": {
+            "median": 208.49,
+            "min": 184.34,
+            "max": 211.64
+          },
+          "updateLayoutTreeCount": {
+            "median": 611,
+            "min": 258,
+            "max": 679
+          },
+          "updateLayoutTreeMs": {
+            "median": 671.04,
+            "min": 481.37,
+            "max": 737.53
+          },
+          "functionCallMs": {
+            "median": 1884.54,
+            "min": 1324.49,
+            "max": 2043.83
+          },
+          "fireRafMs": {
+            "median": 872.63,
+            "min": 632.53,
+            "max": 972.6
+          },
+          "gpuTaskMs": {
+            "median": 1031.27,
+            "min": 801.02,
+            "max": 2209.21
+          },
+          "runTaskMs": {
+            "median": 13964.31,
+            "min": 13275.45,
+            "max": 14343.56
+          },
+          "forcedLayoutStacks": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "longTasks": {
+            "median": 4,
+            "min": 2,
+            "max": 5
+          }
+        }
+      },
+      "runs": [
+        {
+          "label": "local_mobile",
+          "run": 1,
+          "viewport": "390x844",
+          "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "scrollHeight": 17220,
+          "canvasCount": 8,
+          "scenarios": {
+            "A_downward": {
+              "scenario": "A_downward",
+              "frames": {
+                "count": 51,
+                "meanMs": 111.92,
+                "effFps": 8.9,
+                "p50Ms": 20.9,
+                "p75Ms": 27.9,
+                "p95Ms": 625.05,
+                "p99Ms": 1677.2,
+                "over16_67Pct": 72.55,
+                "over33_33Pct": 19.61,
+                "maxMs": 1944.5
+              },
+              "trace": {
+                "totalEvents": 17716,
+                "forcedLayoutStackEvents": 0,
+                "longTaskCountGe50ms": 15,
+                "longTasksMs": [
+                  1919.96,
+                  1400.33,
+                  751.18,
+                  611.48,
+                  608.42,
+                  579.92,
+                  530.73,
+                  486.32,
+                  193.87,
+                  127.56,
+                  95.01,
+                  91.86
+                ],
+                "breakdown": {
+                  "RunTask": {
+                    "count": 9523,
+                    "totalMs": 16879.81
+                  },
+                  "FunctionCall": {
+                    "count": 181,
+                    "totalMs": 1839.34
+                  },
+                  "FireAnimationFrame": {
+                    "count": 106,
+                    "totalMs": 1609.96
+                  },
+                  "Layout": {
+                    "count": 75,
+                    "totalMs": 57.83
+                  },
+                  "UpdateLayoutTree": {
+                    "count": 101,
+                    "totalMs": 162.43
+                  },
+                  "Paint": {
+                    "count": 236,
+                    "totalMs": 82.0
+                  },
+                  "PrePaint": {
+                    "count": 161,
+                    "totalMs": 63.15
+                  },
+                  "Commit": {
+                    "count": 54,
+                    "totalMs": 63.81
+                  },
+                  "GPUTask": {
+                    "count": 682,
+                    "totalMs": 4154.15
+                  },
+                  "EventDispatch": {
+                    "count": 397,
+                    "totalMs": 235.32
+                  },
+                  "MinorGC": {
+                    "count": 14,
+                    "totalMs": 20.22
+                  },
+                  "MajorGC": {
+                    "count": 1,
+                    "totalMs": 8.33
+                  }
+                }
+              }
+            },
+            "B_slow_deliberate": {
+              "scenario": "B_slow_deliberate",
+              "frames": {
+                "count": 187,
+                "meanMs": 24.1,
+                "effFps": 41.5,
+                "p50Ms": 20.7,
+                "p75Ms": 24.45,
+                "p95Ms": 35.35,
+                "p99Ms": 93.28,
+                "over16_67Pct": 58.82,
+                "over33_33Pct": 8.56,
+                "maxMs": 541.8
+              },
+              "trace": {
+                "totalEvents": 32290,
+                "forcedLayoutStackEvents": 0,
+                "longTaskCountGe50ms": 7,
+                "longTasksMs": [
+                  511.26,
+                  209.3,
+                  109.89,
+                  88.6,
+                  87.92,
+                  79.86,
+                  50.67
+                ],
+                "breakdown": {
+                  "RunTask": {
+                    "count": 14310,
+                    "totalMs": 14199.98
+                  },
+                  "FunctionCall": {
+                    "count": 599,
+                    "totalMs": 2239.81
+                  },
+                  "FireAnimationFrame": {
+                    "count": 378,
+                    "totalMs": 1480.34
+                  },
+                  "Layout": {
+                    "count": 216,
+                    "totalMs": 161.45
+                  },
+                  "UpdateLayoutTree": {
+                    "count": 402,
+                    "totalMs": 611.0
+                  },
+                  "Paint": {
+                    "count": 621,
+                    "totalMs": 352.91
+                  },
+                  "PrePaint": {
+                    "count": 565,
+                    "totalMs": 236.53
+                  },
+                  "Commit": {
+                    "count": 190,
+                    "totalMs": 184.95
+                  },
+                  "GPUTask": {
+                    "count": 1088,
+                    "totalMs": 1386.58
+                  },
+                  "EventDispatch": {
+                    "count": 765,
+                    "totalMs": 816.38
+                  },
+                  "MajorGC": {
+                    "count": 1,
+                    "totalMs": 12.45
+                  }
+                }
+              }
+            },
+            "C_rapid": {
+              "scenario": "C_rapid",
+              "frames": {
+                "count": 66,
+                "meanMs": 23.88,
+                "effFps": 41.9,
+                "p50Ms": 20.8,
+                "p75Ms": 27.77,
+                "p95Ms": 39.95,
+                "p99Ms": 68.32,
+                "over16_67Pct": 65.15,
+                "over33_33Pct": 21.21,
+                "maxMs": 104.2
+              },
+              "trace": {
+                "totalEvents": 12817,
+                "forcedLayoutStackEvents": 0,
+                "longTaskCountGe50ms": 1,
+                "longTasksMs": [
+                  103.88
+                ],
+                "breakdown": {
+                  "RunTask": {
+                    "count": 5355,
+                    "totalMs": 5417.03
+                  },
+                  "FunctionCall": {
+                    "count": 167,
+                    "totalMs": 601.16
+                  },
+                  "FireAnimationFrame": {
+                    "count": 139,
+                    "totalMs": 584.49
+                  },
+                  "Layout": {
+                    "count": 75,
+                    "totalMs": 87.4
+                  },
+                  "UpdateLayoutTree": {
+                    "count": 97,
+                    "totalMs": 216.8
+                  },
+                  "Paint": {
+                    "count": 415,
+                    "totalMs": 240.94
+                  },
+                  "PrePaint": {
+                    "count": 150,
+                    "totalMs": 112.29
+                  },
+                  "Commit": {
+                    "count": 72,
+                    "totalMs": 84.73
+                  },
+                  "GPUTask": {
+                    "count": 357,
+                    "totalMs": 370.92
+                  },
+                  "EventDispatch": {
+                    "count": 370,
+                    "totalMs": 33.87
+                  },
+                  "MajorGC": {
+                    "count": 1,
+                    "totalMs": 17.64
+                  }
+                }
+              }
+            },
+            "D_reverse": {
+              "scenario": "D_reverse",
+              "frames": {
+                "count": 132,
+                "meanMs": 36.55,
+                "effFps": 27.4,
+                "p50Ms": 21.0,
+                "p75Ms": 27.8,
+                "p95Ms": 41.65,
+                "p99Ms": 546.54,
+                "over16_67Pct": 72.73,
+                "over33_33Pct": 14.39,
+                "maxMs": 992.8
+              },
+              "trace": {
+                "totalEvents": 27537,
+                "forcedLayoutStackEvents": 0,
+                "longTaskCountGe50ms": 4,
+                "longTasksMs": [
+                  962.26,
+                  710.77,
+                  110.54,
+                  98.55
+                ],
+                "breakdown": {
+                  "RunTask": {
+                    "count": 13032,
+                    "totalMs": 13275.45
+                  },
+                  "FunctionCall": {
+                    "count": 435,
+                    "totalMs": 1324.49
+                  },
+                  "FireAnimationFrame": {
+                    "count": 268,
+                    "totalMs": 632.53
+                  },
+                  "Layout": {
+                    "count": 158,
+                    "totalMs": 184.34
+                  },
+                  "UpdateLayoutTree": {
+                    "count": 258,
+                    "totalMs": 481.37
+                  },
+                  "Paint": {
+                    "count": 449,
+                    "totalMs": 229.07
+                  },
+                  "PrePaint": {
+                    "count": 401,
+                    "totalMs": 187.52
+                  },
+                  "Commit": {
+                    "count": 136,
+                    "totalMs": 139.22
+                  },
+                  "GPUTask": {
+                    "count": 686,
+                    "totalMs": 2209.21
+                  },
+                  "EventDispatch": {
+                    "count": 784,
+                    "totalMs": 738.08
+                  },
+                  "MinorGC": {
+                    "count": 4,
+                    "totalMs": 5.03
+                  }
+                }
+              }
+            }
+          },
+          "navChecks": {
+            "hall": {
+              "sy": 6667,
+              "canvases": 8
+            },
+            "tickets": {
+              "sy": 12083,
+              "canvases": 8
+            },
+            "faq": {
+              "sy": 15140,
+              "canvases": 8
+            }
+          },
+          "midReload": null,
+          "errors": {
+            "console": [],
+            "page": [],
+            "net": []
+          }
+        },
+        {
+          "label": "local_mobile",
+          "run": 2,
+          "viewport": "390x844",
+          "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "scrollHeight": 17220,
+          "canvasCount": 8,
+          "scenarios": {
+            "A_downward": {
+              "scenario": "A_downward",
+              "frames": {
+                "count": 47,
+                "meanMs": 53.63,
+                "effFps": 18.6,
+                "p50Ms": 20.8,
+                "p75Ms": 27.9,
+                "p95Ms": 92.84,
+                "p99Ms": 756.12,
+                "over16_67Pct": 61.7,
+                "over33_33Pct": 21.28,
+                "maxMs": 1305.5
+              },
+              "trace": {
+                "totalEvents": 16520,
+                "forcedLayoutStackEvents": 0,
+                "longTaskCountGe50ms": 14,
+                "longTasksMs": [
+                  1642.61,
+                  1386.28,
+                  801.87,
+                  693.13,
+                  675.42,
+                  624.53,
+                  494.79,
+                  464.44,
+                  146.65,
+                  90.94,
+                  74.58,
+                  73.33
+                ],
+                "breakdown": {
+                  "RunTask": {
+                    "count": 9091,
+                    "totalMs": 16140.72
+                  },
+                  "FunctionCall": {
+                    "count": 171,
+                    "totalMs": 1775.97
+                  },
+                  "FireAnimationFrame": {
+                    "count": 99,
+                    "totalMs": 1557.84
+                  },
+                  "Layout": {
+                    "count": 67,
+                    "totalMs": 60.23
+                  },
+                  "UpdateLayoutTree": {
+                    "count": 88,
+                    "totalMs": 152.5
+                  },
+                  "Paint": {
+                    "count": 261,
+                    "totalMs": 95.48
+                  },
+                  "PrePaint": {
+                    "count": 148,
+                    "totalMs": 57.82
+                  },
+                  "Commit": {
+                    "count": 50,
+                    "totalMs": 50.99
+                  },
+                  "GPUTask": {
+                    "count": 635,
+                    "totalMs": 3944.24
+                  },
+                  "EventDispatch": {
+                    "count": 306,
+                    "totalMs": 215.67
+                  },
+                  "MinorGC": {
+                    "count": 12,
+                    "totalMs": 36.16
+                  },
+                  "MajorGC": {
+                    "count": 1,
+                    "totalMs": 13.1
+                  }
+                }
+              }
+            },
+            "B_slow_deliberate": {
+              "scenario": "B_slow_deliberate",
+              "frames": {
+                "count": 346,
+                "meanMs": 12.3,
+                "effFps": 81.3,
+                "p50Ms": 7.0,
+                "p75Ms": 13.9,
+                "p95Ms": 20.98,
+                "p99Ms": 66.25,
+                "over16_67Pct": 9.83,
+                "over33_33Pct": 2.31,
+                "maxMs": 333
+              },
+              "trace": {
+                "totalEvents": 49761,
+                "forcedLayoutStackEvents": 0,
+                "longTaskCountGe50ms": 8,
+                "longTasksMs": [
+                  331.55,
+                  168.03,
+                  87.26,
+                  71.3,
+                  65.24,
+                  55.15,
+                  55.08,
+                  50.99
+                ],
+                "breakdown": {
+                  "RunTask": {
+                    "count": 18784,
+                    "totalMs": 12276.25
+                  },
+                  "FunctionCall": {
+                    "count": 1085,
+                    "totalMs": 1952.58
+                  },
+                  "FireAnimationFrame": {
+                    "count": 697,
+                    "totalMs": 1209.01
+                  },
+                  "Layout": {
+                    "count": 379,
+                    "totalMs": 135.02
+                  },
+                  "UpdateLayoutTree": {
+                    "count": 687,
+                    "totalMs": 542.9
+                  },
+                  "Paint": {
+                    "count": 1303,
+                    "totalMs": 346.66
+                  },
+                  "PrePaint": {
+                    "count": 1048,
+                    "totalMs": 228.44
+                  },
+                  "Commit": {
+                    "count": 350,
+                    "totalMs": 188.05
+                  },
+                  "GPUTask": {
+                    "count": 1646,
+                    "totalMs": 1163.67
+                  },
+                  "EventDispatch": {
+                    "count": 1175,
+                    "totalMs": 801.6
+                  },
+                  "MajorGC": {
+                    "count": 2,
+                    "totalMs": 17.3
+                  }
+                }
+              }
+            },
+            "C_rapid": {
+              "scenario": "C_rapid",
+              "frames": {
+                "count": 128,
+                "meanMs": 15.41,
+                "effFps": 64.9,
+                "p50Ms": 7.2,
+                "p75Ms": 13.9,
+                "p95Ms": 20.66,
+                "p99Ms": 25.65,
+                "over16_67Pct": 7.81,
+                "over33_33Pct": 0.78,
+                "maxMs": 611
+              },
+              "trace": {
+                "totalEvents": 19009,
+                "forcedLayoutStackEvents": 0,
+                "longTaskCountGe50ms": 2,
+                "longTasksMs": [
+                  599.11,
+                  222.64
+                ],
+                "breakdown": {
+                  "RunTask": {
+                    "count": 7794,
+                    "totalMs": 6321.33
+                  },
+                  "FunctionCall": {
+                    "count": 295,
+                    "totalMs": 498.55
+                  },
+                  "FireAnimationFrame": {
+                    "count": 264,
+                    "totalMs": 493.48
+                  },
+                  "Layout": {
+                    "count": 141,
+                    "totalMs": 55.75
+                  },
+                  "UpdateLayoutTree": {
+                    "count": 170,
+                    "totalMs": 216.7
+                  },
+                  "Paint": {
+                    "count": 492,
+                    "totalMs": 176.17
+                  },
+                  "PrePaint": {
+                    "count": 276,
+                    "totalMs": 90.7
+                  },
+                  "Commit": {
+                    "count": 134,
+                    "totalMs": 87.06
+                  },
+                  "GPUTask": {
+                    "count": 702,
+                    "totalMs": 744.05
+                  },
+                  "EventDispatch": {
+                    "count": 375,
+                    "totalMs": 19.89
+                  }
+                }
+              }
+            },
+            "D_reverse": {
+              "scenario": "D_reverse",
+              "frames": {
+                "count": 343,
+                "meanMs": 14.03,
+                "effFps": 71.3,
+                "p50Ms": 13.8,
+                "p75Ms": 14.2,
+                "p95Ms": 27.79,
+                "p99Ms": 28.16,
+                "over16_67Pct": 24.2,
+                "over33_33Pct": 0.87,
+                "maxMs": 90.2
+              },
+              "trace": {
+                "totalEvents": 54032,
+                "forcedLayoutStackEvents": 0,
+                "longTaskCountGe50ms": 2,
+                "longTasksMs": [
+                  80.32,
+                  60.58
+                ],
+                "breakdown": {
+                  "RunTask": {
+                    "count": 21448,
+                    "totalMs": 14343.56
+                  },
+                  "FunctionCall": {
+                    "count": 1079,
+                    "totalMs": 2043.83
+                  },
+                  "FireAnimationFrame": {
+                    "count": 690,
+                    "totalMs": 972.6
+                  },
+                  "Layout": {
+                    "count": 381,
+                    "totalMs": 208.49
+                  },
+                  "UpdateLayoutTree": {
+                    "count": 679,
+                    "totalMs": 737.53
+                  },
+                  "Paint": {
+                    "count": 1024,
+                    "totalMs": 420.76
+                  },
+                  "PrePaint": {
+                    "count": 1035,
+                    "totalMs": 331.04
+                  },
+                  "Commit": {
+                    "count": 347,
+                    "totalMs": 234.17
+                  },
+                  "GPUTask": {
+                    "count": 1345,
+                    "totalMs": 801.02
+                  },
+                  "EventDispatch": {
+                    "count": 1485,
+                    "totalMs": 1143.49
+                  },
+                  "MinorGC": {
+                    "count": 7,
+                    "totalMs": 8.65
+                  },
+                  "MajorGC": {
+                    "count": 1,
+                    "totalMs": 8.54
+                  }
+                }
+              }
+            }
+          },
+          "navChecks": {},
+          "midReload": null,
+          "errors": {
+            "console": [],
+            "page": [],
+            "net": []
+          }
+        },
+        {
+          "label": "local_mobile",
+          "run": 3,
+          "viewport": "390x844",
+          "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "scrollHeight": 17220,
+          "canvasCount": 8,
+          "scenarios": {
+            "A_downward": {
+              "scenario": "A_downward",
+              "frames": {
+                "count": 54,
+                "meanMs": 102.36,
+                "effFps": 9.8,
+                "p50Ms": 20.8,
+                "p75Ms": 34.7,
+                "p95Ms": 572.81,
+                "p99Ms": 1371.21,
+                "over16_67Pct": 55.56,
+                "over33_33Pct": 29.63,
+                "maxMs": 1437.3
+              },
+              "trace": {
+                "totalEvents": 23122,
+                "forcedLayoutStackEvents": 0,
+                "longTaskCountGe50ms": 18,
+                "longTasksMs": [
+                  1521.47,
+                  1155.64,
+                  809.7,
+                  617.29,
+                  616.72,
+                  430.63,
+                  405.78,
+                  392.3,
+                  359.12,
+                  233.12,
+                  218.42,
+                  193.96
+                ],
+                "breakdown": {
+                  "RunTask": {
+                    "count": 13971,
+                    "totalMs": 17411.84
+                  },
+                  "FunctionCall": {
+                    "count": 202,
+                    "totalMs": 1571.5
+                  },
+                  "FireAnimationFrame": {
+                    "count": 111,
+                    "totalMs": 1338.39
+                  },
+                  "Layout": {
+                    "count": 83,
+                    "totalMs": 72.67
+                  },
+                  "UpdateLayoutTree": {
+                    "count": 108,
+                    "totalMs": 157.4
+                  },
+                  "Paint": {
+                    "count": 305,
+                    "totalMs": 118.81
+                  },
+                  "PrePaint": {
+                    "count": 168,
+                    "totalMs": 65.69
+                  },
+                  "Commit": {
+                    "count": 57,
+                    "totalMs": 66.91
+                  },
+                  "GPUTask": {
+                    "count": 911,
+                    "totalMs": 4149.02
+                  },
+                  "EventDispatch": {
+                    "count": 413,
+                    "totalMs": 233.06
+                  },
+                  "MinorGC": {
+                    "count": 14,
+                    "totalMs": 26.88
+                  },
+                  "MajorGC": {
+                    "count": 1,
+                    "totalMs": 10.27
+                  }
+                }
+              }
+            },
+            "B_slow_deliberate": {
+              "scenario": "B_slow_deliberate",
+              "frames": {
+                "count": 307,
+                "meanMs": 14.39,
+                "effFps": 69.5,
+                "p50Ms": 13.7,
+                "p75Ms": 14.0,
+                "p95Ms": 21.0,
+                "p99Ms": 69.48,
+                "over16_67Pct": 13.68,
+                "over33_33Pct": 2.28,
+                "maxMs": 506.9
+              },
+              "trace": {
+                "totalEvents": 44195,
+                "forcedLayoutStackEvents": 0,
+                "longTaskCountGe50ms": 6,
+                "longTasksMs": [
+                  488.63,
+                  206.91,
+                  153.69,
+                  72.88,
+                  63.85,
+                  58.57
+                ],
+                "breakdown": {
+                  "RunTask": {
+                    "count": 17333,
+                    "totalMs": 12895.17
+                  },
+                  "FunctionCall": {
+                    "count": 960,
+                    "totalMs": 2259.27
+                  },
+                  "FireAnimationFrame": {
+                    "count": 618,
+                    "totalMs": 1491.43
+                  },
+                  "Layout": {
+                    "count": 333,
+                    "totalMs": 128.52
+                  },
+                  "UpdateLayoutTree": {
+                    "count": 612,
+                    "totalMs": 589.91
+                  },
+                  "Paint": {
+                    "count": 950,
+                    "totalMs": 364.29
+                  },
+                  "PrePaint": {
+                    "count": 927,
+                    "totalMs": 227.41
+                  },
+                  "Commit": {
+                    "count": 311,
+                    "totalMs": 196.86
+                  },
+                  "GPUTask": {
+                    "count": 1419,
+                    "totalMs": 1323.1
+                  },
+                  "EventDispatch": {
+                    "count": 1057,
+                    "totalMs": 829.95
+                  }
+                }
+              }
+            },
+            "C_rapid": {
+              "scenario": "C_rapid",
+              "frames": {
+                "count": 99,
+                "meanMs": 15.64,
+                "effFps": 63.9,
+                "p50Ms": 13.9,
+                "p75Ms": 20.7,
+                "p95Ms": 28.0,
+                "p99Ms": 42.4,
+                "over16_67Pct": 27.27,
+                "over33_33Pct": 2.02,
+                "maxMs": 76.6
+              },
+              "trace": {
+                "totalEvents": 15560,
+                "forcedLayoutStackEvents": 0,
+                "longTaskCountGe50ms": 1,
+                "longTasksMs": [
+                  75.99
+                ],
+                "breakdown": {
+                  "RunTask": {
+                    "count": 6000,
+                    "totalMs": 5026.81
+                  },
+                  "FunctionCall": {
+                    "count": 238,
+                    "totalMs": 617.92
+                  },
+                  "FireAnimationFrame": {
+                    "count": 205,
+                    "totalMs": 597.61
+                  },
+                  "Layout": {
+                    "count": 109,
+                    "totalMs": 91.28
+                  },
+                  "UpdateLayoutTree": {
+                    "count": 138,
+                    "totalMs": 247.56
+                  },
+                  "Paint": {
+                    "count": 498,
+                    "totalMs": 179.88
+                  },
+                  "PrePaint": {
+                    "count": 219,
+                    "totalMs": 97.33
+                  },
+                  "Commit": {
+                    "count": 104,
+                    "totalMs": 83.2
+                  },
+                  "GPUTask": {
+                    "count": 417,
+                    "totalMs": 324.58
+                  },
+                  "EventDispatch": {
+                    "count": 385,
+                    "totalMs": 36.22
+                  },
+                  "MajorGC": {
+                    "count": 1,
+                    "totalMs": 23.24
+                  }
+                }
+              }
+            },
+            "D_reverse": {
+              "scenario": "D_reverse",
+              "frames": {
+                "count": 308,
+                "meanMs": 15.65,
+                "effFps": 63.9,
+                "p50Ms": 13.85,
+                "p75Ms": 14.1,
+                "p95Ms": 27.8,
+                "p99Ms": 76.49,
+                "over16_67Pct": 19.81,
+                "over33_33Pct": 2.92,
+                "maxMs": 298.3
+              },
+              "trace": {
+                "totalEvents": 49906,
+                "forcedLayoutStackEvents": 0,
+                "longTaskCountGe50ms": 5,
+                "longTasksMs": [
+                  296.8,
+                  89.88,
+                  87.87,
+                  64.47,
+                  57.98
+                ],
+                "breakdown": {
+                  "RunTask": {
+                    "count": 20146,
+                    "totalMs": 13964.31
+                  },
+                  "FunctionCall": {
+                    "count": 973,
+                    "totalMs": 1884.54
+                  },
+                  "FireAnimationFrame": {
+                    "count": 619,
+                    "totalMs": 872.63
+                  },
+                  "Layout": {
+                    "count": 345,
+                    "totalMs": 211.64
+                  },
+                  "UpdateLayoutTree": {
+                    "count": 611,
+                    "totalMs": 671.04
+                  },
+                  "Paint": {
+                    "count": 978,
+                    "totalMs": 429.94
+                  },
+                  "PrePaint": {
+                    "count": 931,
+                    "totalMs": 280.91
+                  },
+                  "Commit": {
+                    "count": 311,
+                    "totalMs": 204.76
+                  },
+                  "GPUTask": {
+                    "count": 1207,
+                    "totalMs": 1031.27
+                  },
+                  "EventDispatch": {
+                    "count": 1359,
+                    "totalMs": 1072.64
+                  },
+                  "MinorGC": {
+                    "count": 5,
+                    "totalMs": 5.54
+                  },
+                  "MajorGC": {
+                    "count": 1,
+                    "totalMs": 10.64
+                  }
+                }
+              }
+            }
+          },
+          "navChecks": {},
+          "midReload": null,
+          "errors": {
+            "console": [],
+            "page": [],
+            "net": []
+          }
+        }
+      ]
+    }
+  }
+}
