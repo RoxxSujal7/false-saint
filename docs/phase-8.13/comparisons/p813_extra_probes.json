@@ -1,0 +1,65 @@
+{
+  "liveTurnClean": {
+    "saved": true,
+    "sample": 1,
+    "roiLum": 26.35,
+    "roiRed": 44.03
+  },
+  "liveFaqIcon": {
+    "btnSize": "17px",
+    "btnWeight": "500",
+    "btnLh": "23.12px",
+    "btnLs": "-0.204px",
+    "btnAlign": "start",
+    "btnGap": "12px",
+    "btnPad": "9px 0px",
+    "btnH": 52,
+    "beforeContent": "none",
+    "beforeSize": "44px",
+    "beforeColor": "rgb(255, 255, 255)",
+    "kids": [
+      {
+        "tag": "SPAN",
+        "cls": "",
+        "text": "Can I leave and\u00a0come back?",
+        "size": "26px",
+        "lh": "26.52px",
+        "color": "rgb(255, 255, 255)",
+        "rect": [
+          579,
+          27
+        ]
+      },
+      {
+        "tag": "I",
+        "cls": "",
+        "text": "+",
+        "size": "26px",
+        "lh": "26.52px",
+        "color": "rgb(222, 18, 44)",
+        "rect": [
+          16,
+          27
+        ]
+      }
+    ]
+  },
+  "localOverflow77": {
+    "bodyH": 21084,
+    "bodyBot": 21084,
+    "docSH": 21161,
+    "culprits": []
+  },
+  "liveTurnSamples": [
+    {
+      "i": 0,
+      "roiLum": 25.24,
+      "roiRed": 41.89
+    },
+    {
+      "i": 1,
+      "roiLum": 26.35,
+      "roiRed": 44.03
+    }
+  ]
+}

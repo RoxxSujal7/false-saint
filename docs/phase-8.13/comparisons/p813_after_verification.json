@@ -1,0 +1,302 @@
+{
+  "errors": {
+    "console": [],
+    "consoleWarn": [],
+    "page": [],
+    "net": []
+  },
+  "initialCanvasCount": 6,
+  "afterCanvasCount": 8,
+  "loadedFonts": 8,
+  "scrollHeight": 21129,
+  "sectionHeights": {
+    "hero": 1046,
+    "creed": 2510,
+    "lineup": 1608,
+    "nights2": 1046,
+    "turn": 3347,
+    "spread": 2923,
+    "stage": 3661,
+    "hall": 3397,
+    "tickets": 1224,
+    "faq": 290,
+    "foot": 1046,
+    "stageDwell": 2615
+  },
+  "cssAfter": {
+    "lineupTitle": {
+      "w": 928,
+      "h": 55,
+      "size": "54px",
+      "weight": "700",
+      "lh": "55.08px",
+      "ls": "-2.43px",
+      "color": "rgb(255, 255, 255)"
+    },
+    "timetableLead": {
+      "w": 918,
+      "h": 165,
+      "size": "54px",
+      "weight": "700",
+      "lh": "55.08px",
+      "ls": "-2.43px",
+      "color": "rgb(143, 143, 143)"
+    },
+    "dayTab": {
+      "w": 153,
+      "h": 48,
+      "size": "19px",
+      "weight": "600",
+      "lh": "25.84px",
+      "ls": "-0.57px",
+      "color": "rgb(0, 0, 0)"
+    },
+    "turnHead": {
+      "w": 464,
+      "h": 165,
+      "size": "54px",
+      "weight": "700",
+      "lh": "55.08px",
+      "ls": "-2.43px",
+      "color": "rgb(255, 255, 255)"
+    },
+    "turnLeft": {
+      "w": 464,
+      "h": 920,
+      "size": "17px",
+      "weight": "400",
+      "lh": "24.65px",
+      "ls": "normal",
+      "color": "rgb(255, 255, 255)"
+    },
+    "spreadHd": {
+      "w": 724,
+      "h": 204,
+      "size": "17px",
+      "weight": "400",
+      "lh": "24.65px",
+      "ls": "normal",
+      "color": "rgb(255, 255, 255)"
+    },
+    "faqQ": {
+      "w": 562,
+      "h": 52,
+      "size": "26px",
+      "weight": "700",
+      "lh": "26.52px",
+      "ls": "-0.65px",
+      "color": "rgb(255, 255, 255)"
+    },
+    "faqIcon": {
+      "w": 16,
+      "h": 27,
+      "size": "26px",
+      "weight": "700",
+      "lh": "26.52px",
+      "ls": "-0.65px",
+      "color": "rgb(222, 18, 44)"
+    },
+    "slotSprayW": 892,
+    "slotLiW": 856
+  },
+  "viewports": [
+    {
+      "sw": 1920,
+      "iw": 1920,
+      "overflowX": false,
+      "vp": "1920x1080"
+    },
+    {
+      "sw": 1916,
+      "iw": 1916,
+      "overflowX": false,
+      "vp": "1916x1046"
+    },
+    {
+      "sw": 1440,
+      "iw": 1440,
+      "overflowX": false,
+      "vp": "1440x900"
+    },
+    {
+      "sw": 1280,
+      "iw": 1280,
+      "overflowX": false,
+      "vp": "1280x720"
+    },
+    {
+      "sw": 1024,
+      "iw": 1024,
+      "overflowX": false,
+      "vp": "1024x768"
+    },
+    {
+      "sw": 768,
+      "iw": 768,
+      "overflowX": false,
+      "vp": "768x1024"
+    },
+    {
+      "sw": 430,
+      "iw": 430,
+      "overflowX": false,
+      "vp": "430x932"
+    },
+    {
+      "sw": 390,
+      "iw": 390,
+      "overflowX": false,
+      "vp": "390x844"
+    },
+    {
+      "sw": 360,
+      "iw": 360,
+      "overflowX": false,
+      "vp": "360x800"
+    }
+  ],
+  "mobileChecks": {
+    "1280_turnHeadRect": {
+      "w": 464,
+      "h": 165
+    },
+    "1024_lineupTitle": "45.056px",
+    "360_dayTabs": {
+      "containerW": 270,
+      "totalW": 270,
+      "innerW": 360,
+      "fits": true,
+      "tabs": [
+        {
+          "w": 127,
+          "h": 44,
+          "text": "Friday 20 Aug"
+        },
+        {
+          "w": 143,
+          "h": 44,
+          "text": "Saturday 21 Aug"
+        }
+      ]
+    },
+    "360_lineupTitle": "33px"
+  },
+  "fiveCycleHeap": [
+    {
+      "cycle": 1,
+      "usedMB": 18.23
+    },
+    {
+      "cycle": 2,
+      "usedMB": 20.82
+    },
+    {
+      "cycle": 3,
+      "usedMB": 23.21
+    },
+    {
+      "cycle": 4,
+      "usedMB": 14.17
+    },
+    {
+      "cycle": 5,
+      "usedMB": 16.83
+    }
+  ],
+  "keyboard": {
+    "menuEscapeFocus": "mnb",
+    "smkPressed": "true",
+    "smrFilter": "none"
+  },
+  "reducedMotion": {
+    "matches": true,
+    "scrollBehavior": "auto",
+    "footPosition": "relative"
+  },
+  "beforeAfter": {
+    "desktop_lineup_full": {
+      "before": {
+        "mae": 12.96,
+        "ssimPct": 36.69,
+        "histPct": 59.07
+      },
+      "after": {
+        "mae": 13.31,
+        "ssimPct": 36.26,
+        "histPct": 59.19
+      }
+    },
+    "desktop_timetable_init": {
+      "before": {
+        "mae": 22.0,
+        "ssimPct": 70.11,
+        "histPct": 81.82
+      },
+      "after": {
+        "mae": 18.99,
+        "ssimPct": 70.51,
+        "histPct": 83.1
+      }
+    },
+    "desktop_spread_mid": {
+      "before": {
+        "mae": 16.27,
+        "ssimPct": 64.31,
+        "histPct": 83.15
+      },
+      "after": {
+        "mae": 17.87,
+        "ssimPct": 62.62,
+        "histPct": 83.28
+      }
+    },
+    "desktop_hall_init": {
+      "before": {
+        "mae": 12.11,
+        "ssimPct": 30.25,
+        "histPct": 59.48
+      },
+      "after": {
+        "mae": 12.31,
+        "ssimPct": 30.78,
+        "histPct": 60.05
+      }
+    },
+    "desktop_tickets_init": {
+      "before": {
+        "mae": 19.68,
+        "ssimPct": 70.89,
+        "histPct": 93.9
+      },
+      "after": {
+        "mae": 35.29,
+        "ssimPct": 51.22,
+        "histPct": 56.39
+      }
+    },
+    "desktop_faq_init": {
+      "before": {
+        "mae": 36.11,
+        "ssimPct": 55.55,
+        "histPct": 76.2
+      },
+      "after": {
+        "mae": 36.67,
+        "ssimPct": 54.96,
+        "histPct": 75.51
+      }
+    },
+    "desktop_turn_open_tp56_clean": {
+      "before": {
+        "mae": 20.0,
+        "ssimPct": 43.25,
+        "histPct": 63.03
+      },
+      "after": {
+        "mae": 20.31,
+        "ssimPct": 43.11,
+        "histPct": 63.01
+      }
+    }
+  }
+}
