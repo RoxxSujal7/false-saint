@@ -1,0 +1,51 @@
+{
+  "A_01b6039": {
+    "variant": "A",
+    "categoriesRequested": "devtools.timeline,disabled-by-default-devtools.timeline,devtools.timeline.stack,disabled-by-default-devtools.timeline.stack,v8.execute,blink.user_timing,gpu",
+    "totalEvents": 95249,
+    "bufferMaxPercentFull": 0.0,
+    "validityGate": "verified_present",
+    "layout": {
+      "totalEvents": 317,
+      "withJsStack": 311,
+      "topStacks": {
+        "Bt @ index-CGaBJjFd.js:4005": 305,
+        "zt @ index-CGaBJjFd.js:4005": 6
+      }
+    },
+    "updateLayoutTree": {
+      "totalEvents": 626,
+      "withJsStack": 614,
+      "topStacks": {
+        "Bt @ index-CGaBJjFd.js:4005": 305,
+        "zt @ index-CGaBJjFd.js:4005": 192,
+        "Rg @ index-CGaBJjFd.js:3982": 69,
+        "On @ index-CGaBJjFd.js:4005": 48
+      }
+    }
+  },
+  "B_0df164f": {
+    "variant": "B",
+    "categoriesRequested": "devtools.timeline,disabled-by-default-devtools.timeline,devtools.timeline.stack,disabled-by-default-devtools.timeline.stack,v8.execute,blink.user_timing,gpu",
+    "totalEvents": 94764,
+    "bufferMaxPercentFull": 0.0,
+    "validityGate": "verified_present",
+    "layout": {
+      "totalEvents": 323,
+      "withJsStack": 316,
+      "topStacks": {
+        "Ke @ index-CVH11HWr.js:4005": 310,
+        "he @ index-CVH11HWr.js:4005": 6
+      }
+    },
+    "updateLayoutTree": {
+      "totalEvents": 538,
+      "withJsStack": 526,
+      "topStacks": {
+        "Ke @ index-CVH11HWr.js:4005": 310,
+        "step @ :6": 210,
+        "he @ index-CVH11HWr.js:4005": 6
+      }
+    }
+  }
+}

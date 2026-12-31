@@ -1,0 +1,153 @@
+{
+  "url": "http://127.0.0.1:4175/",
+  "bundle": [
+    "http://127.0.0.1:4175/assets/index-U554Rbtx.js"
+  ],
+  "errors": {
+    "console": [],
+    "page": [],
+    "net": []
+  },
+  "initialCanvasCount": 6,
+  "afterCanvasCount": 8,
+  "loadedFonts": 8,
+  "scrollHeight": 21161,
+  "sectionHeights1916x1046": {
+    "hero": 1046,
+    "creed": 2510,
+    "lineup": 1614,
+    "nights2": 1086,
+    "turn": 3347,
+    "spread": 2910,
+    "stage": 3661,
+    "hall": 3389,
+    "tickets": 1211,
+    "faq": 310,
+    "foot": 1046,
+    "stageDwell": 2615
+  },
+  "gpuIdle": {
+    "turn": {
+      "frames": 121,
+      "fps": 80.3,
+      "avgMs": 12.45,
+      "p50Ms": 13.8,
+      "p95Ms": 20.9
+    },
+    "footer": {
+      "frames": 116,
+      "fps": 77.3,
+      "avgMs": 12.93,
+      "p50Ms": 13.8,
+      "p95Ms": 21
+    }
+  },
+  "fiveCycleHeap": [
+    {
+      "cycle": 1,
+      "usedMB": 15.34
+    },
+    {
+      "cycle": 2,
+      "usedMB": 17.94
+    },
+    {
+      "cycle": 3,
+      "usedMB": 14.88
+    },
+    {
+      "cycle": 4,
+      "usedMB": 17.38
+    },
+    {
+      "cycle": 5,
+      "usedMB": 20.12
+    }
+  ],
+  "viewports": [
+    {
+      "sw": 1920,
+      "iw": 1920,
+      "overflowX": false,
+      "vp": "1920x1080"
+    },
+    {
+      "sw": 1916,
+      "iw": 1916,
+      "overflowX": false,
+      "vp": "1916x1046"
+    },
+    {
+      "sw": 1440,
+      "iw": 1440,
+      "overflowX": false,
+      "vp": "1440x900"
+    },
+    {
+      "sw": 1280,
+      "iw": 1280,
+      "overflowX": false,
+      "vp": "1280x720"
+    },
+    {
+      "sw": 1024,
+      "iw": 1024,
+      "overflowX": false,
+      "vp": "1024x768"
+    },
+    {
+      "sw": 768,
+      "iw": 768,
+      "overflowX": false,
+      "vp": "768x1024"
+    },
+    {
+      "sw": 430,
+      "iw": 430,
+      "overflowX": false,
+      "vp": "430x932"
+    },
+    {
+      "sw": 390,
+      "iw": 390,
+      "overflowX": false,
+      "vp": "390x844"
+    },
+    {
+      "sw": 360,
+      "iw": 360,
+      "overflowX": false,
+      "vp": "360x800"
+    }
+  ],
+  "keyboard": {
+    "menuEscapeFocus": "mnb",
+    "faqExpanded": "true",
+    "smkPressed": "true",
+    "smrFilter": "none"
+  },
+  "reducedMotion": {
+    "matches": true,
+    "scrollBehavior": "auto",
+    "footPosition": "relative"
+  },
+  "axe": {
+    "ran": false,
+    "nonContrastViolations": []
+  },
+  "screenshots": [
+    "p811_after_gate.png",
+    "p811_after_hero.png",
+    "p811_after_turn_tp56.png",
+    "p811_after_spread.png",
+    "p811_after_stage_sp35.png",
+    "p811_after_hall.png",
+    "p811_after_footer.png",
+    "p811_after_footer_390x844.png"
+  ],
+  "sndButton": {
+    "text": "Sound off",
+    "ariaLabel": null,
+    "ariaPressed": "false"
+  }
+}

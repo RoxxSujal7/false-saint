@@ -1,0 +1,71 @@
+[
+  {
+    "case": "0->2_forward",
+    "before": {
+      "ry": "0px",
+      "rh": "229px",
+      "offsetTop": 0,
+      "offsetHeight": 229
+    },
+    "mid": {
+      "ry": "234px",
+      "rh": "179px"
+    },
+    "after": {
+      "hiddenAfter": false,
+      "ry": "184px",
+      "rh": "229px",
+      "realTop": 184,
+      "realHeight": 229,
+      "diffTopPx": 0,
+      "diffHeightPx": 0
+    },
+    "REPRODUCED": false
+  },
+  {
+    "case": "2->0_reverse",
+    "before": {
+      "ry": "0px",
+      "rh": "229px",
+      "offsetTop": 0,
+      "offsetHeight": 229
+    },
+    "mid": {
+      "ry": "0px",
+      "rh": "229px"
+    },
+    "after": {
+      "hiddenAfter": false,
+      "ry": "0px",
+      "rh": "229px",
+      "realTop": 0,
+      "realHeight": 229,
+      "diffTopPx": 0,
+      "diffHeightPx": 0
+    },
+    "REPRODUCED": false
+  },
+  {
+    "case": "0->3_jump",
+    "before": {
+      "ry": "0px",
+      "rh": "229px",
+      "offsetTop": 0,
+      "offsetHeight": 229
+    },
+    "mid": {
+      "ry": "346px",
+      "rh": "158px"
+    },
+    "after": {
+      "hiddenAfter": false,
+      "ry": "276px",
+      "rh": "229px",
+      "realTop": 276,
+      "realHeight": 229,
+      "diffTopPx": 0,
+      "diffHeightPx": 0
+    },
+    "REPRODUCED": false
+  }
+]

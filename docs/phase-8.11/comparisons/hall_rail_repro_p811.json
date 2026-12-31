@@ -1,0 +1,80 @@
+[
+  {
+    "case": "0->2_forward",
+    "hiddenDuringBg": false,
+    "before": {
+      "ry": "0px",
+      "rh": "229px",
+      "offsetTop": 0,
+      "offsetHeight": 229
+    },
+    "midTransition": {
+      "ry": "199px",
+      "rh": "213px",
+      "offsetTop": 199,
+      "offsetHeight": 213
+    },
+    "afterReturn": {
+      "hiddenAfter": false,
+      "ry": "184px",
+      "rh": "229px",
+      "realTop": 184,
+      "realHeight": 229,
+      "diffTopPx": 0,
+      "diffHeightPx": 0
+    },
+    "reproducedDriftGt1Px": false
+  },
+  {
+    "case": "2->0_reverse",
+    "hiddenDuringBg": false,
+    "before": {
+      "ry": "0px",
+      "rh": "229px",
+      "offsetTop": 0,
+      "offsetHeight": 229
+    },
+    "midTransition": {
+      "ry": "0px",
+      "rh": "229px",
+      "offsetTop": 0,
+      "offsetHeight": 229
+    },
+    "afterReturn": {
+      "hiddenAfter": false,
+      "ry": "0px",
+      "rh": "229px",
+      "realTop": 0,
+      "realHeight": 229,
+      "diffTopPx": 0,
+      "diffHeightPx": 0
+    },
+    "reproducedDriftGt1Px": false
+  },
+  {
+    "case": "0->3_jump",
+    "hiddenDuringBg": false,
+    "before": {
+      "ry": "0px",
+      "rh": "229px",
+      "offsetTop": 0,
+      "offsetHeight": 229
+    },
+    "midTransition": {
+      "ry": "346px",
+      "rh": "158px",
+      "offsetTop": 346,
+      "offsetHeight": 158
+    },
+    "afterReturn": {
+      "hiddenAfter": false,
+      "ry": "276px",
+      "rh": "229px",
+      "realTop": 276,
+      "realHeight": 229,
+      "diffTopPx": 0,
+      "diffHeightPx": 0
+    },
+    "reproducedDriftGt1Px": false
+  }
+]

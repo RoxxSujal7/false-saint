@@ -1,0 +1,2742 @@
+{
+  "chromeExe": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "chromeArgs": [
+    "--use-gl=angle",
+    "--use-angle=d3d11",
+    "--ignore-gpu-blocklist",
+    "--disable-gpu-vsync",
+    "--disable-field-trial-config"
+  ],
+  "verifiedRefreshHz": 144,
+  "vsyncMs": 6.9444,
+  "stackTracingEnabled": false,
+  "shamTrials": [
+    {
+      "trial": "SHAM_A1",
+      "variant": "A_sham",
+      "idx": 1,
+      "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "ramFreePreMB": 736.4,
+      "ramFreePostMB": 575.8,
+      "canvasCount": 8,
+      "consoleErrors": [],
+      "scenarios": {
+        "B_slow_deliberate": {
+          "scenario": "B_slow_deliberate",
+          "frames": 404,
+          "actualDurMs": 3801.8,
+          "distPx": 11064,
+          "p50Ms": 7.0,
+          "p75Ms": 7.1,
+          "p95Ms": 20.6,
+          "p99Ms": 27.8,
+          "meanMs": 9.42,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 187,
+              "pct": 46.29
+            },
+            "2x_[6.94,13.89)": {
+              "count": 168,
+              "pct": 41.58
+            },
+            "3x_[13.89,20.83)": {
+              "count": 34,
+              "pct": 8.42
+            },
+            "4x_[20.83,27.78)": {
+              "count": 9,
+              "pct": 2.23
+            },
+            "5x+_[27.78,inf)": {
+              "count": 6,
+              "pct": 1.49
+            }
+          },
+          "missed144HzPct": 53.71,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1360.45,
+            "FireAnimationFrame": 748.44,
+            "Layout": 95.11,
+            "UpdateLayoutTree": 410.91,
+            "Paint": 254.42,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 760.12,
+            "UpdateLayoutTree": 410.91,
+            "PrePaint": 182.88,
+            "Paint": 176.51,
+            "Layout": 95.11,
+            "EventDispatch": 19.49
+          },
+          "counts": {
+            "Layout": 416,
+            "UpdateLayoutTree": 800,
+            "Paint": 1235,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.03,
+            "stylesPerFrame": 1.98,
+            "layoutsPer1000px": 37.6,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.253
+          }
+        },
+        "D_reverse": {
+          "scenario": "D_reverse",
+          "frames": 498,
+          "actualDurMs": 4422.8,
+          "distPx": 20115,
+          "p50Ms": 7.0,
+          "p75Ms": 7.1,
+          "p95Ms": 20.6,
+          "p99Ms": 21.39,
+          "meanMs": 8.88,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 208,
+              "pct": 41.77
+            },
+            "2x_[6.94,13.89)": {
+              "count": 212,
+              "pct": 42.57
+            },
+            "3x_[13.89,20.83)": {
+              "count": 66,
+              "pct": 13.25
+            },
+            "4x_[20.83,27.78)": {
+              "count": 9,
+              "pct": 1.81
+            },
+            "5x+_[27.78,inf)": {
+              "count": 3,
+              "pct": 0.6
+            }
+          },
+          "missed144HzPct": 58.23,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1839.41,
+            "FireAnimationFrame": 870.5,
+            "Layout": 196.92,
+            "UpdateLayoutTree": 641.47,
+            "Paint": 303.1,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 848.78,
+            "UpdateLayoutTree": 641.47,
+            "PrePaint": 270.12,
+            "Paint": 238.51,
+            "Layout": 196.92,
+            "EventDispatch": 25.74,
+            "MinorGC": 7.09,
+            "MajorGC": 5.27
+          },
+          "counts": {
+            "Layout": 519,
+            "UpdateLayoutTree": 1049,
+            "Paint": 1265,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.042,
+            "stylesPerFrame": 2.106,
+            "layoutsPer1000px": 25.8,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.684
+          }
+        }
+      }
+    },
+    {
+      "trial": "SHAM_A2",
+      "variant": "A_sham",
+      "idx": 2,
+      "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "ramFreePreMB": 1246.3,
+      "ramFreePostMB": 1102.6,
+      "canvasCount": 8,
+      "consoleErrors": [],
+      "scenarios": {
+        "B_slow_deliberate": {
+          "scenario": "B_slow_deliberate",
+          "frames": 368,
+          "actualDurMs": 3809.2,
+          "distPx": 11064,
+          "p50Ms": 7.0,
+          "p75Ms": 13.9,
+          "p95Ms": 20.8,
+          "p99Ms": 30.14,
+          "meanMs": 10.34,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 127,
+              "pct": 34.51
+            },
+            "2x_[6.94,13.89)": {
+              "count": 146,
+              "pct": 39.67
+            },
+            "3x_[13.89,20.83)": {
+              "count": 78,
+              "pct": 21.2
+            },
+            "4x_[20.83,27.78)": {
+              "count": 10,
+              "pct": 2.72
+            },
+            "5x+_[27.78,inf)": {
+              "count": 7,
+              "pct": 1.9
+            }
+          },
+          "missed144HzPct": 65.49,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1563.53,
+            "FireAnimationFrame": 801.59,
+            "Layout": 121.03,
+            "UpdateLayoutTree": 511.2,
+            "Paint": 306.89,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 815.38,
+            "UpdateLayoutTree": 511.2,
+            "PrePaint": 228.04,
+            "Paint": 215.14,
+            "Layout": 121.03,
+            "EventDispatch": 23.93
+          },
+          "counts": {
+            "Layout": 380,
+            "UpdateLayoutTree": 758,
+            "Paint": 1129,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.033,
+            "stylesPerFrame": 2.06,
+            "layoutsPer1000px": 34.35,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.718
+          }
+        },
+        "D_reverse": {
+          "scenario": "D_reverse",
+          "frames": 506,
+          "actualDurMs": 4405.0,
+          "distPx": 20115,
+          "p50Ms": 7.0,
+          "p75Ms": 7.1,
+          "p95Ms": 14.0,
+          "p99Ms": 27.69,
+          "meanMs": 8.7,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 210,
+              "pct": 41.5
+            },
+            "2x_[6.94,13.89)": {
+              "count": 228,
+              "pct": 45.06
+            },
+            "3x_[13.89,20.83)": {
+              "count": 57,
+              "pct": 11.26
+            },
+            "4x_[20.83,27.78)": {
+              "count": 8,
+              "pct": 1.58
+            },
+            "5x+_[27.78,inf)": {
+              "count": 3,
+              "pct": 0.59
+            }
+          },
+          "missed144HzPct": 58.5,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1830.19,
+            "FireAnimationFrame": 879.11,
+            "Layout": 190.51,
+            "UpdateLayoutTree": 620.83,
+            "Paint": 291.47,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 861.53,
+            "UpdateLayoutTree": 620.83,
+            "PrePaint": 264.55,
+            "Paint": 229.08,
+            "Layout": 190.51,
+            "EventDispatch": 25.09,
+            "MajorGC": 8.28,
+            "MinorGC": 5.43
+          },
+          "counts": {
+            "Layout": 527,
+            "UpdateLayoutTree": 1033,
+            "Paint": 1360,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.042,
+            "stylesPerFrame": 2.042,
+            "layoutsPer1000px": 26.2,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.603
+          }
+        }
+      }
+    },
+    {
+      "trial": "SHAM_A3",
+      "variant": "A_sham",
+      "idx": 3,
+      "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "ramFreePreMB": 1773.3,
+      "ramFreePostMB": 912.2,
+      "canvasCount": 8,
+      "consoleErrors": [],
+      "scenarios": {
+        "B_slow_deliberate": {
+          "scenario": "B_slow_deliberate",
+          "frames": 435,
+          "actualDurMs": 3807.3,
+          "distPx": 11064,
+          "p50Ms": 7.0,
+          "p75Ms": 7.1,
+          "p95Ms": 14.0,
+          "p99Ms": 20.97,
+          "meanMs": 8.76,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 177,
+              "pct": 40.69
+            },
+            "2x_[6.94,13.89)": {
+              "count": 192,
+              "pct": 44.14
+            },
+            "3x_[13.89,20.83)": {
+              "count": 59,
+              "pct": 13.56
+            },
+            "4x_[20.83,27.78)": {
+              "count": 3,
+              "pct": 0.69
+            },
+            "5x+_[27.78,inf)": {
+              "count": 4,
+              "pct": 0.92
+            }
+          },
+          "missed144HzPct": 59.31,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1543.22,
+            "FireAnimationFrame": 778.95,
+            "Layout": 116.13,
+            "UpdateLayoutTree": 518.41,
+            "Paint": 297.54,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 788.4,
+            "UpdateLayoutTree": 518.41,
+            "PrePaint": 227.03,
+            "Paint": 212.03,
+            "Layout": 116.13,
+            "EventDispatch": 23.1,
+            "MajorGC": 8.4
+          },
+          "counts": {
+            "Layout": 446,
+            "UpdateLayoutTree": 873,
+            "Paint": 1338,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.025,
+            "stylesPerFrame": 2.007,
+            "layoutsPer1000px": 40.31,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.459
+          }
+        },
+        "D_reverse": {
+          "scenario": "D_reverse",
+          "frames": 555,
+          "actualDurMs": 4405.1,
+          "distPx": 20115,
+          "p50Ms": 7.0,
+          "p75Ms": 7.0,
+          "p95Ms": 14.0,
+          "p99Ms": 20.75,
+          "meanMs": 7.93,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 258,
+              "pct": 46.49
+            },
+            "2x_[6.94,13.89)": {
+              "count": 248,
+              "pct": 44.68
+            },
+            "3x_[13.89,20.83)": {
+              "count": 46,
+              "pct": 8.29
+            },
+            "4x_[20.83,27.78)": {
+              "count": 3,
+              "pct": 0.54
+            },
+            "5x+_[27.78,inf)": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "missed144HzPct": 53.51,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1771.0,
+            "FireAnimationFrame": 825.69,
+            "Layout": 195.3,
+            "UpdateLayoutTree": 601.15,
+            "Paint": 286.77,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 820.93,
+            "UpdateLayoutTree": 601.15,
+            "PrePaint": 256.73,
+            "Paint": 227.7,
+            "Layout": 195.31,
+            "EventDispatch": 25.72,
+            "MajorGC": 6.98,
+            "MinorGC": 1.37
+          },
+          "counts": {
+            "Layout": 574,
+            "UpdateLayoutTree": 1126,
+            "Paint": 1441,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.034,
+            "stylesPerFrame": 2.029,
+            "layoutsPer1000px": 28.54,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.435
+          }
+        }
+      }
+    },
+    {
+      "trial": "SHAM_A4",
+      "variant": "A_sham",
+      "idx": 4,
+      "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "ramFreePreMB": 1569.1,
+      "ramFreePostMB": 938.4,
+      "canvasCount": 8,
+      "consoleErrors": [],
+      "scenarios": {
+        "B_slow_deliberate": {
+          "scenario": "B_slow_deliberate",
+          "frames": 484,
+          "actualDurMs": 3806,
+          "distPx": 11064,
+          "p50Ms": 7.0,
+          "p75Ms": 7.0,
+          "p95Ms": 13.9,
+          "p99Ms": 20.72,
+          "meanMs": 7.86,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 232,
+              "pct": 47.93
+            },
+            "2x_[6.94,13.89)": {
+              "count": 210,
+              "pct": 43.39
+            },
+            "3x_[13.89,20.83)": {
+              "count": 38,
+              "pct": 7.85
+            },
+            "4x_[20.83,27.78)": {
+              "count": 4,
+              "pct": 0.83
+            },
+            "5x+_[27.78,inf)": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "missed144HzPct": 52.07,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1492.48,
+            "FireAnimationFrame": 721.55,
+            "Layout": 119.54,
+            "UpdateLayoutTree": 510.12,
+            "Paint": 295.55,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 733.77,
+            "UpdateLayoutTree": 510.12,
+            "PrePaint": 228.3,
+            "Paint": 211.78,
+            "Layout": 119.54,
+            "EventDispatch": 22.66,
+            "MajorGC": 5.49
+          },
+          "counts": {
+            "Layout": 495,
+            "UpdateLayoutTree": 1018,
+            "Paint": 1516,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.023,
+            "stylesPerFrame": 2.103,
+            "layoutsPer1000px": 44.74,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.301
+          }
+        },
+        "D_reverse": {
+          "scenario": "D_reverse",
+          "frames": 556,
+          "actualDurMs": 4404.0,
+          "distPx": 20115,
+          "p50Ms": 7.0,
+          "p75Ms": 7.0,
+          "p95Ms": 13.9,
+          "p99Ms": 20.65,
+          "meanMs": 7.92,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 261,
+              "pct": 46.94
+            },
+            "2x_[6.94,13.89)": {
+              "count": 245,
+              "pct": 44.06
+            },
+            "3x_[13.89,20.83)": {
+              "count": 47,
+              "pct": 8.45
+            },
+            "4x_[20.83,27.78)": {
+              "count": 3,
+              "pct": 0.54
+            },
+            "5x+_[27.78,inf)": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "missed144HzPct": 53.06,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1725.98,
+            "FireAnimationFrame": 821.98,
+            "Layout": 182.83,
+            "UpdateLayoutTree": 590.51,
+            "Paint": 281.27,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 807.78,
+            "UpdateLayoutTree": 590.51,
+            "PrePaint": 252.92,
+            "Paint": 223.4,
+            "Layout": 182.83,
+            "EventDispatch": 24.29,
+            "MajorGC": 4.74,
+            "MinorGC": 3.19
+          },
+          "counts": {
+            "Layout": 576,
+            "UpdateLayoutTree": 1138,
+            "Paint": 1459,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.036,
+            "stylesPerFrame": 2.047,
+            "layoutsPer1000px": 28.64,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.391
+          }
+        }
+      }
+    }
+  ],
+  "pairedTrials": [
+    {
+      "trial": "T01_A",
+      "variant": "A",
+      "idx": 1,
+      "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "ramFreePreMB": 1611.1,
+      "ramFreePostMB": 907.9,
+      "canvasCount": 8,
+      "consoleErrors": [],
+      "scenarios": {
+        "B_slow_deliberate": {
+          "scenario": "B_slow_deliberate",
+          "frames": 448,
+          "actualDurMs": 3800.9,
+          "distPx": 11064,
+          "p50Ms": 7.0,
+          "p75Ms": 7.1,
+          "p95Ms": 14.0,
+          "p99Ms": 20.8,
+          "meanMs": 8.48,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 184,
+              "pct": 41.07
+            },
+            "2x_[6.94,13.89)": {
+              "count": 202,
+              "pct": 45.09
+            },
+            "3x_[13.89,20.83)": {
+              "count": 60,
+              "pct": 13.39
+            },
+            "4x_[20.83,27.78)": {
+              "count": 2,
+              "pct": 0.45
+            },
+            "5x+_[27.78,inf)": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "missed144HzPct": 58.93,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1566.79,
+            "FireAnimationFrame": 772.76,
+            "Layout": 119.76,
+            "UpdateLayoutTree": 530.37,
+            "Paint": 307.13,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 787.1,
+            "UpdateLayoutTree": 530.37,
+            "PrePaint": 235.78,
+            "Paint": 218.48,
+            "Layout": 119.76,
+            "EventDispatch": 24.71,
+            "MajorGC": 5.93
+          },
+          "counts": {
+            "Layout": 459,
+            "UpdateLayoutTree": 946,
+            "Paint": 1417,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.025,
+            "stylesPerFrame": 2.112,
+            "layoutsPer1000px": 41.49,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.451
+          }
+        },
+        "D_reverse": {
+          "scenario": "D_reverse",
+          "frames": 586,
+          "actualDurMs": 4413.1,
+          "distPx": 20115,
+          "p50Ms": 7.0,
+          "p75Ms": 7.0,
+          "p95Ms": 13.88,
+          "p99Ms": 14.0,
+          "meanMs": 7.53,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 292,
+              "pct": 49.83
+            },
+            "2x_[6.94,13.89)": {
+              "count": 264,
+              "pct": 45.05
+            },
+            "3x_[13.89,20.83)": {
+              "count": 27,
+              "pct": 4.61
+            },
+            "4x_[20.83,27.78)": {
+              "count": 3,
+              "pct": 0.51
+            },
+            "5x+_[27.78,inf)": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "missed144HzPct": 50.17,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1774.59,
+            "FireAnimationFrame": 831.07,
+            "Layout": 192.49,
+            "UpdateLayoutTree": 614.55,
+            "Paint": 291.55,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 818.46,
+            "UpdateLayoutTree": 614.55,
+            "PrePaint": 256.67,
+            "Paint": 231.7,
+            "Layout": 192.5,
+            "EventDispatch": 26.29,
+            "MajorGC": 6.59,
+            "MinorGC": 2.08
+          },
+          "counts": {
+            "Layout": 605,
+            "UpdateLayoutTree": 1164,
+            "Paint": 1514,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.032,
+            "stylesPerFrame": 1.986,
+            "layoutsPer1000px": 30.08,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.377
+          }
+        }
+      }
+    },
+    {
+      "trial": "T02_B",
+      "variant": "B",
+      "idx": 2,
+      "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "ramFreePreMB": 1568.5,
+      "ramFreePostMB": 649.6,
+      "canvasCount": 8,
+      "consoleErrors": [],
+      "scenarios": {
+        "B_slow_deliberate": {
+          "scenario": "B_slow_deliberate",
+          "frames": 488,
+          "actualDurMs": 3800.4,
+          "distPx": 11064,
+          "p50Ms": 7.0,
+          "p75Ms": 7.0,
+          "p95Ms": 13.9,
+          "p99Ms": 20.7,
+          "meanMs": 7.78,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 227,
+              "pct": 46.52
+            },
+            "2x_[6.94,13.89)": {
+              "count": 224,
+              "pct": 45.9
+            },
+            "3x_[13.89,20.83)": {
+              "count": 35,
+              "pct": 7.17
+            },
+            "4x_[20.83,27.78)": {
+              "count": 2,
+              "pct": 0.41
+            },
+            "5x+_[27.78,inf)": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "missed144HzPct": 53.48,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1406.23,
+            "FireAnimationFrame": 645.07,
+            "Layout": 119.46,
+            "UpdateLayoutTree": 507.96,
+            "Paint": 298.37,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 651.59,
+            "UpdateLayoutTree": 507.96,
+            "PrePaint": 229.22,
+            "Paint": 212.89,
+            "Layout": 119.46,
+            "EventDispatch": 22.11
+          },
+          "counts": {
+            "Layout": 499,
+            "UpdateLayoutTree": 829,
+            "Paint": 1536,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.023,
+            "stylesPerFrame": 1.699,
+            "layoutsPer1000px": 45.1,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.286
+          }
+        },
+        "D_reverse": {
+          "scenario": "D_reverse",
+          "frames": 487,
+          "actualDurMs": 4406.8,
+          "distPx": 20115,
+          "p50Ms": 7.0,
+          "p75Ms": 7.2,
+          "p95Ms": 14.1,
+          "p99Ms": 27.71,
+          "meanMs": 9.04,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 198,
+              "pct": 40.66
+            },
+            "2x_[6.94,13.89)": {
+              "count": 206,
+              "pct": 42.3
+            },
+            "3x_[13.89,20.83)": {
+              "count": 70,
+              "pct": 14.37
+            },
+            "4x_[20.83,27.78)": {
+              "count": 8,
+              "pct": 1.64
+            },
+            "5x+_[27.78,inf)": {
+              "count": 5,
+              "pct": 1.03
+            }
+          },
+          "missed144HzPct": 59.34,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1802.78,
+            "FireAnimationFrame": 828.36,
+            "Layout": 181.42,
+            "UpdateLayoutTree": 654.98,
+            "Paint": 304.76,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 797.64,
+            "UpdateLayoutTree": 654.98,
+            "PrePaint": 278.92,
+            "Paint": 238.37,
+            "Layout": 181.42,
+            "EventDispatch": 27.09,
+            "MajorGC": 12.51,
+            "MinorGC": 5.62
+          },
+          "counts": {
+            "Layout": 509,
+            "UpdateLayoutTree": 836,
+            "Paint": 1218,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.045,
+            "stylesPerFrame": 1.717,
+            "layoutsPer1000px": 25.3,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.717
+          }
+        }
+      }
+    },
+    {
+      "trial": "T03_B",
+      "variant": "B",
+      "idx": 3,
+      "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "ramFreePreMB": 1326.0,
+      "ramFreePostMB": 532.3,
+      "canvasCount": 8,
+      "consoleErrors": [],
+      "scenarios": {
+        "B_slow_deliberate": {
+          "scenario": "B_slow_deliberate",
+          "frames": 492,
+          "actualDurMs": 3800.9,
+          "distPx": 11064,
+          "p50Ms": 7.0,
+          "p75Ms": 7.0,
+          "p95Ms": 13.9,
+          "p99Ms": 14.0,
+          "meanMs": 7.73,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 235,
+              "pct": 47.76
+            },
+            "2x_[6.94,13.89)": {
+              "count": 222,
+              "pct": 45.12
+            },
+            "3x_[13.89,20.83)": {
+              "count": 35,
+              "pct": 7.11
+            },
+            "4x_[20.83,27.78)": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "5x+_[27.78,inf)": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "missed144HzPct": 52.24,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1444.14,
+            "FireAnimationFrame": 669.06,
+            "Layout": 119.12,
+            "UpdateLayoutTree": 517.37,
+            "Paint": 294.46,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 681.62,
+            "UpdateLayoutTree": 517.37,
+            "PrePaint": 230.27,
+            "Paint": 208.88,
+            "Layout": 119.11,
+            "EventDispatch": 22.62,
+            "MajorGC": 7.31
+          },
+          "counts": {
+            "Layout": 503,
+            "UpdateLayoutTree": 843,
+            "Paint": 1546,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.022,
+            "stylesPerFrame": 1.713,
+            "layoutsPer1000px": 45.46,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.294
+          }
+        },
+        "D_reverse": {
+          "scenario": "D_reverse",
+          "frames": 555,
+          "actualDurMs": 4411.0,
+          "distPx": 20115,
+          "p50Ms": 7.0,
+          "p75Ms": 7.0,
+          "p95Ms": 13.9,
+          "p99Ms": 14.09,
+          "meanMs": 7.95,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 245,
+              "pct": 44.14
+            },
+            "2x_[6.94,13.89)": {
+              "count": 264,
+              "pct": 47.57
+            },
+            "3x_[13.89,20.83)": {
+              "count": 44,
+              "pct": 7.93
+            },
+            "4x_[20.83,27.78)": {
+              "count": 1,
+              "pct": 0.18
+            },
+            "5x+_[27.78,inf)": {
+              "count": 1,
+              "pct": 0.18
+            }
+          },
+          "missed144HzPct": 55.86,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1790.34,
+            "FireAnimationFrame": 780.46,
+            "Layout": 195.99,
+            "UpdateLayoutTree": 648.02,
+            "Paint": 294.55,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 782.43,
+            "UpdateLayoutTree": 648.02,
+            "PrePaint": 280.15,
+            "Paint": 234.57,
+            "Layout": 195.99,
+            "EventDispatch": 26.75,
+            "MajorGC": 7.13,
+            "MinorGC": 2.7
+          },
+          "counts": {
+            "Layout": 578,
+            "UpdateLayoutTree": 959,
+            "Paint": 1437,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.041,
+            "stylesPerFrame": 1.728,
+            "layoutsPer1000px": 28.73,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.521
+          }
+        }
+      }
+    },
+    {
+      "trial": "T04_A",
+      "variant": "A",
+      "idx": 4,
+      "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "ramFreePreMB": 1128.0,
+      "ramFreePostMB": 746.4,
+      "canvasCount": 8,
+      "consoleErrors": [],
+      "scenarios": {
+        "B_slow_deliberate": {
+          "scenario": "B_slow_deliberate",
+          "frames": 491,
+          "actualDurMs": 3803.9,
+          "distPx": 11064,
+          "p50Ms": 7.0,
+          "p75Ms": 7.0,
+          "p95Ms": 13.9,
+          "p99Ms": 14.01,
+          "meanMs": 7.74,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 231,
+              "pct": 47.05
+            },
+            "2x_[6.94,13.89)": {
+              "count": 220,
+              "pct": 44.81
+            },
+            "3x_[13.89,20.83)": {
+              "count": 37,
+              "pct": 7.54
+            },
+            "4x_[20.83,27.78)": {
+              "count": 3,
+              "pct": 0.61
+            },
+            "5x+_[27.78,inf)": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "missed144HzPct": 52.95,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1448.1,
+            "FireAnimationFrame": 708.0,
+            "Layout": 115.07,
+            "UpdateLayoutTree": 492.23,
+            "Paint": 272.8,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 719.07,
+            "UpdateLayoutTree": 492.23,
+            "PrePaint": 222.05,
+            "Paint": 195.29,
+            "Layout": 115.07,
+            "EventDispatch": 20.81,
+            "MajorGC": 5.86
+          },
+          "counts": {
+            "Layout": 503,
+            "UpdateLayoutTree": 1043,
+            "Paint": 1509,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.024,
+            "stylesPerFrame": 2.124,
+            "layoutsPer1000px": 45.46,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.237
+          }
+        },
+        "D_reverse": {
+          "scenario": "D_reverse",
+          "frames": 583,
+          "actualDurMs": 4405.1,
+          "distPx": 20115,
+          "p50Ms": 7.0,
+          "p75Ms": 7.0,
+          "p95Ms": 13.8,
+          "p99Ms": 14.05,
+          "meanMs": 7.55,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 284,
+              "pct": 48.71
+            },
+            "2x_[6.94,13.89)": {
+              "count": 270,
+              "pct": 46.31
+            },
+            "3x_[13.89,20.83)": {
+              "count": 26,
+              "pct": 4.46
+            },
+            "4x_[20.83,27.78)": {
+              "count": 3,
+              "pct": 0.51
+            },
+            "5x+_[27.78,inf)": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "missed144HzPct": 51.29,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1753.28,
+            "FireAnimationFrame": 821.89,
+            "Layout": 180.98,
+            "UpdateLayoutTree": 609.51,
+            "Paint": 278.84,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 806.59,
+            "UpdateLayoutTree": 609.51,
+            "PrePaint": 257.99,
+            "Paint": 220.81,
+            "Layout": 180.98,
+            "EventDispatch": 24.79,
+            "MajorGC": 4.51,
+            "MinorGC": 3.56
+          },
+          "counts": {
+            "Layout": 603,
+            "UpdateLayoutTree": 1178,
+            "Paint": 1507,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.034,
+            "stylesPerFrame": 2.021,
+            "layoutsPer1000px": 29.98,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.356
+          }
+        }
+      }
+    },
+    {
+      "trial": "T05_B",
+      "variant": "B",
+      "idx": 5,
+      "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "ramFreePreMB": 1370.3,
+      "ramFreePostMB": 1083.3,
+      "canvasCount": 8,
+      "consoleErrors": [],
+      "scenarios": {
+        "B_slow_deliberate": {
+          "scenario": "B_slow_deliberate",
+          "frames": 422,
+          "actualDurMs": 3813.7,
+          "distPx": 11064,
+          "p50Ms": 7.0,
+          "p75Ms": 13.7,
+          "p95Ms": 14.1,
+          "p99Ms": 20.9,
+          "meanMs": 9.03,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 169,
+              "pct": 40.05
+            },
+            "2x_[6.94,13.89)": {
+              "count": 175,
+              "pct": 41.47
+            },
+            "3x_[13.89,20.83)": {
+              "count": 69,
+              "pct": 16.35
+            },
+            "4x_[20.83,27.78)": {
+              "count": 8,
+              "pct": 1.9
+            },
+            "5x+_[27.78,inf)": {
+              "count": 1,
+              "pct": 0.24
+            }
+          },
+          "missed144HzPct": 59.95,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1461.29,
+            "FireAnimationFrame": 686.57,
+            "Layout": 124.27,
+            "UpdateLayoutTree": 521.01,
+            "Paint": 306.49,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 689.53,
+            "UpdateLayoutTree": 521.01,
+            "PrePaint": 230.79,
+            "Paint": 217.43,
+            "Layout": 124.27,
+            "EventDispatch": 21.9
+          },
+          "counts": {
+            "Layout": 435,
+            "UpdateLayoutTree": 716,
+            "Paint": 1326,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.031,
+            "stylesPerFrame": 1.697,
+            "layoutsPer1000px": 39.32,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.529
+          }
+        },
+        "D_reverse": {
+          "scenario": "D_reverse",
+          "frames": 547,
+          "actualDurMs": 4403.7,
+          "distPx": 20115,
+          "p50Ms": 7.0,
+          "p75Ms": 7.0,
+          "p95Ms": 13.9,
+          "p99Ms": 14.1,
+          "meanMs": 8.05,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 250,
+              "pct": 45.7
+            },
+            "2x_[6.94,13.89)": {
+              "count": 240,
+              "pct": 43.88
+            },
+            "3x_[13.89,20.83)": {
+              "count": 56,
+              "pct": 10.24
+            },
+            "4x_[20.83,27.78)": {
+              "count": 1,
+              "pct": 0.18
+            },
+            "5x+_[27.78,inf)": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "missed144HzPct": 54.3,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1744.96,
+            "FireAnimationFrame": 775.9,
+            "Layout": 180.04,
+            "UpdateLayoutTree": 648.01,
+            "Paint": 299.43,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 759.38,
+            "UpdateLayoutTree": 648.01,
+            "PrePaint": 271.06,
+            "Paint": 238.34,
+            "Layout": 180.04,
+            "EventDispatch": 25.91,
+            "MajorGC": 3.85,
+            "MinorGC": 2.17
+          },
+          "counts": {
+            "Layout": 567,
+            "UpdateLayoutTree": 931,
+            "Paint": 1411,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.037,
+            "stylesPerFrame": 1.702,
+            "layoutsPer1000px": 28.19,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.514
+          }
+        }
+      }
+    },
+    {
+      "trial": "T06_A",
+      "variant": "A",
+      "idx": 6,
+      "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "ramFreePreMB": 1776.3,
+      "ramFreePostMB": 1007.0,
+      "canvasCount": 8,
+      "consoleErrors": [],
+      "scenarios": {
+        "B_slow_deliberate": {
+          "scenario": "B_slow_deliberate",
+          "frames": 495,
+          "actualDurMs": 3810.2,
+          "distPx": 11064,
+          "p50Ms": 7.0,
+          "p75Ms": 7.0,
+          "p95Ms": 13.9,
+          "p99Ms": 14.0,
+          "meanMs": 7.7,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 224,
+              "pct": 45.25
+            },
+            "2x_[6.94,13.89)": {
+              "count": 237,
+              "pct": 47.88
+            },
+            "3x_[13.89,20.83)": {
+              "count": 34,
+              "pct": 6.87
+            },
+            "4x_[20.83,27.78)": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "5x+_[27.78,inf)": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "missed144HzPct": 54.75,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1531.56,
+            "FireAnimationFrame": 740.63,
+            "Layout": 123.29,
+            "UpdateLayoutTree": 526.4,
+            "Paint": 310.51,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 751.0,
+            "UpdateLayoutTree": 526.4,
+            "PrePaint": 235.08,
+            "Paint": 220.12,
+            "Layout": 123.29,
+            "EventDispatch": 22.63
+          },
+          "counts": {
+            "Layout": 506,
+            "UpdateLayoutTree": 1015,
+            "Paint": 1570,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.022,
+            "stylesPerFrame": 2.051,
+            "layoutsPer1000px": 45.73,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.313
+          }
+        },
+        "D_reverse": {
+          "scenario": "D_reverse",
+          "frames": 558,
+          "actualDurMs": 4410.1,
+          "distPx": 20115,
+          "p50Ms": 7.0,
+          "p75Ms": 7.0,
+          "p95Ms": 13.9,
+          "p99Ms": 14.1,
+          "meanMs": 7.9,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 261,
+              "pct": 46.77
+            },
+            "2x_[6.94,13.89)": {
+              "count": 250,
+              "pct": 44.8
+            },
+            "3x_[13.89,20.83)": {
+              "count": 46,
+              "pct": 8.24
+            },
+            "4x_[20.83,27.78)": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "5x+_[27.78,inf)": {
+              "count": 1,
+              "pct": 0.18
+            }
+          },
+          "missed144HzPct": 53.23,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1779.76,
+            "FireAnimationFrame": 843.63,
+            "Layout": 180.0,
+            "UpdateLayoutTree": 628.77,
+            "Paint": 298.72,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 820.57,
+            "UpdateLayoutTree": 628.77,
+            "PrePaint": 262.95,
+            "Paint": 234.43,
+            "Layout": 180.0,
+            "EventDispatch": 24.87,
+            "MajorGC": 4.63,
+            "MinorGC": 1.71
+          },
+          "counts": {
+            "Layout": 580,
+            "UpdateLayoutTree": 1141,
+            "Paint": 1459,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.039,
+            "stylesPerFrame": 2.045,
+            "layoutsPer1000px": 28.83,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.449
+          }
+        }
+      }
+    },
+    {
+      "trial": "T07_A",
+      "variant": "A",
+      "idx": 7,
+      "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "ramFreePreMB": 1730.9,
+      "ramFreePostMB": 1035.0,
+      "canvasCount": 8,
+      "consoleErrors": [],
+      "scenarios": {
+        "B_slow_deliberate": {
+          "scenario": "B_slow_deliberate",
+          "frames": 427,
+          "actualDurMs": 3803.1,
+          "distPx": 11064,
+          "p50Ms": 7.0,
+          "p75Ms": 7.2,
+          "p95Ms": 14.1,
+          "p99Ms": 20.97,
+          "meanMs": 8.91,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 172,
+              "pct": 40.28
+            },
+            "2x_[6.94,13.89)": {
+              "count": 185,
+              "pct": 43.33
+            },
+            "3x_[13.89,20.83)": {
+              "count": 61,
+              "pct": 14.29
+            },
+            "4x_[20.83,27.78)": {
+              "count": 7,
+              "pct": 1.64
+            },
+            "5x+_[27.78,inf)": {
+              "count": 2,
+              "pct": 0.47
+            }
+          },
+          "missed144HzPct": 59.72,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1544.13,
+            "FireAnimationFrame": 784.57,
+            "Layout": 117.6,
+            "UpdateLayoutTree": 516.77,
+            "Paint": 293.16,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 785.54,
+            "UpdateLayoutTree": 516.77,
+            "PrePaint": 234.13,
+            "Paint": 209.93,
+            "Layout": 117.6,
+            "EventDispatch": 22.95,
+            "MajorGC": 7.62
+          },
+          "counts": {
+            "Layout": 440,
+            "UpdateLayoutTree": 933,
+            "Paint": 1290,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.03,
+            "stylesPerFrame": 2.185,
+            "layoutsPer1000px": 39.77,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.486
+          }
+        },
+        "D_reverse": {
+          "scenario": "D_reverse",
+          "frames": 582,
+          "actualDurMs": 4409.8,
+          "distPx": 20115,
+          "p50Ms": 7.0,
+          "p75Ms": 7.0,
+          "p95Ms": 13.9,
+          "p99Ms": 14.0,
+          "meanMs": 7.58,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 287,
+              "pct": 49.31
+            },
+            "2x_[6.94,13.89)": {
+              "count": 263,
+              "pct": 45.19
+            },
+            "3x_[13.89,20.83)": {
+              "count": 31,
+              "pct": 5.33
+            },
+            "4x_[20.83,27.78)": {
+              "count": 1,
+              "pct": 0.17
+            },
+            "5x+_[27.78,inf)": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "missed144HzPct": 50.69,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1786.69,
+            "FireAnimationFrame": 830.7,
+            "Layout": 198.66,
+            "UpdateLayoutTree": 608.69,
+            "Paint": 296.2,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 823.52,
+            "UpdateLayoutTree": 608.69,
+            "PrePaint": 258.26,
+            "Paint": 235.59,
+            "Layout": 198.66,
+            "EventDispatch": 24.95,
+            "MajorGC": 5.58,
+            "MinorGC": 1.74
+          },
+          "counts": {
+            "Layout": 604,
+            "UpdateLayoutTree": 1181,
+            "Paint": 1526,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.038,
+            "stylesPerFrame": 2.029,
+            "layoutsPer1000px": 30.03,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.387
+          }
+        }
+      }
+    },
+    {
+      "trial": "T08_B",
+      "variant": "B",
+      "idx": 8,
+      "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "ramFreePreMB": 1690.3,
+      "ramFreePostMB": 920.1,
+      "canvasCount": 8,
+      "consoleErrors": [],
+      "scenarios": {
+        "B_slow_deliberate": {
+          "scenario": "B_slow_deliberate",
+          "frames": 486,
+          "actualDurMs": 3806.1,
+          "distPx": 11064,
+          "p50Ms": 7.0,
+          "p75Ms": 7.0,
+          "p95Ms": 13.9,
+          "p99Ms": 14.01,
+          "meanMs": 7.83,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 228,
+              "pct": 46.91
+            },
+            "2x_[6.94,13.89)": {
+              "count": 210,
+              "pct": 43.21
+            },
+            "3x_[13.89,20.83)": {
+              "count": 48,
+              "pct": 9.88
+            },
+            "4x_[20.83,27.78)": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "5x+_[27.78,inf)": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "missed144HzPct": 53.09,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1503.93,
+            "FireAnimationFrame": 687.13,
+            "Layout": 128.71,
+            "UpdateLayoutTree": 534.92,
+            "Paint": 297.17,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 705.68,
+            "UpdateLayoutTree": 534.92,
+            "PrePaint": 240.99,
+            "Paint": 214.43,
+            "Layout": 128.71,
+            "EventDispatch": 24.44,
+            "MajorGC": 4.19
+          },
+          "counts": {
+            "Layout": 498,
+            "UpdateLayoutTree": 835,
+            "Paint": 1528,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.025,
+            "stylesPerFrame": 1.718,
+            "layoutsPer1000px": 45.01,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.365
+          }
+        },
+        "D_reverse": {
+          "scenario": "D_reverse",
+          "frames": 589,
+          "actualDurMs": 4406.5,
+          "distPx": 20115,
+          "p50Ms": 7.0,
+          "p75Ms": 7.0,
+          "p95Ms": 13.8,
+          "p99Ms": 14.0,
+          "meanMs": 7.47,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 283,
+              "pct": 48.05
+            },
+            "2x_[6.94,13.89)": {
+              "count": 278,
+              "pct": 47.2
+            },
+            "3x_[13.89,20.83)": {
+              "count": 26,
+              "pct": 4.41
+            },
+            "4x_[20.83,27.78)": {
+              "count": 1,
+              "pct": 0.17
+            },
+            "5x+_[27.78,inf)": {
+              "count": 1,
+              "pct": 0.17
+            }
+          },
+          "missed144HzPct": 51.95,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1639.76,
+            "FireAnimationFrame": 722.53,
+            "Layout": 173.99,
+            "UpdateLayoutTree": 594.02,
+            "Paint": 276.12,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 718.31,
+            "UpdateLayoutTree": 594.02,
+            "PrePaint": 254.55,
+            "Paint": 218.57,
+            "Layout": 173.99,
+            "EventDispatch": 24.83,
+            "MajorGC": 5.26,
+            "MinorGC": 1.9
+          },
+          "counts": {
+            "Layout": 609,
+            "UpdateLayoutTree": 1003,
+            "Paint": 1436,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.034,
+            "stylesPerFrame": 1.703,
+            "layoutsPer1000px": 30.28,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.304
+          }
+        }
+      }
+    },
+    {
+      "trial": "T09_A",
+      "variant": "A",
+      "idx": 9,
+      "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "ramFreePreMB": 1645.2,
+      "ramFreePostMB": 821.8,
+      "canvasCount": 8,
+      "consoleErrors": [],
+      "scenarios": {
+        "B_slow_deliberate": {
+          "scenario": "B_slow_deliberate",
+          "frames": 484,
+          "actualDurMs": 3805.1,
+          "distPx": 11064,
+          "p50Ms": 7.0,
+          "p75Ms": 7.0,
+          "p95Ms": 13.9,
+          "p99Ms": 14.12,
+          "meanMs": 7.86,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 230,
+              "pct": 47.52
+            },
+            "2x_[6.94,13.89)": {
+              "count": 210,
+              "pct": 43.39
+            },
+            "3x_[13.89,20.83)": {
+              "count": 42,
+              "pct": 8.68
+            },
+            "4x_[20.83,27.78)": {
+              "count": 1,
+              "pct": 0.21
+            },
+            "5x+_[27.78,inf)": {
+              "count": 1,
+              "pct": 0.21
+            }
+          },
+          "missed144HzPct": 52.48,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1499.71,
+            "FireAnimationFrame": 736.05,
+            "Layout": 122.82,
+            "UpdateLayoutTree": 516.33,
+            "Paint": 302.16,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 738.47,
+            "UpdateLayoutTree": 516.33,
+            "PrePaint": 228.22,
+            "Paint": 215.31,
+            "Layout": 122.81,
+            "EventDispatch": 22.42
+          },
+          "counts": {
+            "Layout": 496,
+            "UpdateLayoutTree": 991,
+            "Paint": 1511,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.025,
+            "stylesPerFrame": 2.048,
+            "layoutsPer1000px": 44.83,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.321
+          }
+        },
+        "D_reverse": {
+          "scenario": "D_reverse",
+          "frames": 540,
+          "actualDurMs": 4402.7,
+          "distPx": 20115,
+          "p50Ms": 7.0,
+          "p75Ms": 7.0,
+          "p95Ms": 13.9,
+          "p99Ms": 18.13,
+          "meanMs": 8.15,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 241,
+              "pct": 44.63
+            },
+            "2x_[6.94,13.89)": {
+              "count": 249,
+              "pct": 46.11
+            },
+            "3x_[13.89,20.83)": {
+              "count": 46,
+              "pct": 8.52
+            },
+            "4x_[20.83,27.78)": {
+              "count": 2,
+              "pct": 0.37
+            },
+            "5x+_[27.78,inf)": {
+              "count": 2,
+              "pct": 0.37
+            }
+          },
+          "missed144HzPct": 55.37,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1823.18,
+            "FireAnimationFrame": 842.3,
+            "Layout": 199.53,
+            "UpdateLayoutTree": 632.67,
+            "Paint": 282.4,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 836.32,
+            "UpdateLayoutTree": 632.67,
+            "PrePaint": 269.05,
+            "Paint": 223.76,
+            "Layout": 199.53,
+            "EventDispatch": 25.77,
+            "MajorGC": 5.0,
+            "MinorGC": 3.05
+          },
+          "counts": {
+            "Layout": 559,
+            "UpdateLayoutTree": 1084,
+            "Paint": 1384,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.035,
+            "stylesPerFrame": 2.007,
+            "layoutsPer1000px": 27.79,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.541
+          }
+        }
+      }
+    },
+    {
+      "trial": "T10_B",
+      "variant": "B",
+      "idx": 10,
+      "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "ramFreePreMB": 1471.6,
+      "ramFreePostMB": 848.4,
+      "canvasCount": 8,
+      "consoleErrors": [],
+      "scenarios": {
+        "B_slow_deliberate": {
+          "scenario": "B_slow_deliberate",
+          "frames": 467,
+          "actualDurMs": 3814.0,
+          "distPx": 11064,
+          "p50Ms": 7.0,
+          "p75Ms": 7.0,
+          "p95Ms": 14.0,
+          "p99Ms": 20.73,
+          "meanMs": 8.16,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 199,
+              "pct": 42.61
+            },
+            "2x_[6.94,13.89)": {
+              "count": 216,
+              "pct": 46.25
+            },
+            "3x_[13.89,20.83)": {
+              "count": 49,
+              "pct": 10.49
+            },
+            "4x_[20.83,27.78)": {
+              "count": 3,
+              "pct": 0.64
+            },
+            "5x+_[27.78,inf)": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "missed144HzPct": 57.39,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1379.74,
+            "FireAnimationFrame": 629.71,
+            "Layout": 118.11,
+            "UpdateLayoutTree": 498.73,
+            "Paint": 277.71,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 640.71,
+            "UpdateLayoutTree": 498.74,
+            "PrePaint": 222.1,
+            "Paint": 196.7,
+            "Layout": 118.11,
+            "EventDispatch": 22.37,
+            "MajorGC": 7.11
+          },
+          "counts": {
+            "Layout": 478,
+            "UpdateLayoutTree": 795,
+            "Paint": 1460,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.024,
+            "stylesPerFrame": 1.702,
+            "layoutsPer1000px": 43.2,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.321
+          }
+        },
+        "D_reverse": {
+          "scenario": "D_reverse",
+          "frames": 553,
+          "actualDurMs": 4403.5,
+          "distPx": 20115,
+          "p50Ms": 7.0,
+          "p75Ms": 7.0,
+          "p95Ms": 14.0,
+          "p99Ms": 20.95,
+          "meanMs": 7.96,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 259,
+              "pct": 46.84
+            },
+            "2x_[6.94,13.89)": {
+              "count": 249,
+              "pct": 45.03
+            },
+            "3x_[13.89,20.83)": {
+              "count": 37,
+              "pct": 6.69
+            },
+            "4x_[20.83,27.78)": {
+              "count": 6,
+              "pct": 1.08
+            },
+            "5x+_[27.78,inf)": {
+              "count": 2,
+              "pct": 0.36
+            }
+          },
+          "missed144HzPct": 53.16,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1638.37,
+            "FireAnimationFrame": 718.06,
+            "Layout": 167.73,
+            "UpdateLayoutTree": 614.88,
+            "Paint": 281.22,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 712.52,
+            "UpdateLayoutTree": 614.88,
+            "PrePaint": 252.95,
+            "Paint": 221.4,
+            "Layout": 167.73,
+            "EventDispatch": 24.17,
+            "MajorGC": 6.43,
+            "MinorGC": 2.82
+          },
+          "counts": {
+            "Layout": 572,
+            "UpdateLayoutTree": 947,
+            "Paint": 1384,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.034,
+            "stylesPerFrame": 1.712,
+            "layoutsPer1000px": 28.44,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.415
+          }
+        }
+      }
+    },
+    {
+      "trial": "T11_B",
+      "variant": "B",
+      "idx": 11,
+      "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "ramFreePreMB": 1549.6,
+      "ramFreePostMB": 962.3,
+      "canvasCount": 8,
+      "consoleErrors": [],
+      "scenarios": {
+        "B_slow_deliberate": {
+          "scenario": "B_slow_deliberate",
+          "frames": 478,
+          "actualDurMs": 3809.9,
+          "distPx": 11064,
+          "p50Ms": 7.0,
+          "p75Ms": 7.0,
+          "p95Ms": 13.9,
+          "p99Ms": 20.8,
+          "meanMs": 7.96,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 219,
+              "pct": 45.82
+            },
+            "2x_[6.94,13.89)": {
+              "count": 217,
+              "pct": 45.4
+            },
+            "3x_[13.89,20.83)": {
+              "count": 38,
+              "pct": 7.95
+            },
+            "4x_[20.83,27.78)": {
+              "count": 4,
+              "pct": 0.84
+            },
+            "5x+_[27.78,inf)": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "missed144HzPct": 54.18,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1398.06,
+            "FireAnimationFrame": 647.54,
+            "Layout": 114.41,
+            "UpdateLayoutTree": 513.66,
+            "Paint": 281.52,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 652.0,
+            "UpdateLayoutTree": 513.66,
+            "PrePaint": 219.64,
+            "Paint": 199.56,
+            "Layout": 114.41,
+            "EventDispatch": 22.08
+          },
+          "counts": {
+            "Layout": 490,
+            "UpdateLayoutTree": 813,
+            "Paint": 1480,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.025,
+            "stylesPerFrame": 1.701,
+            "layoutsPer1000px": 44.29,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.314
+          }
+        },
+        "D_reverse": {
+          "scenario": "D_reverse",
+          "frames": 565,
+          "actualDurMs": 4413.2,
+          "distPx": 20115,
+          "p50Ms": 7.0,
+          "p75Ms": 7.0,
+          "p95Ms": 13.9,
+          "p99Ms": 20.9,
+          "meanMs": 7.8,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 272,
+              "pct": 48.14
+            },
+            "2x_[6.94,13.89)": {
+              "count": 251,
+              "pct": 44.42
+            },
+            "3x_[13.89,20.83)": {
+              "count": 35,
+              "pct": 6.19
+            },
+            "4x_[20.83,27.78)": {
+              "count": 6,
+              "pct": 1.06
+            },
+            "5x+_[27.78,inf)": {
+              "count": 1,
+              "pct": 0.18
+            }
+          },
+          "missed144HzPct": 51.86,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1650.51,
+            "FireAnimationFrame": 745.54,
+            "Layout": 167.35,
+            "UpdateLayoutTree": 611.12,
+            "Paint": 290.07,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 726.38,
+            "UpdateLayoutTree": 611.12,
+            "PrePaint": 254.3,
+            "Paint": 229.65,
+            "Layout": 167.35,
+            "EventDispatch": 24.87,
+            "MajorGC": 12.89,
+            "MinorGC": 1.88
+          },
+          "counts": {
+            "Layout": 584,
+            "UpdateLayoutTree": 973,
+            "Paint": 1408,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.034,
+            "stylesPerFrame": 1.722,
+            "layoutsPer1000px": 29.03,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.378
+          }
+        }
+      }
+    },
+    {
+      "trial": "T12_A",
+      "variant": "A",
+      "idx": 12,
+      "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "ramFreePreMB": 1640.7,
+      "ramFreePostMB": 959.8,
+      "canvasCount": 8,
+      "consoleErrors": [],
+      "scenarios": {
+        "B_slow_deliberate": {
+          "scenario": "B_slow_deliberate",
+          "frames": 454,
+          "actualDurMs": 3802.9,
+          "distPx": 11064,
+          "p50Ms": 7.0,
+          "p75Ms": 7.0,
+          "p95Ms": 13.9,
+          "p99Ms": 20.85,
+          "meanMs": 8.38,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 197,
+              "pct": 43.39
+            },
+            "2x_[6.94,13.89)": {
+              "count": 216,
+              "pct": 47.58
+            },
+            "3x_[13.89,20.83)": {
+              "count": 36,
+              "pct": 7.93
+            },
+            "4x_[20.83,27.78)": {
+              "count": 2,
+              "pct": 0.44
+            },
+            "5x+_[27.78,inf)": {
+              "count": 3,
+              "pct": 0.66
+            }
+          },
+          "missed144HzPct": 56.61,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1600.83,
+            "FireAnimationFrame": 854.39,
+            "Layout": 120.58,
+            "UpdateLayoutTree": 502.59,
+            "Paint": 285.04,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 859.64,
+            "UpdateLayoutTree": 502.59,
+            "PrePaint": 216.4,
+            "Paint": 200.96,
+            "Layout": 120.58,
+            "EventDispatch": 22.14,
+            "MajorGC": 8.11
+          },
+          "counts": {
+            "Layout": 467,
+            "UpdateLayoutTree": 944,
+            "Paint": 1431,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.029,
+            "stylesPerFrame": 2.079,
+            "layoutsPer1000px": 42.21,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.373
+          }
+        },
+        "D_reverse": {
+          "scenario": "D_reverse",
+          "frames": 551,
+          "actualDurMs": 4412.2,
+          "distPx": 20115,
+          "p50Ms": 7.0,
+          "p75Ms": 7.0,
+          "p95Ms": 13.95,
+          "p99Ms": 14.1,
+          "meanMs": 8.0,
+          "vsyncBuckets": {
+            "1x_[0,6.94)": {
+              "count": 259,
+              "pct": 47.01
+            },
+            "2x_[6.94,13.89)": {
+              "count": 239,
+              "pct": 43.38
+            },
+            "3x_[13.89,20.83)": {
+              "count": 51,
+              "pct": 9.26
+            },
+            "4x_[20.83,27.78)": {
+              "count": 1,
+              "pct": 0.18
+            },
+            "5x+_[27.78,inf)": {
+              "count": 1,
+              "pct": 0.18
+            }
+          },
+          "missed144HzPct": 52.99,
+          "longTasks": 0,
+          "inclusiveMs": {
+            "RunTask": 0.0,
+            "FunctionCall": 1792.68,
+            "FireAnimationFrame": 830.47,
+            "Layout": 198.58,
+            "UpdateLayoutTree": 618.04,
+            "Paint": 280.67,
+            "GPUTask": 0.0
+          },
+          "exclusiveMainMs": {
+            "FunctionCall": 825.16,
+            "UpdateLayoutTree": 618.03,
+            "PrePaint": 258.46,
+            "Paint": 222.61,
+            "Layout": 198.58,
+            "EventDispatch": 25.89,
+            "MajorGC": 6.57,
+            "MinorGC": 2.05
+          },
+          "counts": {
+            "Layout": 571,
+            "UpdateLayoutTree": 1124,
+            "Paint": 1431,
+            "GPUTask": 0
+          },
+          "rateNormalized": {
+            "layoutsPerFrame": 1.036,
+            "stylesPerFrame": 2.04,
+            "layoutsPer1000px": 28.39,
+            "gpuMsPerFrame": 0.0,
+            "mainStyleLayoutPerFrameMs": 1.482
+          }
+        }
+      }
+    }
+  ],
+  "pairedAnalysis": {
+    "B_slow_deliberate": {
+      "layoutCount": {
+        "A_median": 481.5,
+        "B_median": 494.0,
+        "pairedDiffs_BminusA": [
+          40,
+          0,
+          -71,
+          58,
+          -18,
+          23
+        ],
+        "medianDiff": 11.5,
+        "pctDeltaOfMedian": 2.39,
+        "wilcoxonP_twoSided": 0.8125,
+        "B_lower_count": 2,
+        "n_pairs": 6
+      },
+      "styleCount": {
+        "A_median": 968.5,
+        "B_median": 821.0,
+        "pairedDiffs_BminusA": [
+          -117,
+          -200,
+          -299,
+          -98,
+          -196,
+          -131
+        ],
+        "medianDiff": -163.5,
+        "pctDeltaOfMedian": -16.88,
+        "wilcoxonP_twoSided": 0.03125,
+        "B_lower_count": 6,
+        "n_pairs": 6
+      },
+      "layoutsPerFrame": {
+        "A_median": 1.025,
+        "B_median": 1.024,
+        "pairedDiffs_BminusA": [
+          -0.002,
+          -0.002,
+          0.009,
+          -0.005,
+          -0.001,
+          -0.004
+        ],
+        "medianDiff": -0.002,
+        "pctDeltaOfMedian": -0.2,
+        "wilcoxonP_twoSided": 0.40625,
+        "B_lower_count": 5,
+        "n_pairs": 6
+      },
+      "stylesPerFrame": {
+        "A_median": 2.096,
+        "B_median": 1.702,
+        "pairedDiffs_BminusA": [
+          -0.413,
+          -0.411,
+          -0.354,
+          -0.467,
+          -0.346,
+          -0.378
+        ],
+        "medianDiff": -0.394,
+        "pctDeltaOfMedian": -18.83,
+        "wilcoxonP_twoSided": 0.03125,
+        "B_lower_count": 6,
+        "n_pairs": 6
+      },
+      "mainStyleLayoutPerFrameMs": {
+        "A_median": 1.347,
+        "B_median": 1.317,
+        "pairedDiffs_BminusA": [
+          -0.165,
+          0.057,
+          0.216,
+          -0.121,
+          0.0,
+          -0.059
+        ],
+        "medianDiff": -0.029,
+        "pctDeltaOfMedian": -2.19,
+        "wilcoxonP_twoSided": 0.8125,
+        "B_lower_count": 3,
+        "n_pairs": 6
+      },
+      "gpuMsPerFrame": {
+        "A_median": 0.0,
+        "B_median": 0.0,
+        "pairedDiffs_BminusA": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "medianDiff": 0.0,
+        "pctDeltaOfMedian": 0.0,
+        "wilcoxonP_twoSided": 1.0,
+        "B_lower_count": 0,
+        "n_pairs": 6
+      },
+      "p50Ms": {
+        "A_median": 7.0,
+        "B_median": 7.0,
+        "pairedDiffs_BminusA": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "medianDiff": 0.0,
+        "pctDeltaOfMedian": 0.0,
+        "wilcoxonP_twoSided": 1.0,
+        "B_lower_count": 0,
+        "n_pairs": 6
+      },
+      "p95Ms": {
+        "A_median": 13.9,
+        "B_median": 13.9,
+        "pairedDiffs_BminusA": [
+          -0.1,
+          0.0,
+          0.2,
+          -0.2,
+          0.1,
+          0.0
+        ],
+        "medianDiff": 0.0,
+        "pctDeltaOfMedian": 0.0,
+        "wilcoxonP_twoSided": 1.0,
+        "B_lower_count": 2,
+        "n_pairs": 6
+      },
+      "missed144HzPct": {
+        "A_median": 55.68,
+        "B_median": 53.83,
+        "pairedDiffs_BminusA": [
+          -5.45,
+          -0.71,
+          5.2,
+          -6.63,
+          4.91,
+          -2.43
+        ],
+        "medianDiff": -1.57,
+        "pctDeltaOfMedian": -2.82,
+        "wilcoxonP_twoSided": 0.5625,
+        "B_lower_count": 4,
+        "n_pairs": 6
+      },
+      "frames": {
+        "A_median": 469.0,
+        "B_median": 482.0,
+        "pairedDiffs_BminusA": [
+          40,
+          1,
+          -73,
+          59,
+          -17,
+          24
+        ],
+        "medianDiff": 12.5,
+        "pctDeltaOfMedian": 2.67,
+        "wilcoxonP_twoSided": 0.6875,
+        "B_lower_count": 2,
+        "n_pairs": 6
+      }
+    },
+    "D_reverse": {
+      "layoutCount": {
+        "A_median": 591.5,
+        "B_median": 575.0,
+        "pairedDiffs_BminusA": [
+          -96,
+          -25,
+          -13,
+          5,
+          13,
+          13
+        ],
+        "medianDiff": -4.0,
+        "pctDeltaOfMedian": -0.68,
+        "wilcoxonP_twoSided": 0.5625,
+        "B_lower_count": 3,
+        "n_pairs": 6
+      },
+      "styleCount": {
+        "A_median": 1152.5,
+        "B_median": 953.0,
+        "pairedDiffs_BminusA": [
+          -328,
+          -219,
+          -210,
+          -178,
+          -137,
+          -151
+        ],
+        "medianDiff": -194.0,
+        "pctDeltaOfMedian": -16.83,
+        "wilcoxonP_twoSided": 0.03125,
+        "B_lower_count": 6,
+        "n_pairs": 6
+      },
+      "layoutsPerFrame": {
+        "A_median": 1.035,
+        "B_median": 1.035,
+        "pairedDiffs_BminusA": [
+          0.013,
+          0.007,
+          -0.002,
+          -0.004,
+          -0.001,
+          -0.002
+        ],
+        "medianDiff": -0.002,
+        "pctDeltaOfMedian": -0.14,
+        "wilcoxonP_twoSided": 1.0,
+        "B_lower_count": 4,
+        "n_pairs": 6
+      },
+      "stylesPerFrame": {
+        "A_median": 2.025,
+        "B_median": 1.715,
+        "pairedDiffs_BminusA": [
+          -0.269,
+          -0.293,
+          -0.343,
+          -0.326,
+          -0.295,
+          -0.318
+        ],
+        "medianDiff": -0.306,
+        "pctDeltaOfMedian": -15.14,
+        "wilcoxonP_twoSided": 0.03125,
+        "B_lower_count": 6,
+        "n_pairs": 6
+      },
+      "mainStyleLayoutPerFrameMs": {
+        "A_median": 1.418,
+        "B_median": 1.465,
+        "pairedDiffs_BminusA": [
+          0.34,
+          0.165,
+          0.065,
+          -0.083,
+          -0.126,
+          -0.104
+        ],
+        "medianDiff": -0.009,
+        "pctDeltaOfMedian": -0.63,
+        "wilcoxonP_twoSided": 0.84375,
+        "B_lower_count": 3,
+        "n_pairs": 6
+      },
+      "gpuMsPerFrame": {
+        "A_median": 0.0,
+        "B_median": 0.0,
+        "pairedDiffs_BminusA": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "medianDiff": 0.0,
+        "pctDeltaOfMedian": 0.0,
+        "wilcoxonP_twoSided": 1.0,
+        "B_lower_count": 0,
+        "n_pairs": 6
+      },
+      "p50Ms": {
+        "A_median": 7.0,
+        "B_median": 7.0,
+        "pairedDiffs_BminusA": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "medianDiff": 0.0,
+        "pctDeltaOfMedian": 0.0,
+        "wilcoxonP_twoSided": 1.0,
+        "B_lower_count": 0,
+        "n_pairs": 6
+      },
+      "p95Ms": {
+        "A_median": 13.9,
+        "B_median": 13.9,
+        "pairedDiffs_BminusA": [
+          0.22,
+          0.1,
+          0.0,
+          -0.1,
+          0.1,
+          -0.05
+        ],
+        "medianDiff": 0.05,
+        "pctDeltaOfMedian": 0.36,
+        "wilcoxonP_twoSided": 0.5,
+        "B_lower_count": 2,
+        "n_pairs": 6
+      },
+      "missed144HzPct": {
+        "A_median": 52.14,
+        "B_median": 53.73,
+        "pairedDiffs_BminusA": [
+          9.17,
+          4.57,
+          1.07,
+          1.26,
+          -2.21,
+          -1.13
+        ],
+        "medianDiff": 1.165,
+        "pctDeltaOfMedian": 2.23,
+        "wilcoxonP_twoSided": 0.4375,
+        "B_lower_count": 2,
+        "n_pairs": 6
+      },
+      "frames": {
+        "A_median": 570.0,
+        "B_median": 554.0,
+        "pairedDiffs_BminusA": [
+          -99,
+          -28,
+          -11,
+          7,
+          13,
+          14
+        ],
+        "medianDiff": -2.0,
+        "pctDeltaOfMedian": -0.35,
+        "wilcoxonP_twoSided": 0.6875,
+        "B_lower_count": 3,
+        "n_pairs": 6
+      }
+    }
+  },
+  "shamNoiseFloor": {
+    "B_slow_deliberate": {
+      "layoutCountRange": [
+        416,
+        380,
+        446,
+        495
+      ],
+      "styleCountRange": [
+        800,
+        758,
+        873,
+        1018
+      ],
+      "p50Range": [
+        7.0,
+        7.0,
+        7.0,
+        7.0
+      ],
+      "gpuMsPerFrameRange": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "framesRange": [
+        404,
+        368,
+        435,
+        484
+      ]
+    },
+    "D_reverse": {
+      "layoutCountRange": [
+        519,
+        527,
+        574,
+        576
+      ],
+      "styleCountRange": [
+        1049,
+        1033,
+        1126,
+        1138
+      ],
+      "p50Range": [
+        7.0,
+        7.0,
+        7.0,
+        7.0
+      ],
+      "gpuMsPerFrameRange": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "framesRange": [
+        498,
+        506,
+        555,
+        556
+      ]
+    }
+  }
+}

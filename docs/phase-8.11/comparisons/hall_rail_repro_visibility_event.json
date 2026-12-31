@@ -1,0 +1,50 @@
+[
+  {
+    "case": "0->2_forward",
+    "mid": {
+      "ry": "301px",
+      "rh": "111px"
+    },
+    "after": {
+      "ry": "301px",
+      "rh": "111px",
+      "realTop": 184,
+      "realHeight": 229,
+      "diffTopPx": 117,
+      "diffHeightPx": 118
+    },
+    "REPRODUCED": true
+  },
+  {
+    "case": "2->0_reverse",
+    "mid": {
+      "ry": "0px",
+      "rh": "229px"
+    },
+    "after": {
+      "ry": "0px",
+      "rh": "229px",
+      "realTop": 0,
+      "realHeight": 229,
+      "diffTopPx": 0,
+      "diffHeightPx": 0
+    },
+    "REPRODUCED": false
+  },
+  {
+    "case": "0->3_jump",
+    "mid": {
+      "ry": "383px",
+      "rh": "121px"
+    },
+    "after": {
+      "ry": "373px",
+      "rh": "131px",
+      "realTop": 276,
+      "realHeight": 229,
+      "diffTopPx": 97,
+      "diffHeightPx": 98
+    },
+    "REPRODUCED": true
+  }
+]
