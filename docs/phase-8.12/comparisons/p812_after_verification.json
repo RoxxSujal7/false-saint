@@ -1,0 +1,419 @@
+{
+  "errors": {
+    "console": [],
+    "consoleWarn": [],
+    "page": [],
+    "net": []
+  },
+  "initialCanvasCount": 6,
+  "afterCanvasCount": 8,
+  "loadedFonts": 8,
+  "scrollHeight": 21161,
+  "sectionHeights": {
+    "hero": 1046,
+    "creed": 2510,
+    "lineup": 1614,
+    "nights2": 1086,
+    "turn": 3347,
+    "spread": 2910,
+    "stage": 3661,
+    "hall": 3389,
+    "tickets": 1211,
+    "faq": 310,
+    "foot": 1046,
+    "stageDwell": 2615
+  },
+  "creedTypography": {
+    "stick": {
+      "rect": [
+        0,
+        0,
+        1916,
+        1046
+      ],
+      "size": "17px",
+      "weight": "400",
+      "lh": "24.65px",
+      "ls": "normal",
+      "opacity": "1"
+    },
+    "h": {
+      "rect": [
+        32,
+        230,
+        1636,
+        403
+      ],
+      "size": "83.9208px",
+      "weight": "500",
+      "lh": "80.564px",
+      "ls": "-4.61564px",
+      "opacity": "1"
+    },
+    "p": {
+      "rect": [
+        32,
+        705,
+        527,
+        123
+      ],
+      "size": "17px",
+      "weight": "400",
+      "lh": "24.65px",
+      "ls": "-0.204px",
+      "opacity": "1"
+    },
+    "seal": {
+      "rect": [
+        645,
+        676,
+        180,
+        180
+      ],
+      "size": "17px",
+      "weight": "400",
+      "lh": "24.65px",
+      "ls": "normal",
+      "opacity": "0.92"
+    }
+  },
+  "creedStickHeights": {
+    "1280x720": {
+      "creedStickH": 720,
+      "vh": 720,
+      "fits": true
+    },
+    "1024x768": {
+      "creedStickH": 768,
+      "vh": 768,
+      "fits": true
+    }
+  },
+  "mobileHeaderA11y": {
+    "sndRect": [
+      44,
+      44
+    ],
+    "sndText": "Sound off",
+    "sndAriaLabel": null,
+    "mnbRect": [
+      44,
+      44
+    ],
+    "mnbText": "Menu"
+  },
+  "viewports": [
+    {
+      "sw": 1920,
+      "iw": 1920,
+      "overflowX": false,
+      "creedStickH": 1080,
+      "vh": 1080,
+      "vp": "1920x1080"
+    },
+    {
+      "sw": 1916,
+      "iw": 1916,
+      "overflowX": false,
+      "creedStickH": 1046,
+      "vh": 1046,
+      "vp": "1916x1046"
+    },
+    {
+      "sw": 1440,
+      "iw": 1440,
+      "overflowX": false,
+      "creedStickH": 900,
+      "vh": 900,
+      "vp": "1440x900"
+    },
+    {
+      "sw": 1280,
+      "iw": 1280,
+      "overflowX": false,
+      "creedStickH": 720,
+      "vh": 720,
+      "vp": "1280x720"
+    },
+    {
+      "sw": 1024,
+      "iw": 1024,
+      "overflowX": false,
+      "creedStickH": 768,
+      "vh": 768,
+      "vp": "1024x768"
+    },
+    {
+      "sw": 768,
+      "iw": 768,
+      "overflowX": false,
+      "creedStickH": 1024,
+      "vh": 1024,
+      "vp": "768x1024"
+    },
+    {
+      "sw": 430,
+      "iw": 430,
+      "overflowX": false,
+      "creedStickH": 932,
+      "vh": 932,
+      "vp": "430x932"
+    },
+    {
+      "sw": 390,
+      "iw": 390,
+      "overflowX": false,
+      "creedStickH": 844,
+      "vh": 844,
+      "vp": "390x844"
+    },
+    {
+      "sw": 360,
+      "iw": 360,
+      "overflowX": false,
+      "creedStickH": 800,
+      "vh": 800,
+      "vp": "360x800"
+    }
+  ],
+  "fiveCycleHeap": [
+    {
+      "cycle": 1,
+      "usedMB": 14.5
+    },
+    {
+      "cycle": 2,
+      "usedMB": 17.52
+    },
+    {
+      "cycle": 3,
+      "usedMB": 21.02
+    },
+    {
+      "cycle": 4,
+      "usedMB": 24.11
+    },
+    {
+      "cycle": 5,
+      "usedMB": 14.66
+    }
+  ],
+  "keyboard": {
+    "menuEscapeFocus": "mnb",
+    "smkPressed": "true",
+    "smrFilter": "none"
+  },
+  "reducedMotion": {
+    "matches": true,
+    "scrollBehavior": "auto",
+    "footPosition": "relative"
+  },
+  "afterMetrics": {
+    "desktop_hero_complete": {
+      "before": {
+        "mae": 22.79,
+        "rmse": 52.01,
+        "ssimPct": 59.24,
+        "histIntersectPct": 76.99,
+        "lumLive": 35.5,
+        "lumLocal": 36.07
+      },
+      "after": {
+        "mae": 22.8,
+        "rmse": 51.98,
+        "ssimPct": 58.26,
+        "histIntersectPct": 77.05,
+        "lumLive": 35.5,
+        "lumLocal": 36.13
+      }
+    },
+    "desktop_creed_entry": {
+      "before": {
+        "mae": 17.62,
+        "rmse": 44.0,
+        "ssimPct": 37.26,
+        "histIntersectPct": 59.99,
+        "lumLive": 13.36,
+        "lumLocal": 8.08
+      },
+      "after": {
+        "mae": 14.65,
+        "rmse": 38.85,
+        "ssimPct": 38.53,
+        "histIntersectPct": 59.4,
+        "lumLive": 13.36,
+        "lumLocal": 5.97
+      }
+    },
+    "desktop_creed_reveal": {
+      "before": {
+        "mae": 23.6,
+        "rmse": 61.03,
+        "ssimPct": 36.19,
+        "histIntersectPct": 61.05,
+        "lumLive": 17.57,
+        "lumLocal": 10.72
+      },
+      "after": {
+        "mae": 21.15,
+        "rmse": 57.92,
+        "ssimPct": 36.46,
+        "histIntersectPct": 60.51,
+        "lumLive": 17.57,
+        "lumLocal": 11.61
+      }
+    },
+    "desktop_creed_mid": {
+      "before": {
+        "mae": 28.59,
+        "rmse": 72.31,
+        "ssimPct": 36.09,
+        "histIntersectPct": 61.98,
+        "lumLive": 21.48,
+        "lumLocal": 13.32
+      },
+      "after": {
+        "mae": 26.3,
+        "rmse": 69.54,
+        "ssimPct": 36.14,
+        "histIntersectPct": 62.23,
+        "lumLive": 21.48,
+        "lumLocal": 15.75
+      }
+    },
+    "desktop_creed_exit": {
+      "before": {
+        "mae": 34.13,
+        "rmse": 83.15,
+        "ssimPct": 36.71,
+        "histIntersectPct": 65.2,
+        "lumLive": 24.43,
+        "lumLocal": 18.05
+      },
+      "after": {
+        "mae": 29.28,
+        "rmse": 76.76,
+        "ssimPct": 38.22,
+        "histIntersectPct": 65.21,
+        "lumLive": 24.43,
+        "lumLocal": 20.6
+      }
+    },
+    "desktop_lineup_full": {
+      "before": {
+        "mae": 8.24,
+        "rmse": 30.22,
+        "ssimPct": 76.39,
+        "histIntersectPct": 91.21,
+        "lumLive": 7.18,
+        "lumLocal": 7.9
+      },
+      "after": {
+        "mae": 7.1,
+        "rmse": 28.86,
+        "ssimPct": 83.44,
+        "histIntersectPct": 93.95,
+        "lumLive": 7.18,
+        "lumLocal": 6.92
+      }
+    },
+    "mobile_hero": {
+      "before": {
+        "mae": 51.1,
+        "rmse": 94.73,
+        "ssimPct": 46.1,
+        "histIntersectPct": 70.78,
+        "lumLive": 55.37,
+        "lumLocal": 31.49
+      },
+      "after": {
+        "mae": 49.12,
+        "rmse": 92.52,
+        "ssimPct": 46.63,
+        "histIntersectPct": 70.02,
+        "lumLive": 55.37,
+        "lumLocal": 35.48
+      }
+    },
+    "mobile_creed_mid": {
+      "before": {
+        "mae": 36.2,
+        "rmse": 85.74,
+        "ssimPct": 52.67,
+        "histIntersectPct": 91.91,
+        "lumLive": 24.79,
+        "lumLocal": 21.91
+      },
+      "after": {
+        "mae": 23.14,
+        "rmse": 64.87,
+        "ssimPct": 65.73,
+        "histIntersectPct": 93.82,
+        "lumLive": 24.79,
+        "lumLocal": 18.08
+      }
+    },
+    "mobile_footer": {
+      "before": {
+        "mae": 25.09,
+        "rmse": 69.28,
+        "ssimPct": 53.27,
+        "histIntersectPct": 79.06,
+        "lumLive": 18.31,
+        "lumLocal": 22.34
+      },
+      "after": {
+        "mae": 24.08,
+        "rmse": 68.16,
+        "ssimPct": 55.18,
+        "histIntersectPct": 81.36,
+        "lumLive": 18.31,
+        "lumLocal": 21.87
+      }
+    }
+  },
+  "roiComparisons": {
+    "creed_mid_type_left": {
+      "before": {
+        "mae": 50.04,
+        "ssimPct": 24.47,
+        "lumLive": 36.42,
+        "lumLocal": 24.05
+      },
+      "after": {
+        "mae": 45.23,
+        "ssimPct": 33.55,
+        "lumLive": 36.42,
+        "lumLocal": 28.73
+      }
+    },
+    "creed_mid_saint_right": {
+      "before": {
+        "mae": 21.2,
+        "ssimPct": 34.15,
+        "lumLive": 16.75,
+        "lumLocal": 9.72
+      },
+      "after": {
+        "mae": 20.2,
+        "ssimPct": 27.15,
+        "lumLive": 16.75,
+        "lumLocal": 11.53
+      }
+    },
+    "hero_halftone_zone": {
+      "before": {
+        "mae": 17.31,
+        "ssimPct": 60.55,
+        "lumLive": 38.27,
+        "lumLocal": 38.61
+      },
+      "after": {
+        "mae": 18.2,
+        "ssimPct": 49.98,
+        "lumLive": 38.27,
+        "lumLocal": 39.94
+      }
+    }
+  }
+}

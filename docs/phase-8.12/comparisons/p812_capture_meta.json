@@ -1,0 +1,796 @@
+{
+  "targets": {
+    "live_desktop": {
+      "url": "https://falsesaint.space/",
+      "scrollHeight": 21085,
+      "innerWidth": 1916,
+      "innerHeight": 1046,
+      "dpr": 1,
+      "heights": {
+        "hero": 1046,
+        "creed": 2510,
+        "lineup": 1615,
+        "nights2": 1092,
+        "turn": 3347,
+        "spread": 2893,
+        "stage": 1046,
+        "hall": 3401,
+        "tickets": 1221,
+        "faq": 298,
+        "foot": 1046
+      },
+      "fontsLoadedCount": 8,
+      "fontsLoaded": [
+        "M:100 900",
+        "XA:normal",
+        "I:400",
+        "I:500",
+        "D:500",
+        "D:600",
+        "D:700",
+        "G:normal"
+      ],
+      "canvases": [
+        {
+          "id": "gl",
+          "w": 1916,
+          "h": 1046,
+          "cw": 1916,
+          "ch": 1046
+        },
+        {
+          "id": "",
+          "w": 400,
+          "h": 500,
+          "cw": 400,
+          "ch": 500
+        },
+        {
+          "id": "wallc",
+          "w": 300,
+          "h": 150,
+          "cw": 790,
+          "ch": 473
+        },
+        {
+          "id": "wallc2",
+          "w": 300,
+          "h": 150,
+          "cw": 790,
+          "ch": 473
+        },
+        {
+          "id": "hdc",
+          "w": 300,
+          "h": 150,
+          "cw": 1085,
+          "ch": 814
+        },
+        {
+          "id": "",
+          "w": 300,
+          "h": 150,
+          "cw": 300,
+          "ch": 150
+        },
+        {
+          "id": "pwc",
+          "w": 300,
+          "h": 40,
+          "cw": 1280,
+          "ch": 40
+        }
+      ],
+      "heroWordmark": null,
+      "heroBottom": null,
+      "heroDate": null,
+      "heroVenue": null,
+      "heroPrice": null,
+      "heroCta": null,
+      "creedSec": {
+        "text": "NOBODY HERE IS\u00a0HOLY. WE BUILT A\u00a0SAINT OUT OF\u00a0PLASTER AND\u00a0RED LIGHT, AND\u00a0FOR\u00a0TWO NIGHTS THE\u00a0BASS DECIDES HOW BRIGHT IT\u00a0BU",
+        "rect": {
+          "x": 0,
+          "y": 1046,
+          "w": 1916,
+          "h": 2510
+        },
+        "fontFamily": "I, system-ui, sans-serif",
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "lineHeight": "23.12px",
+        "letterSpacing": "-0.204px",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none",
+        "position": "relative",
+        "backgroundImage": "none"
+      },
+      "creedStick": null,
+      "creedH": {
+        "text": "NOBODY HERE IS\u00a0HOLY. WE BUILT A\u00a0SAINT OUT OF\u00a0PLASTER AND\u00a0RED LIGHT, AND\u00a0FOR\u00a0TWO NIGHTS THE\u00a0BASS DECIDES HOW BRIGHT IT\u00a0BU",
+        "rect": {
+          "x": 32,
+          "y": 1304,
+          "w": 1638,
+          "h": 403
+        },
+        "fontFamily": "M, ui-monospace, monospace",
+        "fontSize": "84px",
+        "fontWeight": "500",
+        "lineHeight": "80.64px",
+        "letterSpacing": "-4.62px",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none",
+        "position": "static",
+        "backgroundImage": "none"
+      },
+      "creedP": {
+        "text": "After our March warm-up, False Saint returns to\u00a0the\u00a0old brickworks for\u00a0a\u00a0full weekend. Ten guest artists and\u00a0the\u00a0house r",
+        "rect": {
+          "x": 32,
+          "y": 1751,
+          "w": 527,
+          "h": 123
+        },
+        "fontFamily": "I, system-ui, sans-serif",
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "lineHeight": "24.65px",
+        "letterSpacing": "-0.204px",
+        "color": "rgb(58, 58, 58)",
+        "opacity": "1",
+        "transform": "none",
+        "position": "static",
+        "backgroundImage": "none"
+      },
+      "creedSeal": null,
+      "creedLower": null,
+      "heroWordmarkSpans": [
+        {
+          "tag": "H1",
+          "cls": "",
+          "text": "False Saint",
+          "rect": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "font": "I, system-ui, sans-serif",
+          "size": "34px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "publicImages": [
+        {
+          "src": "https://falsesaint.space/assets/img/tag-600cac.webp",
+          "w": 420,
+          "h": 179
+        },
+        {
+          "src": "https://falsesaint.space/assets/img/tag-600cac.webp",
+          "w": 420,
+          "h": 179
+        },
+        {
+          "src": "",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "src": "",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "src": "https://falsesaint.space/assets/img/g_room_nave-863da0.jpg",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "src": "https://falsesaint.space/assets/img/g_room_crypt-62eb12.jpg",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "src": "https://falsesaint.space/assets/img/ph_wall3-935094.webp",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "src": "",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "src": "https://falsesaint.space/assets/img/ph_crowd2-580203.webp",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "src": "https://falsesaint.space/assets/img/fs_hands2c-7dc9d8.webp",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "src": "https://falsesaint.space/assets/img/phone3-313b81.webp",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "src": "https://falsesaint.space/assets/img/ph_booth2-7e37dc.webp",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "src": "https://falsesaint.space/assets/img/hall_base4-fc3708.webp",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "src": "https://falsesaint.space/assets/img/hall_bm6-d95538.webp",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "src": "https://falsesaint.space/assets/img/hall_fr6-4d4f87.webp",
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "webglRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "creedAtMid": {
+        "creedhRect": {
+          "x": 32,
+          "y": 257.828125,
+          "width": 1638,
+          "height": 403.125,
+          "top": 257.828125,
+          "right": 1670,
+          "bottom": 660.953125,
+          "left": 32
+        },
+        "creedhLit": 0,
+        "creedhTotalWords": 0,
+        "creedpRect": {
+          "x": 32,
+          "y": 704.953125,
+          "width": 527,
+          "height": 123.203125,
+          "top": 704.953125,
+          "right": 559,
+          "bottom": 828.15625,
+          "left": 32
+        },
+        "creedpClass": "",
+        "creedpColor": "rgb(102, 102, 102)",
+        "creedSealRect": null,
+        "creedSealOpacity": null,
+        "creedSealTransform": null
+      }
+    },
+    "local_desktop": {
+      "url": "http://localhost:4173/",
+      "scrollHeight": 21161,
+      "innerWidth": 1916,
+      "innerHeight": 1046,
+      "dpr": 1,
+      "heights": {
+        "hero": 1046,
+        "creed": 2510,
+        "lineup": 1614,
+        "nights2": 1086,
+        "turn": 3347,
+        "spread": 2910,
+        "stage": 3661,
+        "hall": 3389,
+        "tickets": 1211,
+        "faq": 310,
+        "foot": 1046
+      },
+      "fontsLoadedCount": 8,
+      "fontsLoaded": [
+        "M:100 900",
+        "XA:400",
+        "I:400",
+        "I:500",
+        "D:500",
+        "D:600",
+        "D:700",
+        "G:400"
+      ],
+      "canvases": [
+        {
+          "id": "gl",
+          "w": 1916,
+          "h": 1046,
+          "cw": 1916,
+          "ch": 1046
+        },
+        {
+          "id": "",
+          "w": 856,
+          "h": 105,
+          "cw": 856,
+          "ch": 105
+        },
+        {
+          "id": "stageCanvas",
+          "w": 300,
+          "h": 150,
+          "cw": 1916,
+          "ch": 1046
+        },
+        {
+          "id": "hdc",
+          "w": 300,
+          "h": 150,
+          "cw": 1030,
+          "ch": 520
+        },
+        {
+          "id": "tixSpray",
+          "w": 604,
+          "h": 207,
+          "cw": 604,
+          "ch": 207
+        },
+        {
+          "id": "pwc",
+          "w": 300,
+          "h": 40,
+          "cw": 1342,
+          "ch": 40
+        }
+      ],
+      "heroWordmark": {
+        "text": "False\nSaint",
+        "rect": {
+          "x": 54,
+          "y": 375,
+          "w": 1809,
+          "h": 291
+        },
+        "fontFamily": "G, serif",
+        "fontSize": "355px",
+        "fontWeight": "400",
+        "lineHeight": "291.1px",
+        "letterSpacing": "-5.325px",
+        "color": "rgb(244, 244, 244)",
+        "opacity": "1",
+        "transform": "matrix(1, 0, 0, 1, 0, -148.458)",
+        "position": "absolute",
+        "backgroundImage": "none"
+      },
+      "heroBottom": {
+        "text": "20/21 Aug 2027\nCinder Hall\nTickets from \u20ac48\nGet notified\n\u2192",
+        "rect": {
+          "x": 0,
+          "y": 953,
+          "w": 1916,
+          "h": 93
+        },
+        "fontFamily": "M, ui-monospace, monospace",
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "lineHeight": "24.65px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none",
+        "position": "static",
+        "backgroundImage": "none"
+      },
+      "heroDate": {
+        "text": "20/21 Aug 2027",
+        "rect": {
+          "x": 26,
+          "y": 953,
+          "w": 242,
+          "h": 35
+        },
+        "fontFamily": "D, I, sans-serif",
+        "fontSize": "34px",
+        "fontWeight": "700",
+        "lineHeight": "35.36px",
+        "letterSpacing": "-0.51px",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none",
+        "position": "static",
+        "backgroundImage": "none"
+      },
+      "heroVenue": {
+        "text": "Cinder Hall",
+        "rect": {
+          "x": 26,
+          "y": 989,
+          "w": 242,
+          "h": 33
+        },
+        "fontFamily": "D, I, sans-serif",
+        "fontSize": "32px",
+        "fontWeight": "500",
+        "lineHeight": "33.28px",
+        "letterSpacing": "-0.51px",
+        "color": "rgb(168, 168, 168)",
+        "opacity": "1",
+        "transform": "none",
+        "position": "static",
+        "backgroundImage": "none"
+      },
+      "heroPrice": {
+        "text": "Tickets from \u20ac48",
+        "rect": {
+          "x": 1521,
+          "y": 977,
+          "w": 202,
+          "h": 41
+        },
+        "fontFamily": "D, I, sans-serif",
+        "fontSize": "28px",
+        "fontWeight": "500",
+        "lineHeight": "40.6px",
+        "letterSpacing": "-0.7px",
+        "color": "rgb(168, 168, 168)",
+        "opacity": "1",
+        "transform": "none",
+        "position": "static",
+        "backgroundImage": "none"
+      },
+      "heroCta": {
+        "text": "Get notified\n\u2192",
+        "rect": {
+          "x": 1740,
+          "y": 973,
+          "w": 150,
+          "h": 49
+        },
+        "fontFamily": "D, I, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "lineHeight": "23.2px",
+        "letterSpacing": "-0.16px",
+        "color": "rgb(0, 0, 0)",
+        "opacity": "1",
+        "transform": "none",
+        "position": "static",
+        "backgroundImage": "none"
+      },
+      "creedSec": {
+        "text": "NOBODY HERE IS HOLY. WE BUILT A SAINT OUT OF PLASTER AND RED LIGHT, AND FOR TWO NIGHTS THE BASS DECIDES HOW BRIGHT IT BU",
+        "rect": {
+          "x": 0,
+          "y": 1046,
+          "w": 1916,
+          "h": 2510
+        },
+        "fontFamily": "M, ui-monospace, monospace",
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "lineHeight": "24.65px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none",
+        "position": "relative",
+        "backgroundImage": "none"
+      },
+      "creedStick": {
+        "text": "NOBODY HERE IS HOLY. WE BUILT A SAINT OUT OF PLASTER AND RED LIGHT, AND FOR TWO NIGHTS THE BASS DECIDES HOW BRIGHT IT BU",
+        "rect": {
+          "x": 0,
+          "y": 1046,
+          "w": 1916,
+          "h": 1046
+        },
+        "fontFamily": "M, ui-monospace, monospace",
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "lineHeight": "24.65px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none",
+        "position": "sticky",
+        "backgroundImage": "none"
+      },
+      "creedH": {
+        "text": "NOBODY HERE IS HOLY. WE BUILT A SAINT OUT OF PLASTER AND RED LIGHT, AND FOR TWO NIGHTS THE BASS DECIDES HOW BRIGHT IT BU",
+        "rect": {
+          "x": 26,
+          "y": 1252,
+          "w": 1432,
+          "h": 256
+        },
+        "fontFamily": "M, ui-monospace, monospace",
+        "fontSize": "60.48px",
+        "fontWeight": "700",
+        "lineHeight": "64.1088px",
+        "letterSpacing": "-1.2096px",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none",
+        "position": "static",
+        "backgroundImage": "none"
+      },
+      "creedP": {
+        "text": "After our March warm-up, False Saint returns to the old brickworks for a full weekend. Ten guest artists and the house r",
+        "rect": {
+          "x": 26,
+          "y": 1561,
+          "w": 527,
+          "h": 358
+        },
+        "fontFamily": "I, system-ui, sans-serif",
+        "fontSize": "28.8px",
+        "fontWeight": "400",
+        "lineHeight": "39.744px",
+        "letterSpacing": "normal",
+        "color": "rgba(255, 255, 255, 0.42)",
+        "opacity": "1",
+        "transform": "none",
+        "position": "static",
+        "backgroundImage": "none"
+      },
+      "creedSeal": {
+        "text": "FALSE SAINT \u00b7 20/21 AUG 2027 \u00b7 CINDER HALL \u00b7",
+        "rect": {
+          "x": 557,
+          "y": 1607,
+          "w": 264,
+          "h": 264
+        },
+        "fontFamily": "M, ui-monospace, monospace",
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "lineHeight": "24.65px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "0",
+        "transform": "matrix(1.5, 0, 0, 1.5, 0, 0)",
+        "position": "static",
+        "backgroundImage": "none"
+      },
+      "creedLower": {
+        "text": "After our March warm-up, False Saint returns to the old brickworks for a full weekend. Ten guest artists and the house r",
+        "rect": {
+          "x": 26,
+          "y": 1561,
+          "w": 980,
+          "h": 358
+        },
+        "fontFamily": "M, ui-monospace, monospace",
+        "fontSize": "17px",
+        "fontWeight": "400",
+        "lineHeight": "24.65px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "opacity": "1",
+        "transform": "none",
+        "position": "static",
+        "backgroundImage": "none"
+      },
+      "heroWordmarkSpans": [
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "text": "False",
+          "rect": [
+            54,
+            375,
+            616,
+            291
+          ],
+          "font": "G, serif",
+          "size": "355px",
+          "color": "rgb(244, 244, 244)"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "",
+          "text": "Saint",
+          "rect": [
+            1284,
+            375,
+            579,
+            291
+          ],
+          "font": "G, serif",
+          "size": "355px",
+          "color": "rgb(244, 244, 244)"
+        },
+        {
+          "tag": "H1",
+          "cls": "sr-only",
+          "text": "False Saint",
+          "rect": [
+            -1,
+            1046,
+            1,
+            1
+          ],
+          "font": "M, ui-monospace, monospace",
+          "size": "34px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "publicImages": [
+        {
+          "src": "http://localhost:4173/assets/img/tag-600cac.webp",
+          "w": 420,
+          "h": 179
+        },
+        {
+          "src": "http://localhost:4173/assets/img/tag-600cac.webp",
+          "w": 420,
+          "h": 179
+        },
+        {
+          "src": "http://localhost:4173/assets/img/hall_base4-08b3e4.webp",
+          "w": 520,
+          "h": 290
+        },
+        {
+          "src": "http://localhost:4173/assets/img/st_front-405d16.webp",
+          "w": 900,
+          "h": 1088
+        },
+        {
+          "src": "http://localhost:4173/assets/img/g_room_nave-863da0.jpg",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "src": "http://localhost:4173/assets/img/g_room_crypt-62eb12.jpg",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "src": "http://localhost:4173/assets/img/ph_wall3-935094.webp",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "src": "http://localhost:4173/assets/img/mc-e5e40a.webp",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "src": "http://localhost:4173/assets/img/ph_booth2-7e37dc.webp",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "src": "http://localhost:4173/assets/img/ph_crowd2-580203.webp",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "src": "http://localhost:4173/assets/img/phone3-313b81.webp",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "src": "http://localhost:4173/assets/img/fs_hands2c-7dc9d8.webp",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "src": "http://localhost:4173/assets/img/hall_base4-fc3708.webp",
+          "w": 2400,
+          "h": 1339
+        }
+      ],
+      "webglRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "creedAtMid": {
+        "creedhRect": {
+          "x": 26,
+          "y": 205.828125,
+          "width": 1432.078125,
+          "height": 256.4375,
+          "top": 205.828125,
+          "right": 1458.078125,
+          "bottom": 462.265625,
+          "left": 26
+        },
+        "creedhLit": 19,
+        "creedhTotalWords": 25,
+        "creedpRect": {
+          "x": 26,
+          "y": 514.5625,
+          "width": 527,
+          "height": 357.609375,
+          "top": 514.5625,
+          "right": 553,
+          "bottom": 872.171875,
+          "left": 26
+        },
+        "creedpClass": "",
+        "creedpColor": "rgba(255, 255, 255, 0.52)",
+        "creedSealRect": {
+          "x": 601,
+          "y": 605.359375,
+          "width": 176,
+          "height": 176,
+          "top": 605.359375,
+          "right": 777,
+          "bottom": 781.359375,
+          "left": 601
+        },
+        "creedSealOpacity": "0.88",
+        "creedSealTransform": "matrix(1, 0, 0, 1, 0, 0)"
+      }
+    }
+  },
+  "errors": {
+    "live": {
+      "console": [],
+      "page": [],
+      "net": []
+    },
+    "local": {
+      "console": [],
+      "page": [],
+      "net": []
+    }
+  },
+  "captured": [
+    "live_desktop_gate_init.png",
+    "live_desktop_hero_begin.png",
+    "live_desktop_hero_mid.png",
+    "live_desktop_hero_complete.png",
+    "live_desktop_creed_entry.png",
+    "live_desktop_creed_reveal.png",
+    "live_desktop_creed_mid.png",
+    "live_desktop_creed_exit.png",
+    "live_desktop_lineup_init.png",
+    "live_desktop_lineup_full.png",
+    "live_desktop_timetable_init.png",
+    "live_desktop_turn_closed.png",
+    "live_desktop_turn_trans.png",
+    "live_desktop_turn_open_tp56.png",
+    "live_desktop_spread_init.png",
+    "live_desktop_spread_mid.png",
+    "live_desktop_stage_sp35.png",
+    "live_desktop_hall_init.png",
+    "live_desktop_tickets_init.png",
+    "live_desktop_faq_open.png",
+    "live_desktop_footer.png",
+    "live_mobile_hero.png",
+    "live_mobile_creed_mid.png",
+    "live_mobile_turn_tp56.png",
+    "live_mobile_stage_sp35.png",
+    "live_mobile_hall_init.png",
+    "live_mobile_footer.png",
+    "local_desktop_gate_init.png",
+    "local_desktop_hero_begin.png",
+    "local_desktop_hero_mid.png",
+    "local_desktop_hero_complete.png",
+    "local_desktop_creed_entry.png",
+    "local_desktop_creed_reveal.png",
+    "local_desktop_creed_mid.png",
+    "local_desktop_creed_exit.png",
+    "local_desktop_lineup_init.png",
+    "local_desktop_lineup_full.png",
+    "local_desktop_timetable_init.png",
+    "local_desktop_turn_closed.png",
+    "local_desktop_turn_trans.png",
+    "local_desktop_turn_open_tp56.png",
+    "local_desktop_spread_init.png",
+    "local_desktop_spread_mid.png",
+    "local_desktop_stage_sp35.png",
+    "local_desktop_hall_init.png",
+    "local_desktop_tickets_init.png",
+    "local_desktop_faq_open.png",
+    "local_desktop_footer.png",
+    "local_mobile_hero.png",
+    "local_mobile_creed_mid.png",
+    "local_mobile_turn_tp56.png",
+    "local_mobile_stage_sp35.png",
+    "local_mobile_hall_init.png",
+    "local_mobile_footer.png"
+  ]
+}
