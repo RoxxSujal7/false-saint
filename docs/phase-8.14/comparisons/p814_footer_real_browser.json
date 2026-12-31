@@ -1,0 +1,694 @@
+[
+  {
+    "mode": "live_headed_d3d11_desktop_footer",
+    "headless": false,
+    "args": [
+      "--use-gl=angle",
+      "--use-angle=d3d11",
+      "--ignore-gpu-blocklist"
+    ],
+    "viewport": "1916x1046@1x",
+    "screenshot": "live_headed_d3d11_desktop_footer.png",
+    "bestRoiLum": 5.22,
+    "samples": [
+      {
+        "sample": 0,
+        "roiLum": 5.22,
+        "roiRed": 5.4,
+        "roiP99": 255.0
+      },
+      {
+        "sample": 1,
+        "roiLum": 5.22,
+        "roiRed": 5.4,
+        "roiP99": 255.0
+      },
+      {
+        "sample": 2,
+        "roiLum": 5.22,
+        "roiRed": 5.4,
+        "roiP99": 255.0
+      },
+      {
+        "sample": 3,
+        "roiLum": 5.22,
+        "roiRed": 5.4,
+        "roiP99": 255.0
+      },
+      {
+        "sample": 4,
+        "roiLum": 5.22,
+        "roiRed": 5.4,
+        "roiP99": 255.0
+      },
+      {
+        "sample": 5,
+        "roiLum": 5.22,
+        "roiRed": 5.4,
+        "roiP99": 255.0
+      },
+      {
+        "sample": 6,
+        "roiLum": 5.22,
+        "roiRed": 5.4,
+        "roiP99": 255.0
+      },
+      {
+        "sample": 7,
+        "roiLum": 5.22,
+        "roiRed": 5.4,
+        "roiP99": 255.0
+      }
+    ],
+    "canvasInfo": {
+      "hidden": false,
+      "visState": "visible",
+      "scrollY": 20015,
+      "scrollH": 21061,
+      "footRect": [
+        0,
+        -0.0,
+        1901,
+        1046
+      ],
+      "footPos": "sticky",
+      "footBg": "rgba(0, 0, 0, 0)",
+      "footZ": "0",
+      "footCls": "sh",
+      "canvases": [
+        {
+          "id": "gl",
+          "cls": "",
+          "w": 1916,
+          "h": 1046,
+          "rect": [
+            0,
+            0,
+            1901,
+            1046
+          ],
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "z": "0",
+          "hasGL": true,
+          "lost": false,
+          "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "id": "",
+          "cls": "",
+          "w": 400,
+          "h": 500,
+          "rect": [
+            1475,
+            265,
+            400,
+            500
+          ],
+          "vis": "hidden",
+          "disp": "block",
+          "op": "1",
+          "z": "auto",
+          "hasGL": false,
+          "lost": null,
+          "renderer": null
+        },
+        {
+          "id": "",
+          "cls": "spr spr-row",
+          "w": 1849,
+          "h": 635,
+          "rect": [
+            26,
+            -14491,
+            1849,
+            635
+          ],
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "z": "3",
+          "hasGL": false,
+          "lost": null,
+          "renderer": null
+        },
+        {
+          "id": "wallc",
+          "cls": "",
+          "w": 790,
+          "h": 473,
+          "rect": [
+            511,
+            -4615,
+            884,
+            530
+          ],
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "z": "auto",
+          "hasGL": false,
+          "lost": null,
+          "renderer": null
+        },
+        {
+          "id": "wallc2",
+          "cls": "",
+          "w": 790,
+          "h": 473,
+          "rect": [
+            511,
+            -4615,
+            884,
+            530
+          ],
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "z": "auto",
+          "hasGL": false,
+          "lost": null,
+          "renderer": null
+        },
+        {
+          "id": "hdc",
+          "cls": "",
+          "w": 1076,
+          "h": 807,
+          "rect": [
+            26,
+            -2368,
+            1076,
+            807
+          ],
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "z": "auto",
+          "hasGL": false,
+          "lost": null,
+          "renderer": null
+        },
+        {
+          "id": "",
+          "cls": "spr spr-ring",
+          "w": 300,
+          "h": 150,
+          "rect": [
+            0,
+            -1156,
+            300,
+            150
+          ],
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "z": "3",
+          "hasGL": true,
+          "lost": false,
+          "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "id": "pwc",
+          "cls": "",
+          "w": 300,
+          "h": 40,
+          "rect": [
+            487,
+            1061,
+            1265,
+            40
+          ],
+          "vis": "hidden",
+          "disp": "block",
+          "op": "1",
+          "z": "auto",
+          "hasGL": false,
+          "lost": null,
+          "renderer": null
+        }
+      ]
+    },
+    "errors": {
+      "console": [],
+      "page": [
+        "Cannot read properties of null (reading 'setTransform')"
+      ],
+      "net": []
+    }
+  },
+  {
+    "mode": "live_headed_default_desktop_footer",
+    "headless": false,
+    "args": [],
+    "viewport": "1916x1046@1x",
+    "screenshot": "live_headed_default_desktop_footer.png",
+    "bestRoiLum": 5.22,
+    "samples": [
+      {
+        "sample": 0,
+        "roiLum": 5.22,
+        "roiRed": 5.4,
+        "roiP99": 255.0
+      },
+      {
+        "sample": 1,
+        "roiLum": 5.22,
+        "roiRed": 5.4,
+        "roiP99": 255.0
+      },
+      {
+        "sample": 2,
+        "roiLum": 5.22,
+        "roiRed": 5.4,
+        "roiP99": 255.0
+      },
+      {
+        "sample": 3,
+        "roiLum": 5.22,
+        "roiRed": 5.4,
+        "roiP99": 255.0
+      },
+      {
+        "sample": 4,
+        "roiLum": 5.22,
+        "roiRed": 5.4,
+        "roiP99": 255.0
+      },
+      {
+        "sample": 5,
+        "roiLum": 5.22,
+        "roiRed": 5.4,
+        "roiP99": 255.0
+      },
+      {
+        "sample": 6,
+        "roiLum": 5.22,
+        "roiRed": 5.4,
+        "roiP99": 255.0
+      },
+      {
+        "sample": 7,
+        "roiLum": 5.22,
+        "roiRed": 5.4,
+        "roiP99": 255.0
+      }
+    ],
+    "canvasInfo": {
+      "hidden": false,
+      "visState": "visible",
+      "scrollY": 20015,
+      "scrollH": 21061,
+      "footRect": [
+        0,
+        -0.0,
+        1901,
+        1046
+      ],
+      "footPos": "sticky",
+      "footBg": "rgba(0, 0, 0, 0)",
+      "footZ": "0",
+      "footCls": "sh",
+      "canvases": [
+        {
+          "id": "gl",
+          "cls": "",
+          "w": 1916,
+          "h": 1046,
+          "rect": [
+            0,
+            0,
+            1901,
+            1046
+          ],
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "z": "0",
+          "hasGL": true,
+          "lost": false,
+          "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "id": "",
+          "cls": "",
+          "w": 400,
+          "h": 500,
+          "rect": [
+            1475,
+            265,
+            400,
+            500
+          ],
+          "vis": "hidden",
+          "disp": "block",
+          "op": "1",
+          "z": "auto",
+          "hasGL": false,
+          "lost": null,
+          "renderer": null
+        },
+        {
+          "id": "wallc",
+          "cls": "",
+          "w": 790,
+          "h": 473,
+          "rect": [
+            511,
+            -4588,
+            884,
+            530
+          ],
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "z": "auto",
+          "hasGL": false,
+          "lost": null,
+          "renderer": null
+        },
+        {
+          "id": "wallc2",
+          "cls": "",
+          "w": 790,
+          "h": 473,
+          "rect": [
+            511,
+            -4588,
+            884,
+            530
+          ],
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "z": "auto",
+          "hasGL": false,
+          "lost": null,
+          "renderer": null
+        },
+        {
+          "id": "hdc",
+          "cls": "",
+          "w": 300,
+          "h": 150,
+          "rect": [
+            26,
+            -2368,
+            1076,
+            807
+          ],
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "z": "auto",
+          "hasGL": false,
+          "lost": null,
+          "renderer": null
+        },
+        {
+          "id": "",
+          "cls": "spr spr-ring",
+          "w": 1901,
+          "h": 764,
+          "rect": [
+            0,
+            -1156,
+            1901,
+            764
+          ],
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "z": "3",
+          "hasGL": false,
+          "lost": null,
+          "renderer": null
+        },
+        {
+          "id": "pwc",
+          "cls": "",
+          "w": 300,
+          "h": 40,
+          "rect": [
+            487,
+            1061,
+            1265,
+            40
+          ],
+          "vis": "hidden",
+          "disp": "block",
+          "op": "1",
+          "z": "auto",
+          "hasGL": false,
+          "lost": null,
+          "renderer": null
+        }
+      ]
+    },
+    "errors": {
+      "console": [],
+      "page": [],
+      "net": []
+    }
+  },
+  {
+    "mode": "live_headed_d3d11_mobile_footer",
+    "headless": false,
+    "args": [
+      "--use-gl=angle",
+      "--use-angle=d3d11",
+      "--ignore-gpu-blocklist"
+    ],
+    "viewport": "390x844@2x",
+    "screenshot": "live_headed_d3d11_mobile_footer.png",
+    "bestRoiLum": 4.38,
+    "samples": [
+      {
+        "sample": 0,
+        "roiLum": 4.38,
+        "roiRed": 4.76,
+        "roiP99": 241.0
+      },
+      {
+        "sample": 1,
+        "roiLum": 4.38,
+        "roiRed": 4.76,
+        "roiP99": 241.0
+      },
+      {
+        "sample": 2,
+        "roiLum": 4.38,
+        "roiRed": 4.76,
+        "roiP99": 241.0
+      },
+      {
+        "sample": 3,
+        "roiLum": 4.38,
+        "roiRed": 4.76,
+        "roiP99": 241.0
+      },
+      {
+        "sample": 4,
+        "roiLum": 4.38,
+        "roiRed": 4.76,
+        "roiP99": 241.0
+      },
+      {
+        "sample": 5,
+        "roiLum": 4.38,
+        "roiRed": 4.76,
+        "roiP99": 241.0
+      },
+      {
+        "sample": 6,
+        "roiLum": 4.38,
+        "roiRed": 4.76,
+        "roiP99": 241.0
+      },
+      {
+        "sample": 7,
+        "roiLum": 4.38,
+        "roiRed": 4.76,
+        "roiP99": 241.0
+      }
+    ],
+    "canvasInfo": {
+      "hidden": false,
+      "visState": "visible",
+      "scrollY": 16973,
+      "scrollH": 17846,
+      "footRect": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "footPos": "sticky",
+      "footBg": "rgba(0, 0, 0, 0)",
+      "footZ": "0",
+      "footCls": "",
+      "canvases": [
+        {
+          "id": "gl",
+          "cls": "",
+          "w": 780,
+          "h": 1688,
+          "rect": [
+            0,
+            0,
+            390,
+            844
+          ],
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "z": "0",
+          "hasGL": true,
+          "lost": false,
+          "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "id": "",
+          "cls": "",
+          "w": 300,
+          "h": 150,
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "vis": "hidden",
+          "disp": "block",
+          "op": "1",
+          "z": "auto",
+          "hasGL": false,
+          "lost": null,
+          "renderer": null
+        },
+        {
+          "id": "",
+          "cls": "spr spr-row",
+          "w": 716,
+          "h": 1914,
+          "rect": [
+            16,
+            -12346,
+            358,
+            957
+          ],
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "z": "3",
+          "hasGL": false,
+          "lost": null,
+          "renderer": null
+        },
+        {
+          "id": "wallc",
+          "cls": "",
+          "w": 935,
+          "h": 561,
+          "rect": [
+            -152,
+            -4707,
+            698,
+            418
+          ],
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "z": "auto",
+          "hasGL": false,
+          "lost": null,
+          "renderer": null
+        },
+        {
+          "id": "wallc2",
+          "cls": "",
+          "w": 935,
+          "h": 561,
+          "rect": [
+            -152,
+            -4707,
+            698,
+            418
+          ],
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "z": "auto",
+          "hasGL": false,
+          "lost": null,
+          "renderer": null
+        },
+        {
+          "id": "hdc",
+          "cls": "",
+          "w": 764,
+          "h": 807,
+          "rect": [
+            4,
+            -3092,
+            382,
+            404
+          ],
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "z": "auto",
+          "hasGL": false,
+          "lost": null,
+          "renderer": null
+        },
+        {
+          "id": "",
+          "cls": "spr spr-ring",
+          "w": 300,
+          "h": 150,
+          "rect": [
+            0,
+            -2021,
+            300,
+            150
+          ],
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "z": "3",
+          "hasGL": true,
+          "lost": false,
+          "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "id": "pwc",
+          "cls": "",
+          "w": 300,
+          "h": 40,
+          "rect": [
+            16,
+            907,
+            358,
+            24
+          ],
+          "vis": "hidden",
+          "disp": "block",
+          "op": "1",
+          "z": "auto",
+          "hasGL": false,
+          "lost": null,
+          "renderer": null
+        }
+      ]
+    },
+    "errors": {
+      "console": [],
+      "page": [
+        "Cannot read properties of null (reading 'setTransform')"
+      ],
+      "net": []
+    }
+  }
+]

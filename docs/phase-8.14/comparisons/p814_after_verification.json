@@ -1,0 +1,184 @@
+{
+  "errors": {
+    "console": [],
+    "consoleWarn": [],
+    "page": [],
+    "net": []
+  },
+  "initialCanvasCount": 6,
+  "afterCanvasCount": 8,
+  "loadedFonts": 8,
+  "scrollHeight": 21179,
+  "sectionHeights": {
+    "hero": 1046,
+    "creed": 2510,
+    "lineup": 1608,
+    "nights2": 1101,
+    "turn": 3347,
+    "spread": 2919,
+    "stage": 3661,
+    "hall": 3397,
+    "tickets": 1224,
+    "faq": 290,
+    "foot": 1046,
+    "stageDwell": 2615,
+    "ttGridGap": "4px",
+    "ttGridH": 635,
+    "spreadPad": "105px 26px 96px",
+    "spreadGridW": 1864
+  },
+  "viewports": [
+    {
+      "sw": 1920,
+      "iw": 1920,
+      "overflowX": false,
+      "vp": "1920x1080"
+    },
+    {
+      "sw": 1916,
+      "iw": 1916,
+      "overflowX": false,
+      "vp": "1916x1046"
+    },
+    {
+      "sw": 1440,
+      "iw": 1440,
+      "overflowX": false,
+      "vp": "1440x900"
+    },
+    {
+      "sw": 1280,
+      "iw": 1280,
+      "overflowX": false,
+      "vp": "1280x720"
+    },
+    {
+      "sw": 1024,
+      "iw": 1024,
+      "overflowX": false,
+      "vp": "1024x768"
+    },
+    {
+      "sw": 768,
+      "iw": 768,
+      "overflowX": false,
+      "vp": "768x1024"
+    },
+    {
+      "sw": 430,
+      "iw": 430,
+      "overflowX": false,
+      "vp": "430x932"
+    },
+    {
+      "sw": 390,
+      "iw": 390,
+      "overflowX": false,
+      "vp": "390x844"
+    },
+    {
+      "sw": 360,
+      "iw": 360,
+      "overflowX": false,
+      "vp": "360x800"
+    }
+  ],
+  "fiveCycleHeap": [
+    {
+      "cycle": 1,
+      "usedMB": 16.49
+    },
+    {
+      "cycle": 2,
+      "usedMB": 19.46
+    },
+    {
+      "cycle": 3,
+      "usedMB": 21.83
+    },
+    {
+      "cycle": 4,
+      "usedMB": 14.25
+    },
+    {
+      "cycle": 5,
+      "usedMB": 16.68
+    }
+  ],
+  "keyboard": {
+    "menuEscapeFocus": "mnb",
+    "smkPressed": "true",
+    "smrFilter": "none"
+  },
+  "reducedMotion": {
+    "matches": true,
+    "scrollBehavior": "auto",
+    "footPosition": "relative"
+  },
+  "beforeAfter": {
+    "desktop_timetable_init": {
+      "before_p813": {
+        "mae": 18.99,
+        "ssimPct": 70.51,
+        "histPct": 83.1,
+        "lumLive": 36.6,
+        "lumLocal": 35.74
+      },
+      "after_p814": {
+        "mae": 15.7,
+        "ssimPct": 77.17,
+        "histPct": 84.66,
+        "lumLive": 36.6,
+        "lumLocal": 38.16
+      }
+    },
+    "desktop_spread_mid": {
+      "before_p813": {
+        "mae": 17.87,
+        "ssimPct": 62.62,
+        "histPct": 83.28,
+        "lumLive": 17.95,
+        "lumLocal": 20.84
+      },
+      "after_p814": {
+        "mae": 17.25,
+        "ssimPct": 63.32,
+        "histPct": 83.12,
+        "lumLive": 17.95,
+        "lumLocal": 20.87
+      }
+    },
+    "desktop_turn_open_tp56_clean": {
+      "before_p813": {
+        "mae": 20.31,
+        "ssimPct": 43.11,
+        "histPct": 63.01,
+        "lumLive": 19.0,
+        "lumLocal": 16.09
+      },
+      "after_p814": {
+        "mae": 20.33,
+        "ssimPct": 43.11,
+        "histPct": 63.25,
+        "lumLive": 19.0,
+        "lumLocal": 15.72
+      }
+    }
+  },
+  "turnCrossCrop": {
+    "before_p813": {
+      "mae": 30.96,
+      "ssimPct": 46.26,
+      "histPct": 51.46,
+      "lumLive": 36.47,
+      "lumLocal": 19.68
+    },
+    "after_p814": {
+      "mae": 30.56,
+      "ssimPct": 46.81,
+      "histPct": 49.19,
+      "lumLive": 36.47,
+      "lumLocal": 17.24
+    }
+  }
+}
