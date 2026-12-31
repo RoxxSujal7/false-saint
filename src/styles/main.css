@@ -1679,7 +1679,7 @@ html.rv .creed-seal.in {
 .tt-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0;
+  gap: 4px;
   min-width: 0;
   transform: translate3d(0, var(--tpy, 0%), 0);
   opacity: var(--tt-op, 1);
@@ -1688,7 +1688,7 @@ html.rv .creed-seal.in {
 
 .room-card {
   padding: 32px clamp(20px, 2.4vw, 38px) 42px;
-  min-height: 580px;
+  min-height: 635px;
   min-width: 0;
   max-width: 100%;
   position: relative;
@@ -1963,7 +1963,7 @@ html.rv .creed-seal.in {
 #spread {
   position: relative;
   background: #000;
-  padding: 105px 24px 96px;
+  padding: 105px 26px 96px;
   overflow-x: clip;
 }
 

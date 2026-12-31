@@ -179,6 +179,12 @@ export class CrossStage {
 
       const crossGeo = buildFacetedCrossGeometry();
       const crossMat = createGunmetalCrossMaterial(this.ownedTextures);
+      // Turn-only obsidian-gloss scalar tuning (leaves THE MARK & Footer Cross untouched)
+      crossMat.color.setHex(0x8c929c);
+      crossMat.roughness = crossMat.roughnessMap ? 0.68 : 0.22;
+      crossMat.clearcoat = 0.72;
+      crossMat.clearcoatRoughness = 0.10;
+      crossMat.envMapIntensity = 2.4;
       crossMat.clippingPlanes = [this.crossClipPlane];
       crossMat.clipShadows = false;
       const crossMesh = new THREE.Mesh(crossGeo, crossMat);
