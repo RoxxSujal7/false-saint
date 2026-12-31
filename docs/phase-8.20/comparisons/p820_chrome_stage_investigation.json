@@ -1,0 +1,584 @@
+{
+  "chromeVersion": "159.0.8154.113",
+  "totalTrials": 12,
+  "blackCount": 0,
+  "renderedCount": 12,
+  "trials": [
+    {
+      "trial": 1,
+      "mode": "headed_fast",
+      "file": "chrome_stage_t01_headed_fast.png",
+      "stats": {
+        "meanRGB": [
+          61.55,
+          22.58,
+          25.61
+        ],
+        "maxRGB": [
+          255,
+          255,
+          255
+        ],
+        "nonzeroPct": 98.44,
+        "bytes": 1975193,
+        "size": [
+          1916,
+          1046
+        ],
+        "isBlack": false
+      },
+      "diag": {
+        "scrollY": 13079,
+        "visState": "visible",
+        "stageTop": -599.8,
+        "stageH": 3661,
+        "stickPos": "sticky",
+        "stickOpacity": "1",
+        "baseImgComplete": true,
+        "baseImgNat": [
+          2400,
+          1339
+        ],
+        "stageCanvasSize": [
+          300,
+          150
+        ],
+        "stageCanvasOpacity": "1",
+        "stageTitleColor": "rgb(255, 255, 255)",
+        "glLostEvents": [],
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "canvasCount": 7
+      },
+      "errors": [],
+      "retry": null
+    },
+    {
+      "trial": 2,
+      "mode": "headed_fast",
+      "file": "chrome_stage_t02_headed_fast.png",
+      "stats": {
+        "meanRGB": [
+          62.17,
+          22.7,
+          25.82
+        ],
+        "maxRGB": [
+          255,
+          255,
+          255
+        ],
+        "nonzeroPct": 98.44,
+        "bytes": 1984722,
+        "size": [
+          1916,
+          1046
+        ],
+        "isBlack": false
+      },
+      "diag": {
+        "scrollY": 10967,
+        "visState": "visible",
+        "stageTop": 1512.3,
+        "stageH": 3661,
+        "stickPos": "sticky",
+        "stickOpacity": "1",
+        "baseImgComplete": true,
+        "baseImgNat": [
+          2400,
+          1339
+        ],
+        "stageCanvasSize": [
+          300,
+          150
+        ],
+        "stageCanvasOpacity": "1",
+        "stageTitleColor": "rgb(255, 255, 255)",
+        "glLostEvents": [],
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "canvasCount": 7
+      },
+      "errors": [],
+      "retry": null
+    },
+    {
+      "trial": 3,
+      "mode": "headed_fast",
+      "file": "chrome_stage_t03_headed_fast.png",
+      "stats": {
+        "meanRGB": [
+          61.85,
+          22.67,
+          25.72
+        ],
+        "maxRGB": [
+          255,
+          255,
+          255
+        ],
+        "nonzeroPct": 98.44,
+        "bytes": 1981587,
+        "size": [
+          1916,
+          1046
+        ],
+        "isBlack": false
+      },
+      "diag": {
+        "scrollY": 10347,
+        "visState": "visible",
+        "stageTop": 2132.3,
+        "stageH": 3661,
+        "stickPos": "sticky",
+        "stickOpacity": "1",
+        "baseImgComplete": true,
+        "baseImgNat": [
+          2400,
+          1339
+        ],
+        "stageCanvasSize": [
+          300,
+          150
+        ],
+        "stageCanvasOpacity": "1",
+        "stageTitleColor": "rgb(255, 255, 255)",
+        "glLostEvents": [],
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "canvasCount": 6
+      },
+      "errors": [],
+      "retry": null
+    },
+    {
+      "trial": 4,
+      "mode": "headed_fast",
+      "file": "chrome_stage_t04_headed_fast.png",
+      "stats": {
+        "meanRGB": [
+          61.91,
+          22.67,
+          25.74
+        ],
+        "maxRGB": [
+          255,
+          255,
+          255
+        ],
+        "nonzeroPct": 98.44,
+        "bytes": 1979580,
+        "size": [
+          1916,
+          1046
+        ],
+        "isBlack": false
+      },
+      "diag": {
+        "scrollY": 9625,
+        "visState": "visible",
+        "stageTop": 2854.3,
+        "stageH": 3661,
+        "stickPos": "sticky",
+        "stickOpacity": "1",
+        "baseImgComplete": true,
+        "baseImgNat": [
+          2400,
+          1339
+        ],
+        "stageCanvasSize": [
+          300,
+          150
+        ],
+        "stageCanvasOpacity": "1",
+        "stageTitleColor": "rgb(255, 255, 255)",
+        "glLostEvents": [],
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "canvasCount": 7
+      },
+      "errors": [],
+      "retry": null
+    },
+    {
+      "trial": 5,
+      "mode": "headed_settled",
+      "file": "chrome_stage_t05_headed_settled.png",
+      "stats": {
+        "meanRGB": [
+          61.98,
+          22.69,
+          25.77
+        ],
+        "maxRGB": [
+          255,
+          255,
+          255
+        ],
+        "nonzeroPct": 98.44,
+        "bytes": 1983861,
+        "size": [
+          1916,
+          1046
+        ],
+        "isBlack": false
+      },
+      "diag": {
+        "scrollY": 13079,
+        "visState": "visible",
+        "stageTop": -599.8,
+        "stageH": 3661,
+        "stickPos": "sticky",
+        "stickOpacity": "1",
+        "baseImgComplete": true,
+        "baseImgNat": [
+          2400,
+          1339
+        ],
+        "stageCanvasSize": [
+          1901,
+          1046
+        ],
+        "stageCanvasOpacity": "1",
+        "stageTitleColor": "rgb(255, 255, 255)",
+        "glLostEvents": [],
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "canvasCount": 8
+      },
+      "errors": [],
+      "retry": null
+    },
+    {
+      "trial": 6,
+      "mode": "headed_settled",
+      "file": "chrome_stage_t06_headed_settled.png",
+      "stats": {
+        "meanRGB": [
+          61.95,
+          22.69,
+          25.76
+        ],
+        "maxRGB": [
+          255,
+          255,
+          255
+        ],
+        "nonzeroPct": 98.44,
+        "bytes": 1983391,
+        "size": [
+          1916,
+          1046
+        ],
+        "isBlack": false
+      },
+      "diag": {
+        "scrollY": 13079,
+        "visState": "visible",
+        "stageTop": -599.8,
+        "stageH": 3661,
+        "stickPos": "sticky",
+        "stickOpacity": "1",
+        "baseImgComplete": true,
+        "baseImgNat": [
+          2400,
+          1339
+        ],
+        "stageCanvasSize": [
+          1901,
+          1046
+        ],
+        "stageCanvasOpacity": "1",
+        "stageTitleColor": "rgb(255, 255, 255)",
+        "glLostEvents": [],
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "canvasCount": 8
+      },
+      "errors": [],
+      "retry": null
+    },
+    {
+      "trial": 7,
+      "mode": "headed_cdp",
+      "file": "chrome_stage_t07_headed_cdp.png",
+      "stats": {
+        "meanRGB": [
+          60.7,
+          23.68,
+          27.04
+        ],
+        "maxRGB": [
+          255,
+          255,
+          255
+        ],
+        "nonzeroPct": 98.44,
+        "bytes": 1875116,
+        "size": [
+          1916,
+          1046
+        ],
+        "isBlack": false
+      },
+      "diag": {
+        "scrollY": 13079,
+        "visState": "visible",
+        "stageTop": -599.8,
+        "stageH": 3661,
+        "stickPos": "sticky",
+        "stickOpacity": "1",
+        "baseImgComplete": true,
+        "baseImgNat": [
+          2400,
+          1339
+        ],
+        "stageCanvasSize": [
+          1901,
+          1046
+        ],
+        "stageCanvasOpacity": "1",
+        "stageTitleColor": "rgb(255, 255, 255)",
+        "glLostEvents": [],
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "canvasCount": 8
+      },
+      "errors": [],
+      "retry": null
+    },
+    {
+      "trial": 8,
+      "mode": "headed_cdp",
+      "file": "chrome_stage_t08_headed_cdp.png",
+      "stats": {
+        "meanRGB": [
+          60.08,
+          22.47,
+          26.02
+        ],
+        "maxRGB": [
+          255,
+          255,
+          255
+        ],
+        "nonzeroPct": 98.44,
+        "bytes": 1846728,
+        "size": [
+          1916,
+          1046
+        ],
+        "isBlack": false
+      },
+      "diag": {
+        "scrollY": 13079,
+        "visState": "visible",
+        "stageTop": -599.8,
+        "stageH": 3661,
+        "stickPos": "sticky",
+        "stickOpacity": "1",
+        "baseImgComplete": true,
+        "baseImgNat": [
+          2400,
+          1339
+        ],
+        "stageCanvasSize": [
+          1901,
+          1046
+        ],
+        "stageCanvasOpacity": "1",
+        "stageTitleColor": "rgb(255, 255, 255)",
+        "glLostEvents": [],
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "canvasCount": 8
+      },
+      "errors": [],
+      "retry": null
+    },
+    {
+      "trial": 9,
+      "mode": "headed_1440",
+      "file": "chrome_stage_t09_headed_1440.png",
+      "stats": {
+        "meanRGB": [
+          65.29,
+          24.9,
+          27.88
+        ],
+        "maxRGB": [
+          255,
+          255,
+          255
+        ],
+        "nonzeroPct": 98.95,
+        "bytes": 1387379,
+        "size": [
+          1440,
+          900
+        ],
+        "isBlack": false
+      },
+      "diag": {
+        "scrollY": 11667,
+        "visState": "visible",
+        "stageTop": -600.5,
+        "stageH": 3150,
+        "stickPos": "sticky",
+        "stickOpacity": "1",
+        "baseImgComplete": true,
+        "baseImgNat": [
+          2400,
+          1339
+        ],
+        "stageCanvasSize": [
+          1425,
+          900
+        ],
+        "stageCanvasOpacity": "1",
+        "stageTitleColor": "rgb(255, 255, 255)",
+        "glLostEvents": [],
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "canvasCount": 8
+      },
+      "errors": [],
+      "retry": null
+    },
+    {
+      "trial": 10,
+      "mode": "headed_1440",
+      "file": "chrome_stage_t10_headed_1440.png",
+      "stats": {
+        "meanRGB": [
+          64.34,
+          25.0,
+          28.69
+        ],
+        "maxRGB": [
+          255,
+          255,
+          255
+        ],
+        "nonzeroPct": 98.95,
+        "bytes": 1309782,
+        "size": [
+          1440,
+          900
+        ],
+        "isBlack": false
+      },
+      "diag": {
+        "scrollY": 11667,
+        "visState": "visible",
+        "stageTop": -600.5,
+        "stageH": 3150,
+        "stickPos": "sticky",
+        "stickOpacity": "1",
+        "baseImgComplete": true,
+        "baseImgNat": [
+          2400,
+          1339
+        ],
+        "stageCanvasSize": [
+          1425,
+          900
+        ],
+        "stageCanvasOpacity": "1",
+        "stageTitleColor": "rgb(255, 255, 255)",
+        "glLostEvents": [],
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "canvasCount": 8
+      },
+      "errors": [],
+      "retry": null
+    },
+    {
+      "trial": 11,
+      "mode": "headless_1916",
+      "file": "chrome_stage_t11_headless_1916.png",
+      "stats": {
+        "meanRGB": [
+          61.49,
+          22.35,
+          25.34
+        ],
+        "maxRGB": [
+          255,
+          255,
+          255
+        ],
+        "nonzeroPct": 98.43,
+        "bytes": 1971514,
+        "size": [
+          1916,
+          1046
+        ],
+        "isBlack": false
+      },
+      "diag": {
+        "scrollY": 13097,
+        "visState": "visible",
+        "stageTop": -600.2,
+        "stageH": 3661,
+        "stickPos": "sticky",
+        "stickOpacity": "1",
+        "baseImgComplete": true,
+        "baseImgNat": [
+          2400,
+          1339
+        ],
+        "stageCanvasSize": [
+          1916,
+          1046
+        ],
+        "stageCanvasOpacity": "1",
+        "stageTitleColor": "rgb(255, 255, 255)",
+        "glLostEvents": [],
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "canvasCount": 8
+      },
+      "errors": [],
+      "retry": null
+    },
+    {
+      "trial": 12,
+      "mode": "headless_1916",
+      "file": "chrome_stage_t12_headless_1916.png",
+      "stats": {
+        "meanRGB": [
+          61.13,
+          22.32,
+          25.23
+        ],
+        "maxRGB": [
+          255,
+          255,
+          255
+        ],
+        "nonzeroPct": 98.43,
+        "bytes": 1968842,
+        "size": [
+          1916,
+          1046
+        ],
+        "isBlack": false
+      },
+      "diag": {
+        "scrollY": 13097,
+        "visState": "visible",
+        "stageTop": -600.2,
+        "stageH": 3661,
+        "stickPos": "sticky",
+        "stickOpacity": "1",
+        "baseImgComplete": true,
+        "baseImgNat": [
+          2400,
+          1339
+        ],
+        "stageCanvasSize": [
+          1916,
+          1046
+        ],
+        "stageCanvasOpacity": "1",
+        "stageTitleColor": "rgb(255, 255, 255)",
+        "glLostEvents": [],
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "canvasCount": 8
+      },
+      "errors": [],
+      "retry": null
+    }
+  ]
+}
