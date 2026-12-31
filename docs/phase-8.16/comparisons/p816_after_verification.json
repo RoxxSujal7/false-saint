@@ -1,0 +1,591 @@
+{
+  "viewports": [
+    {
+      "docSW": 1920,
+      "innerW": 1920,
+      "horizOverflow": false,
+      "docSH": 21515,
+      "bodyRectH": 21514.58,
+      "docSH_minus_bodyRectH": 0.42,
+      "footOverflow": "hidden",
+      "ftopTopVP": 118.58,
+      "ftopHidden": false,
+      "endClipped": false,
+      "ttGridH": 635,
+      "spreadGridW": 1868,
+      "spreadGridH": 2428.47,
+      "floorMarginTop": "281.562px",
+      "wall": {
+        "w": 923,
+        "h": 607.23,
+        "ar": 1.52,
+        "pos": "50% 50%",
+        "natOk": true
+      },
+      "booth": {
+        "w": 450.5,
+        "h": 563.13,
+        "ar": 0.8,
+        "pos": "50% 50%",
+        "natOk": true
+      },
+      "floor": {
+        "w": 450.5,
+        "h": 563.13,
+        "ar": 0.8,
+        "pos": "50% 30%",
+        "natOk": true
+      },
+      "hands": {
+        "w": 1237.96,
+        "h": 696.35,
+        "ar": 1.7778,
+        "pos": "50% 60%",
+        "natOk": true
+      },
+      "stageH": 3780,
+      "creedH": 2592,
+      "turnH": 3456,
+      "name": "desktop_1920",
+      "dpr": 1
+    },
+    {
+      "docSW": 1916,
+      "innerW": 1916,
+      "horizOverflow": false,
+      "docSH": 21069,
+      "bodyRectH": 21068.53,
+      "docSH_minus_bodyRectH": 0.47,
+      "footOverflow": "hidden",
+      "ftopTopVP": 118.53,
+      "ftopHidden": false,
+      "endClipped": false,
+      "ttGridH": 635,
+      "spreadGridW": 1864,
+      "spreadGridH": 2423.77,
+      "floorMarginTop": "280.938px",
+      "wall": {
+        "w": 921,
+        "h": 605.91,
+        "ar": 1.52,
+        "pos": "50% 50%",
+        "natOk": true
+      },
+      "booth": {
+        "w": 449.5,
+        "h": 561.88,
+        "ar": 0.8,
+        "pos": "50% 50%",
+        "natOk": true
+      },
+      "floor": {
+        "w": 449.5,
+        "h": 561.88,
+        "ar": 0.8,
+        "pos": "50% 30%",
+        "natOk": true
+      },
+      "hands": {
+        "w": 1235.34,
+        "h": 694.88,
+        "ar": 1.7778,
+        "pos": "50% 60%",
+        "natOk": true
+      },
+      "stageH": 3661,
+      "creedH": 2510,
+      "turnH": 3347,
+      "name": "canonical_1916",
+      "dpr": 1
+    },
+    {
+      "docSW": 1440,
+      "innerW": 1440,
+      "horizOverflow": false,
+      "docSH": 18720,
+      "bodyRectH": 18719.7,
+      "docSH_minus_bodyRectH": 0.3,
+      "footOverflow": "hidden",
+      "ftopTopVP": 118.7,
+      "ftopHidden": false,
+      "endClipped": false,
+      "ttGridH": 635,
+      "spreadGridW": 1388,
+      "spreadGridH": 1969.98,
+      "floorMarginTop": "206.562px",
+      "wall": {
+        "w": 683,
+        "h": 449.33,
+        "ar": 1.52,
+        "pos": "50% 50%",
+        "natOk": true
+      },
+      "booth": {
+        "w": 330.5,
+        "h": 413.13,
+        "ar": 0.8,
+        "pos": "50% 50%",
+        "natOk": true
+      },
+      "floor": {
+        "w": 330.5,
+        "h": 413.13,
+        "ar": 0.8,
+        "pos": "50% 30%",
+        "natOk": true
+      },
+      "hands": {
+        "w": 918,
+        "h": 516.38,
+        "ar": 1.7778,
+        "pos": "50% 60%",
+        "natOk": true
+      },
+      "stageH": 3150,
+      "creedH": 2160,
+      "turnH": 2880,
+      "name": "desktop_1440",
+      "dpr": 1
+    },
+    {
+      "docSW": 1280,
+      "innerW": 1280,
+      "horizOverflow": false,
+      "docSH": 16164,
+      "bodyRectH": 16164.16,
+      "docSH_minus_bodyRectH": -0.16,
+      "footOverflow": "hidden",
+      "ftopTopVP": 119,
+      "ftopHidden": false,
+      "endClipped": false,
+      "ttGridH": 635,
+      "spreadGridW": 1228,
+      "spreadGridH": 1750.84,
+      "floorMarginTop": "181.562px",
+      "wall": {
+        "w": 603,
+        "h": 396.7,
+        "ar": 1.52,
+        "pos": "50% 50%",
+        "natOk": true
+      },
+      "booth": {
+        "w": 290.5,
+        "h": 363.13,
+        "ar": 0.8,
+        "pos": "50% 50%",
+        "natOk": true
+      },
+      "floor": {
+        "w": 290.5,
+        "h": 363.13,
+        "ar": 0.8,
+        "pos": "50% 30%",
+        "natOk": true
+      },
+      "hands": {
+        "w": 811.34,
+        "h": 456.38,
+        "ar": 1.7778,
+        "pos": "50% 60%",
+        "natOk": true
+      },
+      "stageH": 2520,
+      "creedH": 1728,
+      "turnH": 2304,
+      "name": "laptop_1280",
+      "dpr": 1
+    },
+    {
+      "docSW": 1024,
+      "innerW": 1024,
+      "horizOverflow": false,
+      "docSH": 16472,
+      "bodyRectH": 16472.39,
+      "docSH_minus_bodyRectH": -0.39,
+      "footOverflow": "hidden",
+      "ftopTopVP": 119,
+      "ftopHidden": false,
+      "endClipped": false,
+      "ttGridH": 635,
+      "spreadGridW": 972,
+      "spreadGridH": 1445.19,
+      "floorMarginTop": "141.562px",
+      "wall": {
+        "w": 475,
+        "h": 312.5,
+        "ar": 1.52,
+        "pos": "50% 50%",
+        "natOk": true
+      },
+      "booth": {
+        "w": 226.5,
+        "h": 283.13,
+        "ar": 0.8,
+        "pos": "50% 50%",
+        "natOk": true
+      },
+      "floor": {
+        "w": 226.5,
+        "h": 283.13,
+        "ar": 0.8,
+        "pos": "50% 30%",
+        "natOk": true
+      },
+      "hands": {
+        "w": 640.67,
+        "h": 360.38,
+        "ar": 1.7778,
+        "pos": "50% 60%",
+        "natOk": true
+      },
+      "stageH": 2688,
+      "creedH": 1843,
+      "turnH": 2458,
+      "name": "tablet_1024",
+      "dpr": 1
+    },
+    {
+      "docSW": 768,
+      "innerW": 768,
+      "horizOverflow": false,
+      "docSH": 18565,
+      "bodyRectH": 18565.03,
+      "docSH_minus_bodyRectH": -0.03,
+      "footOverflow": "hidden",
+      "ftopTopVP": 119,
+      "ftopHidden": false,
+      "endClipped": false,
+      "ttGridH": 635,
+      "spreadGridW": 736,
+      "spreadGridH": 1202.88,
+      "floorMarginTop": "104.688px",
+      "wall": {
+        "w": 357,
+        "h": 234.86,
+        "ar": 1.5201,
+        "pos": "50% 50%",
+        "natOk": true
+      },
+      "booth": {
+        "w": 167.5,
+        "h": 209.38,
+        "ar": 0.8,
+        "pos": "50% 50%",
+        "natOk": true
+      },
+      "floor": {
+        "w": 167.5,
+        "h": 209.38,
+        "ar": 0.8,
+        "pos": "50% 30%",
+        "natOk": true
+      },
+      "hands": {
+        "w": 483.34,
+        "h": 271.88,
+        "ar": 1.7778,
+        "pos": "50% 60%",
+        "natOk": true
+      },
+      "stageH": 3584,
+      "creedH": 2458,
+      "turnH": 3277,
+      "name": "tablet_768",
+      "dpr": 1
+    },
+    {
+      "docSW": 430,
+      "innerW": 430,
+      "horizOverflow": false,
+      "docSH": 18173,
+      "bodyRectH": 18172.92,
+      "docSH_minus_bodyRectH": 0.08,
+      "footOverflow": "hidden",
+      "ftopTopVP": 84.92,
+      "ftopHidden": false,
+      "endClipped": false,
+      "ttGridH": 895,
+      "spreadGridW": 398,
+      "spreadGridH": 2920.3,
+      "floorMarginTop": "0px",
+      "wall": {
+        "w": 398,
+        "h": 261.83,
+        "ar": 1.5201,
+        "pos": "50% 50%",
+        "natOk": true
+      },
+      "booth": {
+        "w": 398,
+        "h": 497.5,
+        "ar": 0.8,
+        "pos": "50% 50%",
+        "natOk": true
+      },
+      "floor": {
+        "w": 398,
+        "h": 497.5,
+        "ar": 0.8,
+        "pos": "50% 30%",
+        "natOk": true
+      },
+      "hands": {
+        "w": 397.91,
+        "h": 223.82,
+        "ar": 1.7778,
+        "pos": "50% 42%",
+        "natOk": true
+      },
+      "stageH": 3262,
+      "creedH": 1584,
+      "turnH": 2982,
+      "name": "mobile_430",
+      "dpr": 2
+    },
+    {
+      "docSW": 390,
+      "innerW": 390,
+      "horizOverflow": false,
+      "docSH": 17171,
+      "bodyRectH": 17170.8,
+      "docSH_minus_bodyRectH": 0.2,
+      "footOverflow": "hidden",
+      "ftopTopVP": 84.8,
+      "ftopHidden": false,
+      "endClipped": false,
+      "ttGridH": 881,
+      "spreadGridW": 358,
+      "spreadGridH": 2681.48,
+      "floorMarginTop": "0px",
+      "wall": {
+        "w": 358,
+        "h": 235.52,
+        "ar": 1.5201,
+        "pos": "50% 50%",
+        "natOk": true
+      },
+      "booth": {
+        "w": 358,
+        "h": 447.5,
+        "ar": 0.8,
+        "pos": "50% 50%",
+        "natOk": true
+      },
+      "floor": {
+        "w": 358,
+        "h": 447.5,
+        "ar": 0.8,
+        "pos": "50% 30%",
+        "natOk": true
+      },
+      "hands": {
+        "w": 357.92,
+        "h": 201.33,
+        "ar": 1.7778,
+        "pos": "50% 42%",
+        "natOk": true
+      },
+      "stageH": 2954,
+      "creedH": 1435,
+      "turnH": 2701,
+      "name": "mobile_390",
+      "dpr": 2
+    },
+    {
+      "docSW": 360,
+      "innerW": 360,
+      "horizOverflow": false,
+      "docSH": 16724,
+      "bodyRectH": 16723.98,
+      "docSH_minus_bodyRectH": 0.02,
+      "footOverflow": "hidden",
+      "ftopTopVP": 84.98,
+      "ftopHidden": false,
+      "endClipped": false,
+      "ttGridH": 894,
+      "spreadGridW": 328,
+      "spreadGridH": 2551.63,
+      "floorMarginTop": "0px",
+      "wall": {
+        "w": 328,
+        "h": 215.78,
+        "ar": 1.5201,
+        "pos": "50% 50%",
+        "natOk": true
+      },
+      "booth": {
+        "w": 328,
+        "h": 410,
+        "ar": 0.8,
+        "pos": "50% 50%",
+        "natOk": true
+      },
+      "floor": {
+        "w": 328,
+        "h": 410,
+        "ar": 0.8,
+        "pos": "50% 30%",
+        "natOk": true
+      },
+      "hands": {
+        "w": 326.27,
+        "h": 183.53,
+        "ar": 1.7778,
+        "pos": "50% 42%",
+        "natOk": true
+      },
+      "stageH": 2800,
+      "creedH": 1360,
+      "turnH": 2560,
+      "name": "mobile_360",
+      "dpr": 2
+    }
+  ],
+  "runtime": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "pageErrors": [],
+    "netErrors": [],
+    "fonts": "8/8",
+    "canvases": "6->8",
+    "footVisAtTop": false,
+    "menuEscape": [
+      true,
+      true
+    ],
+    "smkFlip": [
+      "false",
+      "true",
+      "false"
+    ]
+  },
+  "heap": [
+    8.92,
+    9.09,
+    9.26,
+    9.48,
+    9.68
+  ],
+  "reducedMotion": {
+    "footPos": "relative",
+    "footOv": "hidden",
+    "docSH": 21069,
+    "bodyRectH": 21068.53
+  },
+  "afterSpread": {
+    "docSH": 21069,
+    "bodyRectH": 21068.53,
+    "gridW": 1864,
+    "gridH": 2423.77,
+    "gridRows": "635.297px 872.203px 724.266px",
+    "gridGap": "96px 22px",
+    "sections": {
+      "hero": {
+        "docTop": 0,
+        "docBot": 1046,
+        "h": 1046
+      },
+      "creed": {
+        "docTop": 1046,
+        "docBot": 3556.39,
+        "h": 2510.39
+      },
+      "lineup": {
+        "docTop": 3556.39,
+        "docBot": 5164.22,
+        "h": 1607.83
+      },
+      "nights2": {
+        "docTop": 5164.22,
+        "docBot": 6265.22,
+        "h": 1101
+      },
+      "turn": {
+        "docTop": 6265.22,
+        "docBot": 9612.41,
+        "h": 3347.19
+      },
+      "spread": {
+        "docTop": 9612.41,
+        "docBot": 12496.83,
+        "h": 2884.42
+      },
+      "stage": {
+        "docTop": 12496.83,
+        "docBot": 16157.83,
+        "h": 3661
+      },
+      "hall": {
+        "docTop": 15111.83,
+        "docBot": 18508.88,
+        "h": 3397.05
+      },
+      "tickets": {
+        "docTop": 18508.88,
+        "docBot": 19732.53,
+        "h": 1223.66
+      },
+      "faq": {
+        "docTop": 19732.53,
+        "docBot": 20022.53,
+        "h": 290
+      },
+      "foot": {
+        "docTop": 11518,
+        "docBot": 12564,
+        "h": 1046
+      }
+    }
+  },
+  "cropMetrics": {
+    "sp-wall": {
+      "before": {
+        "mae": 18.98,
+        "ssim": 63.14
+      },
+      "after": {
+        "mae": 17.88,
+        "ssim": 66.96
+      },
+      "dMae": -1.1,
+      "dSsim": 3.82
+    },
+    "sp-booth": {
+      "before": {
+        "mae": 33.34,
+        "ssim": 44.55
+      },
+      "after": {
+        "mae": 31.48,
+        "ssim": 47.97
+      },
+      "dMae": -1.86,
+      "dSsim": 3.42
+    },
+    "sp-floor": {
+      "before": {
+        "mae": 23.35,
+        "ssim": 66.2
+      },
+      "after": {
+        "mae": 21.93,
+        "ssim": 69.71
+      },
+      "dMae": -1.42,
+      "dSsim": 3.51
+    },
+    "sp-hands": {
+      "before": {
+        "mae": 50.7,
+        "ssim": 35.25
+      },
+      "after": {
+        "mae": 29.96,
+        "ssim": 64.86
+      },
+      "dMae": -20.74,
+      "dSsim": 29.61
+    }
+  }
+}
