@@ -6,11 +6,17 @@ export class SaintStage {
   private scene: THREE.Scene | null = null;
   private camera: THREE.PerspectiveCamera | null = null;
   private saintGroup: THREE.Group | null = null;
+  private ambientLight: THREE.AmbientLight | null = null;
+  private coolFillLight: THREE.DirectionalLight | null = null;
   private keyLight: THREE.DirectionalLight | null = null;
   private wingWhiteLight: THREE.DirectionalLight | null = null;
   private rimLight: THREE.PointLight | null = null;
   private backLight: THREE.PointLight | null = null;
   private leftShoulderRim: THREE.PointLight | null = null;
+  private creedMixUniform = { value: 0 };
+  private heroColor = new THREE.Color(0xb896a2);
+  private creedColor = new THREE.Color(0x460712);
+  private lineupColor = new THREE.Color(0x7c1428);
   private footerCrossGroup: THREE.Group | null = null;
   private footerRingGroup: THREE.Group | null = null;
   private footerGlowMat: THREE.ShaderMaterial | null = null;
@@ -101,11 +107,14 @@ export class SaintStage {
     this.scene = null;
     this.camera = null;
     this.saintGroup = null;
+    this.ambientLight = null;
+    this.coolFillLight = null;
     this.keyLight = null;
     this.wingWhiteLight = null;
     this.rimLight = null;
     this.backLight = null;
     this.leftShoulderRim = null;
+    this.creedMixUniform.value = 0;
     this.footerCrossGroup = null;
     this.footerRingGroup = null;
     this.footerGlowMat = null;
@@ -182,7 +191,7 @@ export class SaintStage {
       const saintGroup = new THREE.Group();
       scene.add(saintGroup);
 
-      // Elliptical right-wing flare + subtle crimson halftone dot aura + horizontal wind-shear scanlines (3W-03)
+      // Elliptical right-wing flare + subtle horizontal wind-shear scanlines (halftone moved strictly behind "Saint" in CSS)
       const streakGeo = new THREE.PlaneGeometry(6.8, 5.2);
       const streakMat = new THREE.ShaderMaterial({
         transparent: true,
@@ -212,15 +221,10 @@ export class SaintStage {
             float r2 = dot(p * vec2(1.0, 1.1), p * vec2(1.0, 1.1));
             float outer = exp(-r2 * 2.6) * smoothstep(1.0, 0.16, length(p));
             float core = exp(-dot((p - vec2(-0.10, 0.12)) * vec2(2.1, 2.7), (p - vec2(-0.10, 0.12)) * vec2(2.1, 2.7)));
-            float scanPhase = uReduced > 0.5 ? 0.0 : uTime * 1.4;
-            float scan = 0.90 + 0.10 * sin(p.y * 120.0 + scanPhase);
-            // Subtle crimson halftone dot patch tucked tightly behind S/a of "Saint" (matches p83/p84 live)
-            vec2 htCell = fract(vUv * vec2(74.0, 56.0)) - 0.5;
-            float htDot = 1.0 - smoothstep(0.14, 0.28, length(htCell));
-            float htZone = exp(-dot((p - vec2(0.06, -0.06)) * vec2(4.0, 3.6), (p - vec2(0.06, -0.06)) * vec2(4.0, 3.6)));
-            float htGlow = htDot * htZone * 0.18 * (0.78 + 0.22 * sin(uTime * 0.7));
-            float shimmer = 0.90 + 0.10 * sin(p.y * 12.0 + uTime * 0.55);
-            float glow = ((outer * 0.44 + core * 0.46) * shimmer * scan + htGlow) * (0.52 + uEnergy * 0.36) * uAlpha;
+            float animT = uReduced > 0.5 ? 0.0 : uTime;
+            float scan = 0.90 + 0.10 * sin(p.y * 120.0 + animT * 1.4);
+            float shimmer = 0.92 + 0.08 * sin(p.y * 12.0 + animT * 0.55);
+            float glow = (outer * 0.42 + core * 0.44) * shimmer * scan * (0.50 + uEnergy * 0.36) * uAlpha;
             vec3 col = mix(vec3(0.92, 0.08, 0.32), vec3(1.0, 0.42, 0.68), clamp(core * 0.72, 0.0, 1.0));
             gl_FragColor = vec4(col * glow, clamp(glow, 0.0, 1.0));
           }
@@ -352,6 +356,8 @@ export class SaintStage {
       this.scene = scene;
       this.camera = camera;
       this.saintGroup = saintGroup;
+      this.ambientLight = ambient;
+      this.coolFillLight = coolFill;
       this.keyLight = keyLight;
       this.wingWhiteLight = wingWhiteLight;
       this.rimLight = rimLight;
@@ -678,6 +684,33 @@ export class SaintStage {
       emissiveIntensity: 0.24,
       side: THREE.FrontSide,
     });
+    const creedMixUniform = this.creedMixUniform;
+    frontMat.customProgramCacheKey = () => 'saint-front-rim-v1';
+    frontMat.onBeforeCompile = (shader) => {
+      shader.uniforms.uCreedMix = creedMixUniform;
+      shader.fragmentShader = `uniform float uCreedMix;\n` + shader.fragmentShader;
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <emissivemap_fragment>',
+        `#include <emissivemap_fragment>
+        if (uCreedMix > 0.001) {
+          vec3 nRim = normalize(normal);
+          vec3 vRim = normalize(vViewPosition);
+          float ndv = clamp(abs(dot(nRim, vRim)), 0.0, 1.0);
+          float rim = pow(max(1.0 - ndv, 1e-4), 4.6);
+          // Damp grazing edges near image borders and modulate by untinted map luminance so relief reads cleanly
+          float edgeFade = smoothstep(0.03, 0.16, vMapUv.x) * smoothstep(0.97, 0.84, vMapUv.x) * smoothstep(0.02, 0.14, vMapUv.y);
+          #ifdef USE_MAP
+            vec3 rawTex = texture2D(map, vMapUv).rgb;
+            float texLum = dot(rawTex, vec3(0.299, 0.587, 0.114));
+          #else
+            float texLum = 0.5;
+          #endif
+          float detailMod = 0.45 + 0.95 * smoothstep(0.05, 0.55, texLum);
+          float headWeight = smoothstep(0.08, 0.72, vMapUv.y);
+          totalEmissiveRadiance += vec3(0.92, 0.04, 0.16) * (rim * 1.85 * edgeFade * detailMod * (0.45 + 0.55 * headWeight)) * uCreedMix;
+        }`,
+      );
+    };
     this.frontMat = frontMat;
 
     const bustMesh = new THREE.Mesh(geo, frontMat);
@@ -905,24 +938,34 @@ export class SaintStage {
         this.embers.rotation.y = this.reducedMotion ? 0 : timeSec * 0.028;
       }
 
-      // Hero centered (subtle higher/larger Hero-only lift matching live cy=372) -> Creed high-right silhouette -> Lineup pulls inward
+      // Hero centered (subtle higher/larger Hero-only lift matching live cy=372) -> Creed high-right rim-lit silhouette -> Lineup pulls inward
       const isTabletPortrait = w <= 820 && !isMobile;
       const heroLift = (1 - easedShift) * (isMobile ? 0.22 : isTabletPortrait ? 0.62 : 0.24);
       const heroScaleBoost = (1 - easedShift) * (isMobile ? 0.0 : isTabletPortrait ? -0.10 : 0.07);
-      const targetX = easedShift * (isMobile ? 0.55 : 2.80) - lineupEnter * (isMobile ? 0.0 : 0.42);
-      const targetY = (isMobile ? 0.42 : 0.08) + heroLift - easedShift * (isMobile ? 0.16 : 0.44) + lineupEnter * (isMobile ? 0.0 : 0.24);
-      const targetRotY = -0.05 - easedShift * 0.89 + lineupEnter * (isMobile ? 0.0 : 0.24) + this.pointerX * 0.08 + (this.reducedMotion ? 0 : Math.sin(timeSec * 0.4) * 0.025);
+      const creedLift = easedShift * (1 - lineupEnter) * (isMobile ? 0.12 : 0.36);
+      const targetX = easedShift * (isMobile ? 0.55 : 2.55) - lineupEnter * (isMobile ? 0.0 : 0.42);
+      const targetY = (isMobile ? 0.42 : 0.08) + heroLift + creedLift - easedShift * (isMobile ? 0.16 : 0.44) + lineupEnter * (isMobile ? 0.0 : 0.24);
+      const targetRotY = -0.05 - easedShift * (isMobile ? 0.48 : 0.62) + lineupEnter * (isMobile ? 0.0 : 0.20) + this.pointerX * 0.08 + (this.reducedMotion ? 0 : Math.sin(timeSec * 0.4) * 0.025);
       const targetRotX = 0.045 + this.pointerY * 0.04 + easedShift * 0.04;
 
       this.saintGroup.position.x = targetX;
       this.saintGroup.position.y = targetY;
       this.saintGroup.rotation.y = targetRotY;
       this.saintGroup.rotation.x = targetRotX;
-      this.saintGroup.scale.setScalar((isMobile ? 0.86 : 1.03) + heroScaleBoost + easedShift * 0.20 - lineupEnter * (isMobile ? 0.0 : 0.24) + energy * 0.03);
+      this.saintGroup.scale.setScalar((isMobile ? 0.86 : 1.03) + heroScaleBoost + easedShift * 0.24 - lineupEnter * (isMobile ? 0.0 : 0.24) + energy * 0.03);
 
-      // Dramatic Hero chiaroscuro -> deep velvety black + crimson-magenta rim profile in Creed -> subtle red glow behind Lineup
-      const creedDark = Math.max(0.03, 1 - easedShift * 0.96);
+      // Dramatic Hero chiaroscuro -> deep velvety black + crimson rim profile in Creed -> subtle red glow behind Lineup
+      const creedDark = Math.max(0.06, 1 - easedShift * 0.94);
       const lineupDim = 1 - lineupEnter * 0.36;
+      const creedRimFactor = easedShift * (1 - lineupEnter * 0.65) * (isMobile ? 0.15 : 1.0) * alpha;
+      this.creedMixUniform.value = creedRimFactor;
+
+      if (this.ambientLight) {
+        this.ambientLight.intensity = 0.14 * (0.20 + 0.80 * (1 - easedShift * (1 - lineupEnter * 0.5)));
+      }
+      if (this.coolFillLight) {
+        this.coolFillLight.intensity = 0.14 * (0.15 + 0.85 * (1 - easedShift * (1 - lineupEnter)));
+      }
       if (this.keyLight) {
         this.keyLight.intensity = (0.90 + energy * 1.9 + breath * 0.14) * creedDark * lineupDim * alpha;
       }
@@ -933,14 +976,17 @@ export class SaintStage {
         this.leftShoulderRim.intensity = (9.5 + energy * 4.0) * Math.max(0, 1 - easedShift * 1.35) * alpha;
       }
       if (this.rimLight) {
-        this.rimLight.intensity = (13.5 + energy * 20) * (0.24 + 0.76 * creedDark) * lineupDim * alpha;
-        this.rimLight.position.x = 2.4 + Math.sin(timeSec * 0.75) * 0.38;
+        // Tuck rimLight behind forehead during Creed to eliminate flat front red forehead wash
+        this.rimLight.position.x = 2.4 + Math.sin(timeSec * 0.75) * 0.38 + easedShift * 1.1;
+        this.rimLight.position.z = 1.8 - easedShift * 2.95;
+        this.rimLight.intensity = (13.5 + energy * 20) * (0.14 + 0.86 * creedDark) * lineupDim * alpha;
       }
       if (this.backLight) {
-        this.backLight.intensity = (26 + easedShift * 10 + energy * 18) * lineupDim * alpha;
+        this.backLight.intensity = (24 + easedShift * 14 + energy * 18) * lineupDim * alpha;
       }
 
       if (this.frontMat) {
+        this.frontMat.color.copy(this.heroColor).lerp(this.creedColor, easedShift).lerp(this.lineupColor, lineupEnter * 0.65);
         this.frontMat.opacity = alpha * (1 - lineupEnter * 0.28);
         this.frontMat.emissiveIntensity = (0.24 + energy * 0.22) * Math.max(0, 1 - easedShift * 1.35) * alpha;
       }
@@ -1148,9 +1194,15 @@ export class SaintStage {
       this.wingWhiteLight.intensity = 1.4;
       this.wingWhiteLight.color.setHex(0xe8eef6);
     }
-    if (this.rimLight) this.rimLight.intensity = 26 + bass * 18;
+    if (this.ambientLight) this.ambientLight.intensity = 0.14;
+    if (this.coolFillLight) this.coolFillLight.intensity = 0.14;
+    if (this.rimLight) {
+      this.rimLight.position.set(2.5, 1.4, 1.8);
+      this.rimLight.intensity = 26 + bass * 18;
+    }
     if (this.backLight) this.backLight.intensity = 22 + bass * 14;
     if (this.leftShoulderRim) this.leftShoulderRim.intensity = 0;
+    this.creedMixUniform.value = 0;
 
     this.renderer.render(this.scene, this.camera);
   }
