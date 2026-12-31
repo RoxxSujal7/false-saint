@@ -1,0 +1,1676 @@
+{
+  "ver": "159.0.8154.113",
+  "err": [],
+  "warn": [],
+  "pageErr": [],
+  "netErr": [],
+  "fonts": {
+    "loaded": 8,
+    "total": 8
+  },
+  "canvases": {
+    "beforeScroll": 6,
+    "afterScroll": 8,
+    "webgl": {
+      "total": 8,
+      "gl": 6,
+      "d2": 2
+    }
+  },
+  "images": {
+    "total": 13,
+    "bad": []
+  },
+  "interactions768": {
+    "sndPressedAfterToggle": "true",
+    "menuOpen": true,
+    "menuClosed": true,
+    "focusAfterEsc": "mnb",
+    "activePause": {
+      "text": "II\nPAUSE",
+      "w": 74.44,
+      "track": 80,
+      "fits": true
+    },
+    "tab2Selected": "true",
+    "faqExpanded": "true",
+    "smkPressed": "true",
+    "smkFlipped": true
+  },
+  "heapCycles": [
+    15.58,
+    15.56,
+    15.35,
+    15.56,
+    15.94
+  ],
+  "tabletMatrix": {
+    "759x1024": {
+      "iw": 759,
+      "ih": 1024,
+      "docSW": 744,
+      "docSH": 18116,
+      "ov": false,
+      "hwmTop": 78,
+      "barBottom": 76,
+      "hwmClear": 2,
+      "luH": 1550.9,
+      "luOv": false,
+      "luMaxH": 44.2,
+      "luMinGap": -314.3,
+      "luTrack5": null,
+      "luPlayW": 58.2,
+      "ttH": 452.7,
+      "ttCols": "712px",
+      "ttGap": "4px",
+      "ttMaxNameH": 33.4,
+      "ttOv": false,
+      "ttTimeMax": 84.3,
+      "ttTrack1": 88,
+      "spGW": 712,
+      "spGH": 1808.8,
+      "spGap": "36px",
+      "spStripDisp": "flex",
+      "smkCenter": {
+        "rx": 0.48,
+        "ry": 0.355,
+        "w": 107.3
+      },
+      "spFigs": [
+        {
+          "cls": "sp-mark in",
+          "w": 712,
+          "h": 1013.3,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-wall in",
+          "w": 561.7,
+          "h": 759.5,
+          "ar": 0.769,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-booth in",
+          "w": 561.7,
+          "h": 759.5,
+          "ar": 0.769,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-floor in",
+          "w": 561.7,
+          "h": 759.5,
+          "ar": 0.769,
+          "mt": "0px",
+          "objPos": "50% 30%"
+        },
+        {
+          "cls": "sp-hands",
+          "w": 560.9,
+          "h": 758.5,
+          "ar": 0.769,
+          "mt": "0px",
+          "objPos": "50% 42%"
+        },
+        {
+          "cls": "sp-rule",
+          "w": 560.9,
+          "h": 758.5,
+          "ar": 1,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        }
+      ],
+      "tixCols": "512px",
+      "tixColCount": 1,
+      "tixH": 1722.9,
+      "faqCols": "512px",
+      "faqH": 332,
+      "creedH": 1740.8,
+      "turnH": 3276.8,
+      "stageH": 3584,
+      "footH": 1024,
+      "footOv": "hidden"
+    },
+    "760x1024": {
+      "iw": 760,
+      "ih": 1024,
+      "docSW": 745,
+      "docSH": 18118,
+      "ov": false,
+      "hwmTop": 78,
+      "barBottom": 76,
+      "hwmClear": 2,
+      "luH": 1550.9,
+      "luOv": false,
+      "luMaxH": 44.2,
+      "luMinGap": -314.3,
+      "luTrack5": null,
+      "luPlayW": 58.2,
+      "ttH": 452.7,
+      "ttCols": "713px",
+      "ttGap": "4px",
+      "ttMaxNameH": 33.4,
+      "ttOv": false,
+      "ttTimeMax": 84.3,
+      "ttTrack1": 88,
+      "spGW": 713,
+      "spGH": 1811,
+      "spGap": "36px",
+      "spStripDisp": "flex",
+      "smkCenter": {
+        "rx": 0.48,
+        "ry": 0.355,
+        "w": 107.6
+      },
+      "spFigs": [
+        {
+          "cls": "sp-mark in",
+          "w": 713,
+          "h": 1014.5,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-wall in",
+          "w": 562.4,
+          "h": 760.5,
+          "ar": 0.769,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-booth in",
+          "w": 562.4,
+          "h": 760.5,
+          "ar": 0.769,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-floor in",
+          "w": 562.4,
+          "h": 760.5,
+          "ar": 0.769,
+          "mt": "0px",
+          "objPos": "50% 30%"
+        },
+        {
+          "cls": "sp-hands",
+          "w": 562.4,
+          "h": 760.5,
+          "ar": 0.769,
+          "mt": "0px",
+          "objPos": "50% 42%"
+        },
+        {
+          "cls": "sp-rule",
+          "w": 562.4,
+          "h": 760.5,
+          "ar": 1,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        }
+      ],
+      "tixCols": "512px",
+      "tixColCount": 1,
+      "tixH": 1722.9,
+      "faqCols": "512px",
+      "faqH": 332,
+      "creedH": 1740.8,
+      "turnH": 3276.8,
+      "stageH": 3584,
+      "footH": 1024,
+      "footOv": "hidden"
+    },
+    "761x1024": {
+      "iw": 761,
+      "ih": 1024,
+      "docSW": 746,
+      "docSH": 17859,
+      "ov": false,
+      "hwmTop": 97.3,
+      "barBottom": 72,
+      "hwmClear": 25.3,
+      "luH": 1333,
+      "luOv": false,
+      "luMaxH": 35,
+      "luMinGap": 10,
+      "luTrack5": 80,
+      "luPlayW": 58.2,
+      "ttH": 440,
+      "ttCols": "355px 355px",
+      "ttGap": "4px",
+      "ttMaxNameH": 21.4,
+      "ttOv": false,
+      "ttTimeMax": 54,
+      "ttTrack1": 70,
+      "spGW": 714,
+      "spGH": 1935.9,
+      "spGap": "56px 10.654px",
+      "spStripDisp": "contents",
+      "smkCenter": {
+        "rx": 0.48,
+        "ry": 0.355,
+        "w": 72.2
+      },
+      "spFigs": [
+        {
+          "cls": "sp-mark in",
+          "w": 351.7,
+          "h": 587.5,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-wall in",
+          "w": 351.7,
+          "h": 381.1,
+          "ar": 1,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-booth in",
+          "w": 351.7,
+          "h": 469,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-floor in",
+          "w": 351.7,
+          "h": 469,
+          "ar": 0.8,
+          "mt": "109.891px",
+          "objPos": "50% 30%"
+        },
+        {
+          "cls": "sp-hands",
+          "w": 704.1,
+          "h": 425.1,
+          "ar": 1.778,
+          "mt": "0px",
+          "objPos": "50% 60%"
+        },
+        {
+          "cls": "sp-rule",
+          "w": 704.1,
+          "h": 168.1,
+          "ar": 1,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        }
+      ],
+      "tixCols": "351px 351px",
+      "tixColCount": 2,
+      "tixH": 1135.3,
+      "faqCols": "351.672px 351.688px",
+      "faqH": 164,
+      "creedH": 2457.6,
+      "turnH": 3276.8,
+      "stageH": 3584,
+      "footH": 1024,
+      "footOv": "hidden"
+    },
+    "768x1024": {
+      "iw": 768,
+      "ih": 1024,
+      "docSW": 753,
+      "docSH": 17878,
+      "ov": false,
+      "hwmTop": 97.3,
+      "barBottom": 72,
+      "hwmClear": 25.3,
+      "luH": 1336.3,
+      "luOv": false,
+      "luMaxH": 35.3,
+      "luMinGap": 10,
+      "luTrack5": 80,
+      "luPlayW": 58.2,
+      "ttH": 440,
+      "ttCols": "358.5px 358.5px",
+      "ttGap": "4px",
+      "ttMaxNameH": 21.6,
+      "ttOv": false,
+      "ttTimeMax": 54.5,
+      "ttTrack1": 70,
+      "spGW": 721,
+      "spGH": 1951.2,
+      "spGap": "56px 10.752px",
+      "spStripDisp": "contents",
+      "smkCenter": {
+        "rx": 0.48,
+        "ry": 0.355,
+        "w": 72.1
+      },
+      "spFigs": [
+        {
+          "cls": "sp-mark in",
+          "w": 355.1,
+          "h": 591.8,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-wall in",
+          "w": 355.1,
+          "h": 384.5,
+          "ar": 1,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-booth in",
+          "w": 355.1,
+          "h": 473.3,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-floor in",
+          "w": 355.1,
+          "h": 473.3,
+          "ar": 0.8,
+          "mt": "110.969px",
+          "objPos": "50% 30%"
+        },
+        {
+          "cls": "sp-hands",
+          "w": 710.2,
+          "h": 428.4,
+          "ar": 1.778,
+          "mt": "0px",
+          "objPos": "50% 60%"
+        },
+        {
+          "cls": "sp-rule",
+          "w": 710.2,
+          "h": 169.6,
+          "ar": 1,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        }
+      ],
+      "tixCols": "354.5px 354.5px",
+      "tixColCount": 2,
+      "tixH": 1135.3,
+      "faqCols": "355.125px 355.125px",
+      "faqH": 164,
+      "creedH": 2457.6,
+      "turnH": 3276.8,
+      "stageH": 3584,
+      "footH": 1024,
+      "footOv": "hidden"
+    },
+    "800x1180": {
+      "iw": 800,
+      "ih": 1180,
+      "docSW": 785,
+      "docSH": 19513,
+      "ov": false,
+      "hwmTop": 112.1,
+      "barBottom": 72,
+      "hwmClear": 40.1,
+      "luH": 1351,
+      "luOv": false,
+      "luMaxH": 36.8,
+      "luMinGap": 10,
+      "luTrack5": 80,
+      "luPlayW": 58.2,
+      "ttH": 440,
+      "ttCols": "374.5px 374.5px",
+      "ttGap": "4px",
+      "ttMaxNameH": 22.5,
+      "ttOv": false,
+      "ttTimeMax": 56.8,
+      "ttTrack1": 70,
+      "spGW": 753,
+      "spGH": 1996.6,
+      "spGap": "56px 11.2px",
+      "spStripDisp": "contents",
+      "smkCenter": {
+        "rx": 0.48,
+        "ry": 0.355,
+        "w": 72.1
+      },
+      "spFigs": [
+        {
+          "cls": "sp-mark in",
+          "w": 370.9,
+          "h": 586.9,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-wall in",
+          "w": 370.9,
+          "h": 400.3,
+          "ar": 1,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-booth in",
+          "w": 370.9,
+          "h": 493,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-floor in",
+          "w": 370.9,
+          "h": 493,
+          "ar": 0.8,
+          "mt": "115.906px",
+          "objPos": "50% 30%"
+        },
+        {
+          "cls": "sp-hands",
+          "w": 741.7,
+          "h": 446.2,
+          "ar": 1.778,
+          "mt": "0px",
+          "objPos": "50% 60%"
+        },
+        {
+          "cls": "sp-rule",
+          "w": 741.7,
+          "h": 177.1,
+          "ar": 1,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        }
+      ],
+      "tixCols": "370.5px 370.5px",
+      "tixColCount": 2,
+      "tixH": 1135.3,
+      "faqCols": "370.906px 370.906px",
+      "faqH": 164,
+      "creedH": 2832,
+      "turnH": 3776,
+      "stageH": 4130,
+      "footH": 1180,
+      "footOv": "hidden"
+    },
+    "834x1112": {
+      "iw": 834,
+      "ih": 1112,
+      "docSW": 819,
+      "docSH": 18917,
+      "ov": false,
+      "hwmTop": 488,
+      "barBottom": 72,
+      "hwmClear": 416,
+      "luH": 1366.6,
+      "luOv": false,
+      "luMaxH": 38.4,
+      "luMinGap": 10,
+      "luTrack5": 80,
+      "luPlayW": 58.2,
+      "ttH": 440,
+      "ttCols": "391.5px 391.5px",
+      "ttGap": "4px",
+      "ttMaxNameH": 23.5,
+      "ttOv": false,
+      "ttTimeMax": 59.2,
+      "ttTrack1": 70,
+      "spGW": 787,
+      "spGH": 2071,
+      "spGap": "56px 11.676px",
+      "spStripDisp": "contents",
+      "smkCenter": {
+        "rx": 0.48,
+        "ry": 0.355,
+        "w": 72.1
+      },
+      "spFigs": [
+        {
+          "cls": "sp-mark in",
+          "w": 387.7,
+          "h": 607.8,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-wall in",
+          "w": 387.7,
+          "h": 417,
+          "ar": 1,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-booth in",
+          "w": 387.7,
+          "h": 514,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-floor in",
+          "w": 387.7,
+          "h": 514,
+          "ar": 0.8,
+          "mt": "121.141px",
+          "objPos": "50% 30%"
+        },
+        {
+          "cls": "sp-hands",
+          "w": 775.2,
+          "h": 465,
+          "ar": 1.778,
+          "mt": "0px",
+          "objPos": "50% 60%"
+        },
+        {
+          "cls": "sp-rule",
+          "w": 775.2,
+          "h": 185.2,
+          "ar": 1,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        }
+      ],
+      "tixCols": "387.5px 387.5px",
+      "tixColCount": 2,
+      "tixH": 1135.3,
+      "faqCols": "387.656px 387.672px",
+      "faqH": 164,
+      "creedH": 2668.8,
+      "turnH": 3558.4,
+      "stageH": 3892,
+      "footH": 1112,
+      "footOv": "hidden"
+    },
+    "912x1368": {
+      "iw": 912,
+      "ih": 1368,
+      "docSW": 897,
+      "docSH": 21815,
+      "ov": false,
+      "hwmTop": -10761.4,
+      "barBottom": 72,
+      "hwmClear": -10833.4,
+      "luH": 1402.4,
+      "luOv": false,
+      "luMaxH": 41.9,
+      "luMinGap": 10,
+      "luTrack5": 80,
+      "luPlayW": 58.2,
+      "ttH": 440,
+      "ttCols": "430.5px 430.5px",
+      "ttGap": "4px",
+      "ttMaxNameH": 25.7,
+      "ttOv": false,
+      "ttTimeMax": 64.7,
+      "ttTrack1": 70,
+      "spGW": 865,
+      "spGH": 2241.8,
+      "spGap": "56px 12.768px",
+      "spStripDisp": "contents",
+      "smkCenter": {
+        "rx": 0.48,
+        "ry": 0.355,
+        "w": 72.1
+      },
+      "spFigs": [
+        {
+          "cls": "sp-mark in",
+          "w": 426.1,
+          "h": 655.9,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-wall in",
+          "w": 426.1,
+          "h": 455.5,
+          "ar": 1,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-booth in",
+          "w": 426.1,
+          "h": 562,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-floor in",
+          "w": 426.1,
+          "h": 562,
+          "ar": 0.8,
+          "mt": "133.156px",
+          "objPos": "50% 30%"
+        },
+        {
+          "cls": "sp-hands",
+          "w": 852,
+          "h": 508.2,
+          "ar": 1.778,
+          "mt": "0px",
+          "objPos": "50% 60%"
+        },
+        {
+          "cls": "sp-rule",
+          "w": 852,
+          "h": 203.6,
+          "ar": 1,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        }
+      ],
+      "tixCols": "426.5px 426.5px",
+      "tixColCount": 2,
+      "tixH": 1143.8,
+      "faqCols": "426.109px 426.125px",
+      "faqH": 164,
+      "creedH": 3283.2,
+      "turnH": 4377.6,
+      "stageH": 4788,
+      "footH": 1368,
+      "footOv": "hidden"
+    },
+    "960x1200": {
+      "iw": 960,
+      "ih": 1200,
+      "docSW": 945,
+      "docSH": 20138,
+      "ov": false,
+      "hwmTop": -9762.3,
+      "barBottom": 72,
+      "hwmClear": -9834.3,
+      "luH": 1424.5,
+      "luOv": false,
+      "luMaxH": 44.2,
+      "luMinGap": 10,
+      "luTrack5": 80,
+      "luPlayW": 58.2,
+      "ttH": 440,
+      "ttCols": "454.188px 454.188px",
+      "ttGap": "4px",
+      "ttMaxNameH": 27,
+      "ttOv": false,
+      "ttTimeMax": 68.2,
+      "ttTrack1": 73,
+      "spGW": 913,
+      "spGH": 2346.8,
+      "spGap": "56px 13.44px",
+      "spStripDisp": "contents",
+      "smkCenter": {
+        "rx": 0.48,
+        "ry": 0.355,
+        "w": 72.1
+      },
+      "spFigs": [
+        {
+          "cls": "sp-mark in",
+          "w": 449.8,
+          "h": 685.5,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-wall in",
+          "w": 449.8,
+          "h": 479.2,
+          "ar": 1,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-booth in",
+          "w": 449.8,
+          "h": 591.6,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-floor in",
+          "w": 449.8,
+          "h": 591.6,
+          "ar": 0.8,
+          "mt": "140.547px",
+          "objPos": "50% 30%"
+        },
+        {
+          "cls": "sp-hands",
+          "w": 899.3,
+          "h": 534.8,
+          "ar": 1.778,
+          "mt": "0px",
+          "objPos": "50% 60%"
+        },
+        {
+          "cls": "sp-rule",
+          "w": 899.3,
+          "h": 214.9,
+          "ar": 1,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        }
+      ],
+      "tixCols": "450.5px 450.5px",
+      "tixColCount": 2,
+      "tixH": 1153.8,
+      "faqCols": "449.781px 449.781px",
+      "faqH": 164,
+      "creedH": 2880,
+      "turnH": 3840,
+      "stageH": 4200,
+      "footH": 1200,
+      "footOv": "hidden"
+    },
+    "1022x768": {
+      "iw": 1022,
+      "ih": 768,
+      "docSW": 1007,
+      "docSH": 15909,
+      "ov": false,
+      "hwmTop": -7132.3,
+      "barBottom": 72,
+      "hwmClear": -7204.3,
+      "luH": 1424.5,
+      "luOv": false,
+      "luMaxH": 44.2,
+      "luMinGap": 10,
+      "luTrack5": 80,
+      "luPlayW": 58.2,
+      "ttH": 440,
+      "ttCols": "484.141px 484.141px",
+      "ttGap": "4px",
+      "ttMaxNameH": 28.8,
+      "ttOv": false,
+      "ttTimeMax": 72.5,
+      "ttTrack1": 77.7,
+      "spGW": 975,
+      "spGH": 2482.5,
+      "spGap": "56px 14.308px",
+      "spStripDisp": "contents",
+      "smkCenter": {
+        "rx": 0.48,
+        "ry": 0.355,
+        "w": 72.1
+      },
+      "spFigs": [
+        {
+          "cls": "sp-mark in",
+          "w": 480.4,
+          "h": 723.7,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-wall in",
+          "w": 480.3,
+          "h": 509.7,
+          "ar": 1,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-booth",
+          "w": 473.3,
+          "h": 620.6,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-floor",
+          "w": 473.3,
+          "h": 620.6,
+          "ar": 0.8,
+          "mt": "150.109px",
+          "objPos": "50% 30%"
+        },
+        {
+          "cls": "sp-hands",
+          "w": 960.4,
+          "h": 569.2,
+          "ar": 1.778,
+          "mt": "0px",
+          "objPos": "50% 60%"
+        },
+        {
+          "cls": "sp-rule",
+          "w": 960.4,
+          "h": 229.5,
+          "ar": 1,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        }
+      ],
+      "tixCols": "481.5px 481.5px",
+      "tixColCount": 2,
+      "tixH": 1170.7,
+      "faqCols": "480.344px 480.359px",
+      "faqH": 164,
+      "creedH": 1843.2,
+      "turnH": 2457.6,
+      "stageH": 2688,
+      "footH": 768,
+      "footOv": "hidden"
+    },
+    "1023x768": {
+      "iw": 1023,
+      "ih": 768,
+      "docSW": 1008,
+      "docSH": 15912,
+      "ov": false,
+      "hwmTop": -7132.4,
+      "barBottom": 72,
+      "hwmClear": -7204.4,
+      "luH": 1424.5,
+      "luOv": false,
+      "luMaxH": 44.2,
+      "luMinGap": 10,
+      "luTrack5": 80,
+      "luPlayW": 58.2,
+      "ttH": 440,
+      "ttCols": "484.609px 484.609px",
+      "ttGap": "4px",
+      "ttMaxNameH": 28.8,
+      "ttOv": false,
+      "ttTimeMax": 72.6,
+      "ttTrack1": 77.7,
+      "spGW": 976,
+      "spGH": 2484.6,
+      "spGap": "56px 14.322px",
+      "spStripDisp": "contents",
+      "smkCenter": {
+        "rx": 0.48,
+        "ry": 0.355,
+        "w": 72.1
+      },
+      "spFigs": [
+        {
+          "cls": "sp-mark in",
+          "w": 480.8,
+          "h": 724.3,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-wall in",
+          "w": 480.8,
+          "h": 510.2,
+          "ar": 1,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-booth",
+          "w": 473.6,
+          "h": 621,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-floor",
+          "w": 473.6,
+          "h": 621,
+          "ar": 0.8,
+          "mt": "150.25px",
+          "objPos": "50% 30%"
+        },
+        {
+          "cls": "sp-hands",
+          "w": 961.4,
+          "h": 569.7,
+          "ar": 1.778,
+          "mt": "0px",
+          "objPos": "50% 60%"
+        },
+        {
+          "cls": "sp-rule",
+          "w": 961.4,
+          "h": 229.8,
+          "ar": 1,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        }
+      ],
+      "tixCols": "482px 482px",
+      "tixColCount": 2,
+      "tixH": 1170.9,
+      "faqCols": "480.844px 480.844px",
+      "faqH": 164,
+      "creedH": 1843.2,
+      "turnH": 2457.6,
+      "stageH": 2688,
+      "footH": 768,
+      "footOv": "hidden"
+    },
+    "1024x768": {
+      "iw": 1024,
+      "ih": 768,
+      "docSW": 1009,
+      "docSH": 16467,
+      "ov": false,
+      "hwmTop": -7132.5,
+      "barBottom": 72,
+      "hwmClear": -7204.5,
+      "luH": 1598.7,
+      "luOv": false,
+      "luMaxH": 57,
+      "luMinGap": 16,
+      "luTrack5": 92,
+      "luPlayW": 73.7,
+      "ttH": 635,
+      "ttCols": "485.094px 485.094px",
+      "ttGap": "4px",
+      "ttMaxNameH": 34.2,
+      "ttOv": false,
+      "ttTimeMax": 86.3,
+      "ttTrack1": 146,
+      "spGW": 957,
+      "spGH": 1428.2,
+      "spGap": "96px 22px",
+      "spStripDisp": "contents",
+      "smkCenter": {
+        "rx": 0.48,
+        "ry": 0.355,
+        "w": 75.4
+      },
+      "spFigs": [
+        {
+          "cls": "sp-mark in",
+          "w": 304.3,
+          "h": 528.3,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-wall in",
+          "w": 467.5,
+          "h": 337,
+          "ar": 1.52,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-booth",
+          "w": 219.4,
+          "h": 303.2,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-floor",
+          "w": 219.4,
+          "h": 303.2,
+          "ar": 0.8,
+          "mt": "139.219px",
+          "objPos": "50% 30%"
+        },
+        {
+          "cls": "sp-hands",
+          "w": 621.2,
+          "h": 378.4,
+          "ar": 1.778,
+          "mt": "0px",
+          "objPos": "50% 60%"
+        },
+        {
+          "cls": "sp-rule",
+          "w": 299.8,
+          "h": 445.4,
+          "ar": 1,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        }
+      ],
+      "tixCols": "311.391px 311.391px 311.406px",
+      "tixColCount": 3,
+      "tixH": 764,
+      "faqCols": "277.5px 277.5px",
+      "faqH": 175.8,
+      "creedH": 1843.2,
+      "turnH": 2457.6,
+      "stageH": 2688,
+      "footH": 768,
+      "footOv": "hidden"
+    },
+    "1180x820": {
+      "iw": 1180,
+      "ih": 820,
+      "docSW": 1165,
+      "docSH": 17321,
+      "ov": false,
+      "hwmTop": -7865.2,
+      "barBottom": 72,
+      "hwmClear": -7937.2,
+      "luH": 1605.7,
+      "luOv": false,
+      "luMaxH": 57,
+      "luMinGap": 16,
+      "luTrack5": 92,
+      "luPlayW": 73.7,
+      "ttH": 635,
+      "ttCols": "560.453px 560.453px",
+      "ttGap": "4px",
+      "ttMaxNameH": 39.5,
+      "ttOv": false,
+      "ttTimeMax": 99.5,
+      "ttTrack1": 146,
+      "spGW": 1113,
+      "spGH": 1611.8,
+      "spGap": "96px 22px",
+      "spStripDisp": "contents",
+      "smkCenter": {
+        "rx": 0.48,
+        "ry": 0.355,
+        "w": 88.3
+      },
+      "spFigs": [
+        {
+          "cls": "sp-mark in",
+          "w": 356.3,
+          "h": 600.5,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-wall in",
+          "w": 545.5,
+          "h": 388.3,
+          "ar": 1.52,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-booth",
+          "w": 257.8,
+          "h": 351.2,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-floor",
+          "w": 257.8,
+          "h": 351.2,
+          "ar": 0.8,
+          "mt": "163.594px",
+          "objPos": "50% 30%"
+        },
+        {
+          "cls": "sp-hands",
+          "w": 723.7,
+          "h": 436,
+          "ar": 1.778,
+          "mt": "0px",
+          "objPos": "50% 60%"
+        },
+        {
+          "cls": "sp-rule",
+          "w": 351,
+          "h": 503.7,
+          "ar": 1,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        }
+      ],
+      "tixCols": "361.625px 361.641px 361.625px",
+      "tixColCount": 3,
+      "tixH": 764,
+      "faqCols": "325.734px 325.734px",
+      "faqH": 164,
+      "creedH": 1968,
+      "turnH": 2624,
+      "stageH": 2870,
+      "footH": 820,
+      "footOv": "hidden"
+    }
+  },
+  "desktopControls": {
+    "1920x1080": {
+      "iw": 1920,
+      "ih": 1080,
+      "docSW": 1905,
+      "docSH": 21497,
+      "ov": false,
+      "hwmTop": -9505.5,
+      "barBottom": 72,
+      "hwmClear": -9577.5,
+      "luH": 1607.8,
+      "luOv": false,
+      "luMaxH": 57,
+      "luMinGap": 16,
+      "luTrack5": 92,
+      "luPlayW": 73.7,
+      "ttH": 635,
+      "ttCols": "924.5px 924.5px",
+      "ttGap": "4px",
+      "ttMaxNameH": 49.3,
+      "ttOv": false,
+      "ttTimeMax": 124.2,
+      "ttTrack1": 146,
+      "spGW": 1853,
+      "spGH": 2410.9,
+      "spGap": "96px 22px",
+      "spStripDisp": "contents",
+      "smkCenter": {
+        "rx": 0.478,
+        "ry": 0.353,
+        "w": 108.2
+      },
+      "spFigs": [
+        {
+          "cls": "sp-mark in",
+          "w": 603,
+          "h": 928.6,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-wall in",
+          "w": 915.5,
+          "h": 631.7,
+          "ar": 1.52,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-booth",
+          "w": 440,
+          "h": 579,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-floor",
+          "w": 440,
+          "h": 579,
+          "ar": 0.8,
+          "mt": "279.219px",
+          "objPos": "50% 30%"
+        },
+        {
+          "cls": "sp-hands",
+          "w": 1209.6,
+          "h": 709.3,
+          "ar": 1.778,
+          "mt": "0px",
+          "objPos": "50% 60%"
+        },
+        {
+          "cls": "sp-rule",
+          "w": 594,
+          "h": 640.4,
+          "ar": 1,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        }
+      ],
+      "tixCols": "604.328px 604.328px 604.328px",
+      "tixColCount": 3,
+      "tixH": 764,
+      "faqCols": "558.719px 558.734px",
+      "faqH": 164,
+      "creedH": 2592,
+      "turnH": 3456,
+      "stageH": 3780,
+      "footH": 1080,
+      "footOv": "hidden"
+    },
+    "1916x1046": {
+      "iw": 1916,
+      "ih": 1046,
+      "docSW": 1901,
+      "docSH": 21051,
+      "ov": false,
+      "hwmTop": -9297.5,
+      "barBottom": 72,
+      "hwmClear": -9369.5,
+      "luH": 1607.8,
+      "luOv": false,
+      "luMaxH": 57,
+      "luMinGap": 16,
+      "luTrack5": 92,
+      "luPlayW": 73.7,
+      "ttH": 635,
+      "ttCols": "922.5px 922.5px",
+      "ttGap": "4px",
+      "ttMaxNameH": 49.3,
+      "ttOv": false,
+      "ttTimeMax": 124.2,
+      "ttTrack1": 146,
+      "spGW": 1849,
+      "spGH": 2406.2,
+      "spGap": "96px 22px",
+      "spStripDisp": "contents",
+      "smkCenter": {
+        "rx": 0.478,
+        "ry": 0.353,
+        "w": 108.2
+      },
+      "spFigs": [
+        {
+          "cls": "sp-mark in",
+          "w": 601.7,
+          "h": 926.9,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-wall in",
+          "w": 913.5,
+          "h": 630.4,
+          "ar": 1.52,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-booth",
+          "w": 439.1,
+          "h": 577.8,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-floor",
+          "w": 439.1,
+          "h": 577.8,
+          "ar": 0.8,
+          "mt": "278.594px",
+          "objPos": "50% 30%"
+        },
+        {
+          "cls": "sp-hands",
+          "w": 1207,
+          "h": 707.9,
+          "ar": 1.778,
+          "mt": "0px",
+          "objPos": "50% 60%"
+        },
+        {
+          "cls": "sp-rule",
+          "w": 592.6,
+          "h": 640.4,
+          "ar": 1,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        }
+      ],
+      "tixCols": "603px 603px 603px",
+      "tixColCount": 3,
+      "tixH": 764,
+      "faqCols": "557.438px 557.453px",
+      "faqH": 164,
+      "creedH": 2510.4,
+      "turnH": 3347.2,
+      "stageH": 3661,
+      "footH": 1046,
+      "footOv": "hidden"
+    },
+    "1440x900": {
+      "iw": 1440,
+      "ih": 900,
+      "docSW": 1425,
+      "docSH": 18707,
+      "ov": false,
+      "hwmTop": -3243.4,
+      "barBottom": 72,
+      "hwmClear": -3315.4,
+      "luH": 1607.8,
+      "luOv": false,
+      "luMaxH": 57,
+      "luMinGap": 16,
+      "luTrack5": 92,
+      "luPlayW": 73.7,
+      "ttH": 635,
+      "ttCols": "686.031px 686.031px",
+      "ttGap": "4px",
+      "ttMaxNameH": 48.1,
+      "ttOv": false,
+      "ttTimeMax": 121.4,
+      "ttTrack1": 146,
+      "spGW": 1373,
+      "spGH": 1957,
+      "spGap": "96px 22px",
+      "spStripDisp": "contents",
+      "smkCenter": {
+        "rx": 0.478,
+        "ry": 0.353,
+        "w": 108.2
+      },
+      "spFigs": [
+        {
+          "cls": "sp-mark",
+          "w": 436.4,
+          "h": 717.6,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-wall",
+          "w": 665.4,
+          "h": 466.7,
+          "ar": 1.52,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-booth",
+          "w": 321.8,
+          "h": 431.3,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-floor",
+          "w": 321.8,
+          "h": 431.3,
+          "ar": 0.8,
+          "mt": "204.219px",
+          "objPos": "50% 30%"
+        },
+        {
+          "cls": "sp-hands",
+          "w": 894.4,
+          "h": 532,
+          "ar": 1.778,
+          "mt": "0px",
+          "objPos": "50% 60%"
+        },
+        {
+          "cls": "sp-rule",
+          "w": 436.4,
+          "h": 639.4,
+          "ar": 1,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        }
+      ],
+      "tixCols": "445.344px 445.359px 445.344px",
+      "tixColCount": 3,
+      "tixH": 764,
+      "faqCols": "406.094px 406.109px",
+      "faqH": 164,
+      "creedH": 2160,
+      "turnH": 2880,
+      "stageH": 3150,
+      "footH": 900,
+      "footOv": "hidden"
+    },
+    "1280x720": {
+      "iw": 1280,
+      "ih": 720,
+      "docSW": 1265,
+      "docSH": 16147,
+      "ov": false,
+      "hwmTop": -3320.4,
+      "barBottom": 72,
+      "hwmClear": -3392.4,
+      "luH": 1607.8,
+      "luOv": false,
+      "luMaxH": 57,
+      "luMinGap": 16,
+      "luTrack5": 92,
+      "luPlayW": 73.7,
+      "ttH": 635,
+      "ttCols": "608.75px 608.75px",
+      "ttGap": "4px",
+      "ttMaxNameH": 42.8,
+      "ttOv": false,
+      "ttTimeMax": 107.9,
+      "ttTrack1": 146,
+      "spGW": 1213,
+      "spGH": 1733.9,
+      "spGap": "96px 22px",
+      "spStripDisp": "contents",
+      "smkCenter": {
+        "rx": 0.48,
+        "ry": 0.355,
+        "w": 96.6
+      },
+      "spFigs": [
+        {
+          "cls": "sp-mark",
+          "w": 383.8,
+          "h": 641.3,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-wall",
+          "w": 586.6,
+          "h": 414.8,
+          "ar": 1.52,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-booth",
+          "w": 282.4,
+          "h": 382,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-floor",
+          "w": 282.4,
+          "h": 382,
+          "ar": 0.8,
+          "mt": "179.219px",
+          "objPos": "50% 30%"
+        },
+        {
+          "cls": "sp-hands",
+          "w": 789.3,
+          "h": 472.9,
+          "ar": 1.778,
+          "mt": "0px",
+          "objPos": "50% 60%"
+        },
+        {
+          "cls": "sp-rule",
+          "w": 383.8,
+          "h": 545.4,
+          "ar": 1,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        }
+      ],
+      "tixCols": "393.828px 393.828px 393.844px",
+      "tixColCount": 3,
+      "tixH": 764,
+      "faqCols": "356.641px 356.641px",
+      "faqH": 164,
+      "creedH": 1728,
+      "turnH": 2304,
+      "stageH": 2520,
+      "footH": 720,
+      "footOv": "hidden"
+    },
+    "1024x768": {
+      "iw": 1024,
+      "ih": 768,
+      "docSW": 1009,
+      "docSH": 16467,
+      "ov": false,
+      "hwmTop": -3275.5,
+      "barBottom": 72,
+      "hwmClear": -3347.5,
+      "luH": 1598.7,
+      "luOv": false,
+      "luMaxH": 57,
+      "luMinGap": 16,
+      "luTrack5": 92,
+      "luPlayW": 73.7,
+      "ttH": 635,
+      "ttCols": "485.094px 485.094px",
+      "ttGap": "4px",
+      "ttMaxNameH": 34.2,
+      "ttOv": false,
+      "ttTimeMax": 86.3,
+      "ttTrack1": 146,
+      "spGW": 957,
+      "spGH": 1428.2,
+      "spGap": "96px 22px",
+      "spStripDisp": "contents",
+      "smkCenter": {
+        "rx": 0.48,
+        "ry": 0.355,
+        "w": 75.4
+      },
+      "spFigs": [
+        {
+          "cls": "sp-mark",
+          "w": 299.8,
+          "h": 520.4,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-wall",
+          "w": 460.5,
+          "h": 331.9,
+          "ar": 1.52,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-booth",
+          "w": 219.4,
+          "h": 303.2,
+          "ar": 0.8,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        },
+        {
+          "cls": "sp-floor",
+          "w": 219.4,
+          "h": 303.2,
+          "ar": 0.8,
+          "mt": "139.219px",
+          "objPos": "50% 30%"
+        },
+        {
+          "cls": "sp-hands",
+          "w": 621.2,
+          "h": 378.4,
+          "ar": 1.778,
+          "mt": "0px",
+          "objPos": "50% 60%"
+        },
+        {
+          "cls": "sp-rule",
+          "w": 299.8,
+          "h": 445.4,
+          "ar": 1,
+          "mt": "0px",
+          "objPos": "50% 50%"
+        }
+      ],
+      "tixCols": "311.391px 311.391px 311.406px",
+      "tixColCount": 3,
+      "tixH": 764,
+      "faqCols": "277.5px 277.5px",
+      "faqH": 175.8,
+      "creedH": 1843.2,
+      "turnH": 2457.6,
+      "stageH": 2688,
+      "footH": 768,
+      "footOv": "hidden"
+    }
+  },
+  "mobileControls": {
+    "430x932": {
+      "docSH": 16540,
+      "ov": false,
+      "stripDisp": "flex",
+      "stripSW": 1671,
+      "stripCW": 430,
+      "luSingle": true,
+      "luMetaSameRow": true,
+      "spreadH": 1343.9,
+      "handsObjPos": "50% 42%",
+      "tixCols": 1,
+      "faqCols": 1
+    },
+    "390x844": {
+      "docSH": 15657,
+      "ov": false,
+      "stripDisp": "flex",
+      "stripSW": 1523,
+      "stripCW": 390,
+      "luSingle": true,
+      "luMetaSameRow": true,
+      "spreadH": 1283.9,
+      "handsObjPos": "50% 42%",
+      "tixCols": 1,
+      "faqCols": 1
+    },
+    "360x800": {
+      "docSH": 15272,
+      "ov": false,
+      "stripDisp": "flex",
+      "stripSW": 1412,
+      "stripCW": 360,
+      "luSingle": true,
+      "luMetaSameRow": true,
+      "spreadH": 1242.2,
+      "handsObjPos": "50% 42%",
+      "tixCols": 1,
+      "faqCols": 1
+    }
+  },
+  "reducedMotion768": {
+    "spOp": "1",
+    "luOp": "1",
+    "footPos": "relative",
+    "footVis": "visible"
+  },
+  "shortHeroChecks": {
+    "761x620": {
+      "hwmTop": 76,
+      "barBot": 72,
+      "hwmBot": 528,
+      "hbTop": 546.8
+    },
+    "820x620": {
+      "hwmTop": 76,
+      "barBot": 72,
+      "hwmBot": 528,
+      "hbTop": 546.8
+    }
+  }
+}
