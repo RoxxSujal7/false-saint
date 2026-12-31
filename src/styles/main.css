@@ -2024,7 +2024,7 @@ html.rv .creed-seal.in {
 }
 
 .sp-wall .sp-frame {
-  aspect-ratio: 1.44 / 1;
+  aspect-ratio: 1.52 / 1;
 }
 
 .sp-mark {
@@ -2062,17 +2062,21 @@ html.rv .creed-seal.in {
 }
 
 .sp-booth .sp-frame {
-  aspect-ratio: 0.76 / 1;
+  aspect-ratio: 4 / 5;
 }
 
 .sp-floor {
   grid-column: 5 / 8;
   grid-row: 2;
-  margin-top: 220px;
+  margin-top: 62.5%;
 }
 
 .sp-floor .sp-frame {
-  aspect-ratio: 0.76 / 1;
+  aspect-ratio: 4 / 5;
+}
+
+.sp-floor .sp-frame img {
+  object-position: 50% 30%;
 }
 
 .sp-rule {
@@ -2235,7 +2239,11 @@ html.rv .creed-seal.in {
 }
 
 .sp-frame-wide {
-  aspect-ratio: 1.7 / 1;
+  aspect-ratio: 16 / 9;
+}
+
+.sp-hands .sp-frame img {
+  object-position: 50% 60%;
 }
 
 /* ============================================================================
@@ -3641,6 +3649,10 @@ html.rv #faq .faq-item {
     grid-row: auto;
     margin-top: 0;
     align-self: auto;
+  }
+
+  .sp-hands .sp-frame img {
+    object-position: 50% 42%;
   }
 
   #faq .faq-cols {
